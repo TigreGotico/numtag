@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `57`. Required. |
+| `format_version` | The integer `59`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 57. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 59. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -60,6 +60,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `bidi_controls` | boolean | `false` | Directional marks and embedding controls read as spaces. | ar: `true` |
 | `cardinal_count_top` | integer | `3` | The largest scale exponent whose cardinal counts a larger scale word. With `3`, "mil e quinhentos milhões" is 1500 × 10^6. With `5`, a cardinal up to the 10^5 scale word also counts a larger one: hi "एक लाख खरब" is 10^5 × 10^11. | hi: `5` |
 | `clitic_min_rest` | integer | `1` | The fewest letters that a word keeps after a one-letter prefix of `clitic_prefix` comes off. A longer prefix, as the article, leaves any number word, but a word that keeps fewer letters than this reads only inside a longer number (ar "الست" alone is no six). | ar: `3` |
+| `prefix_mark_before_digits` | string | `""` | The mark that `numbers_to_digits` writes between a word of `clitic_prefix` and the digits, so the prefix stays in the text ("בשש" is "ב-6"). With no mark, the prefix goes with the number word. | he: `"-"` |
 | `clock_half` | boolean | `false` | A half right before a number names the half hour before that hour ("halb drei" is 2:30), so the half is no number of its own. | de: `true` |
 | `comma_between_classes` | boolean | required | A comma after a scale word may link two classes of one number ("dois milhões, duzentos e trinta e seis mil"). | pt-PT: `true` |
 | `compound_parts_by_role` | boolean | `false` | A compound splits only into words with a role inside a cardinal or an ordinal, and the joiners ("petin\|dvajset" is no split). | ru: `true` |
@@ -93,6 +94,7 @@ A setting holds a `value` and a `source`. A setting with no default is required 
 | `spaced_denominator_counts` | boolean | `false` | With `glued_denominators`: the count of ten, a hundred or a thousand that multiplies the part word stands apart from it ("dez milésimas" is 1/10000 after a numerator, "unha dez milésima"). The compound reading replaces a plain one that ends at the same singular part word: cs "tři sto tisící" is 3/100000, not 300/1000. After a plural part noun the plain reading stays: gl "trescentas dez milésimas" and cs "tři sta tisícin" are 310/1000 and 300/1000. | gl, cs: `true` |
 | `group_mark_forms` | string | `""` | Other characters that group digits as `group_mark` does, and read as it ("1’234" is "1'234"). Whatever the mark, a form joins digits only before a group of exactly three. | fr-CH: `"’"` |
 | `group_mark` | string | required | The mark that groups the digits of a digit string. A mark other than "." or "," also stands between digits. It joins digits only before a group of exactly three: "9'58" is 9 and 58. | pt-PT: `"."` |
+| `and_a_half_digit_limit` | integer | `0` | The most digits of a whole number that takes the words of `and_a_half`. Longer digits and 0 take none: with `2`, sr "3 i po sata" is 3.5 and "451 и по збиркама" is 451. `0` sets no limit. | sr: `2` |
 | `half_of_scale` | boolean | `false` | A half after any scale word is half of that scale ("אלף וחצי" is 1500). With `last_place_abbreviated`, a half after a hundred is half a hundred too, and one after a `collective` is half of it (vi "một trăm rưỡi" is 150, "một chục rưỡi" is 15). | ar: `true` |
 | `hundred_counts_below_thousand` | boolean | `false` | A hundred multiplier takes no count of a thousand or more ("dvou tisíc sta" is 2100). | ru: `true` |
 | `inflection_position` | `"every"` or `"last"` | `"every"` | Where a suffix of an `inflection` class closes the number. `every`: on any word of a number. `last`: only on the last word, so a form with a suffix ends the number. | hu: `"last"` |

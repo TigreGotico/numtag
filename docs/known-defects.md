@@ -371,6 +371,9 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#782](https://github.com/TigreGotico/numtag/issues/782) | he | `spell('2', form='ordinal', gender='masculine')` | `no error` | `UnsupportedFormError: rule set 'no-rule' has no rule for 2` | `tests/test_capabilities.py::test_the_refused_cells_spell` |
+| [#1139](https://github.com/TigreGotico/numtag/issues/1139) | he | `במאה ה-19` | `['19']` | `['100', '19'] from [('במאה', '100'), ('19', '19')]` | `tests/test_grammar_he.py::test_the_word_for_a_century_is_no_number` |
+| [#1139](https://github.com/TigreGotico/numtag/issues/1139) | he | `המאה ה-15` | `['15']` | `['100', '15'] from [('המאה', '100'), ('15', '15')]` | `tests/test_grammar_he.py::test_the_word_for_a_century_is_no_number` |
+| [#1139](https://github.com/TigreGotico/numtag/issues/1139) | he | `המאה התשיעית` | `['9']` | `['100', '9'] from [('המאה', '100'), ('התשיעית', '9')]` | `tests/test_grammar_he.py::test_the_word_for_a_century_is_no_number` |
 | [#788](https://github.com/TigreGotico/numtag/issues/788) | he | `שלוש נקודה חמש מאות שישים ושמונה` | `[('שלוש נקודה חמש מאות שישים ושמונה', '3.568')]` | `[('שלוש נקודה חמש מאות', '350'), ('שישים ושמונה', '68')]` | `tests/test_writer.py::TestHebrew::test_decimals_read_as_a_number_with_hundreds_read_back` |
 
 ### hi
@@ -391,7 +394,6 @@ The rows of each table are in the order of their input.
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | hr | `Bilo ih je oko tisuće.` | `['tisuće']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 | [#747](https://github.com/TigreGotico/numtag/issues/747) | hr | `dva cijela i pedeset` | `[2.5]` | `[2.0, 50.0] from [('dva', '2'), ('pedeset', '50')]` | `tests/test_writer.py::TestCroatian::test_a_decimal_with_the_whole_word_reads_back` |
 | [#291](https://github.com/TigreGotico/numtag/issues/291) | bs | `dvije hiljade i petsto` | `[('dvije hiljade i petsto', '2500')]` | `[('dvije', '2'), ('petsto', '500')]` | `tests/test_lexicon_format.py::TestLanguageTags::test_bosnian_reads_a_thousand_of_hiljada` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | hr | `milijardu i pol` | `['1500000000']` | `['0.5'] from [('pol', '0.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#236](https://github.com/TigreGotico/numtag/issues/236) | hr | `par milijuna` | `[]` | `[('milijuna', '1000000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_croatian_par_before_a_scale_word` |
 | [#100](https://github.com/TigreGotico/numtag/issues/100) | hr | `stotine tisuća ljudi` | `[]` | `[('tisuća', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_croatian_plural_hundreds_noun_without_count_before_thousand` |
 | [#885](https://github.com/TigreGotico/numtag/issues/885) | hr | `tisuću jedna desetina` | `[('tisuću jedna desetina', '100.1', 'fraction')]` | `[('tisuću jedna', '1001', 'cardinal'), ('desetina', '0.1', 'fraction')]` | `tests/test_grammar_slavic.py::TestScales::test_croatian_tenths_after_a_thousand` |
@@ -410,7 +412,6 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | id | `2 setengah juta` | `['2500000']` | `['2', '500000'] from [('2', '2'), ('setengah juta', '500000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | id | `dua belas juta triliun tiga ratus empat puluh lima` | `[('dua belas juta triliun tiga ratus empat puluh lima', '12000000000000000345', 'cardinal')]` | `[('dua belas juta', '12000000', 'cardinal'), ('tiga ratus empat puluh lima', '345', 'cardinal')]` | `tests/test_grammar_id.py::test_id_a_scale_word_after_a_scale_word_multiplies` |
 | [#161](https://github.com/TigreGotico/numtag/issues/161) | id | `satu juta triliun` | `[('satu juta triliun', '1000000000000000000', 'cardinal')]` | `[('satu juta', '1000000', 'cardinal')]` | `tests/test_grammar_id.py::test_id_a_scale_word_after_a_scale_word_multiplies` |
 
@@ -446,12 +447,6 @@ The rows of each table are in the order of their input.
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `spell('1.5')` | `no error` | `UnsupportedFormError: ja: no decimal word; a number with decimals has no reading` | `tests/test_fractions_han.py::TestDecimals::test_write_decimals_without_spaces` |
 | [#543](https://github.com/TigreGotico/numtag/issues/543) | ja | `一・五` | `[('一・五', '1.5', 'decimal')]` | `[('一', '1', 'cardinal'), ('五', '5', 'cardinal')]` | `tests/test_fractions_han.py::TestDecimals::test_read_decimals_as_one_mention` |
 
-### kab
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | kab | `sin n yimelyunen d uzgen` | `['2500000']` | `['2000000'] from [('sin n yimelyunen', '2000000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-
 ### ko
 
 | Issue | Language | Input | Expected | Actual | Test |
@@ -479,12 +474,9 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | lt | `2 su puse milijono` | `['2500000']` | `['2', '500000'] from [('2', '2'), ('puse milijono', '500000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | lt | `du su puse milijono` | `['2500000']` | `['2', '500000'] from [('du', '2'), ('puse milijono', '500000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `dveji metai` | `[('dveji', '2', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_dveji` |
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `prieš dvejus metus` | `[('dvejus', '2', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_dvejus` |
 | [#252](https://github.com/TigreGotico/numtag/issues/252) | lt | `treji metai` | `[('treji', '3', 'cardinal')]` | `[]` | `tests/test_grammar_lt.py::TestOpenIssues::test_collective_treji` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | lt | `trys su puse tūkstančio` | `['3500']` | `['3', '500'] from [('trys', '3'), ('puse tūkstančio', '500')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 
 ### lv
 
@@ -504,23 +496,14 @@ The rows of each table are in the order of their input.
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `vienu miljonu piecos gados` | `[('vienu miljonu', '1000000', 'cardinal'), ('piecos', '5', 'cardinal')]` | `[('vienu miljonu piecos', '1000005', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_vienu_miljonu_before_a_time_phrase` |
 | [#979](https://github.com/TigreGotico/numtag/issues/979) | lv | `četri, komats, pieci` | `[('četri, komats, pieci', '4.5', 'decimal')]` | `[('četri', '4', 'cardinal'), ('pieci', '5', 'cardinal')]` | `tests/test_grammar_lv.py::TestFormsThatDoNotReadOrWrite::test_a_decimal_with_commas_around_komats` |
 
-### ms
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | ms | `2 setengah juta` | `['2500000']` | `['2', '500000'] from [('2', '2'), ('setengah juta', '500000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-
 ### mt
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | mt | `2 miljuni u nofs` | `['2500000']` | `['2000000.5'] from [('2 miljuni u nofs', '2000000.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#240](https://github.com/TigreGotico/numtag/issues/240) | mt | `Dan huwa l-ħames kapitlu.` | `[('l-ħames', '5', 'ordinal')]` | `[('l-ħames', '5', 'cardinal')]` | `tests/test_grammar_mt.py::TestArticle::test_an_ordinal_from_five_to_ten_after_the_article` |
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar it-Tlieta immur l-iskola.` | `[]` | `['it-Tlieta']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_it_tlieta_is_no_sure_number` |
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar it-Tnejn immur l-iskola.` | `[]` | `['it-Tnejn']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_it_tnejn_is_no_sure_number` |
 | [#248](https://github.com/TigreGotico/numtag/issues/248) | mt | `Nhar l-Erbgħa immur l-iskola.` | `[]` | `['l-Erbgħa']` | `tests/test_grammar_mt.py::TestOpenIssues::test_weekday_l_erbgha_is_no_sure_number` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | mt | `biljun u nofs` | `['1500000000']` | `['1000000000.5'] from [('biljun u nofs', '1000000000.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | mt | `żewġ miljuni u nofs` | `['2500000']` | `['2000000.5'] from [('żewġ miljuni u nofs', '2000000.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 
 ### mwr
 
@@ -534,14 +517,6 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#879](https://github.com/TigreGotico/numtag/issues/879) | nb | `spell('1000001')` | `'en million og en'` | `'en million en' from ('en million en', 'én million en')` | `tests/test_grammar_germanic.py::TestNordicScaleWords::test_bokmal_writes_og_before_the_last_element_after_a_million` |
-
-### ne
-
-| Issue | Language | Input | Expected | Actual | Test |
-|---|---|---|---|---|---|
-| [#544](https://github.com/TigreGotico/numtag/issues/544) | ne | `तीन` | `['3']` | `[]` | `tests/test_open_issues_indic.py::test_ne_three_with_long_vowel` |
-| [#544](https://github.com/TigreGotico/numtag/issues/544) | ne | `साढे तीन` | `['3.5']` | `[]` | `tests/test_open_issues_indic.py::test_ne_three_with_long_vowel` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | ne | `साढे तीन हजार` | `['3500']` | `['1000'] from [('हजार', '1000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 
 ### nl
 
@@ -652,10 +627,7 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sl | `2 milijona in pol` | `['2500000']` | `['2000000.5'] from [('2 milijona in pol', '2000000.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sl | `dva milijona in pol` | `['2500000']` | `['2000000.5'] from [('dva milijona in pol', '2000000.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `eni ljudje so prišli` | `[]` | `[('eni', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_eni_is_some` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sl | `milijarda in pol` | `['1500000000']` | `['1000000000.5'] from [('milijarda in pol', '1000000000.5')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#99](https://github.com/TigreGotico/numtag/issues/99) | sl | `pet stotin tisoč` | `[('pet stotin tisoč', '500000', 'cardinal')]` | `[('pet stotin', '0.05', 'fraction'), ('tisoč', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_counted_hundreds_before_thousand` |
 | [#270](https://github.com/TigreGotico/numtag/issues/270) | sl | `pri enih ljudeh` | `[]` | `[('enih', '1', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_slovene_enih_is_some` |
 | [#742](https://github.com/TigreGotico/numtag/issues/742) | sl | `spell('3.5', decimals='digits')` | `'tri cele pet'` | `'tri cela pet'` | `tests/test_writer.py::TestSlovenian::test_the_whole_word_of_a_digit_reading_takes_the_plural_category` |
@@ -664,14 +636,12 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sr | `2 i po miliona` | `['2500000']` | `['2', '1000000'] from [('2', '2'), ('miliona', '1000000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `Došla su dvojica ljudi.` | `[('dvojica', '2', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_dvojica` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sr | `dva i po miliona` | `['2500000']` | `['2', '1000000'] from [('dva', '2'), ('miliona', '1000000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sr | `jedna i po milijarda` | `['1500000000']` | `['1', '1000000000'] from [('jedna', '1'), ('milijarda', '1000000000')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
-| [#1134](https://github.com/TigreGotico/numtag/issues/1134) | sr | `tri i po hiljade` | `['3500']` | `['3'] from [('tri', '3')]` | `tests/test_open_issues_misc.py::test_a_count_and_a_half_before_a_scale_word` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `tri i četvrt` | `[('tri i četvrt', '3.25', 'fraction')]` | `[('tri', '3', 'cardinal')]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_after_a_whole` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `troje dece` | `[('troje', '3', 'cardinal')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_collective_troje` |
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
+| [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `Бабилон 5 и по улози` | `['5']` | `['5.5'] from [('5 и по', '5.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
+| [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `формуле 1 и по томе` | `['1']` | `['1.5'] from [('1 и по', '1.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
 
 ### sw
 
@@ -748,6 +718,9 @@ The rows of each table are in the order of their input.
 |---|---|---|---|---|---|
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `210 calls in 53 languages` | `[]` | `[('az', '31/3', 'üçdə otuz bir', ['3', '31']), ('az', '32/3', 'üçdə otuz iki', ['3', '32']), ('kab', '31/3', 'waḥed u tlatin wis tlata', ['31', '3']), ('kab', ' …` | `tests/test_writer.py::TestRoundTrip::test_a_mixed_fraction_reads_as_its_parts_or_as_its_whole_value` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | several | `305 calls in 53 languages` | `[]` | `[('ca', 1, 21, 'un vint-i-unè', [('un', '1'), ('vint-i-unè', '21')]), ('ca', 1, 100, 'un centè', [('un', '1'), ('centè', '100')]), ('ca-ES-valencia', 1, 21, 'un …` | `tests/test_writer.py::TestRoundTrip::test_the_reader_reads_a_fraction_with_a_denominator_over_20_back_as_one_mention` |
+| [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
+| [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
+| [#1140](https://github.com/TigreGotico/numtag/issues/1140) | - | `no call` | `a true assertion` | `assert False` | `tests/test_consumer_api.py::test_a_preposition_stays_before_the_digits` |
 | [#293](https://github.com/TigreGotico/numtag/issues/293) | - | `no call` | `['nol']` | `["'", 'nol']` | `tests/test_writer.py::TestInterpreter::test_an_apostrophe_that_opens_a_rule_text_is_no_part_of_the_words` |
 | [#294](https://github.com/TigreGotico/numtag/issues/294) | variant | `spell('7/4') (the last of 3 calls)` | `['seperempat', 'tiga perempat', 'satu tiga perempat']` | `['seperempat', 'tiga keempat', 'tujuh keempat']` | `tests/test_writer.py::TestNamedDenominator::test_a_named_denominator_keeps_a_numerator_other_than_one` |
 

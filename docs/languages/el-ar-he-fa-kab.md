@@ -252,7 +252,7 @@ A Kabyle count of a scale noun has "n" between the count and the noun: "kṛad n
 
 ## A joiner prefix before a number
 
-In Hebrew and Arabic, the conjunction "and" is one letter, ו in Hebrew and و in Arabic, written joined to the next word. A joiner inside a number stays in the span: "עשרים ושלוש" is 23. A joiner before the first word of a number is no part of it, so the span starts after the letter. A one-letter article or preposition glued to a number word ("בשלושה") stays in the span of that word.
+In Hebrew and Arabic, the conjunction "and" is one letter, ו in Hebrew and و in Arabic, written joined to the next word. A joiner inside a number stays in the span: "עשרים ושלוש" is 23. A joiner before the first word of a number is no part of it, so the span starts after the letter. A one-letter article or preposition glued to a number word ("בשלושה") stays in the span of that word. In Hebrew, `numbers_to_digits` keeps the letter and writes a hyphen before the digits: "בשלושה ימים" is "ב-3 ימים". In Arabic and Maltese the letters go with the word ([#1140](https://github.com/TigreGotico/numtag/issues/1140)).
 
 ```python
 >>> read("עשרים ושלוש", "he")

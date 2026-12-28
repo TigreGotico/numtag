@@ -1,5 +1,21 @@
 # Changelog
 
+## [5.4.36a1](https://github.com/TigreGotico/numtag/tree/5.4.36a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.35a1...5.4.36a1)
+
+**Merged pull requests:**
+
+- fix: numbers\_to\_digits keeps a Hebrew prefix before the digits \(\#1083\) [\#1144](https://github.com/TigreGotico/numtag/pull/1144) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [5.4.35a1](https://github.com/TigreGotico/numtag/tree/5.4.35a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.34a1...5.4.35a1)
+
+**Merged pull requests:**
+
+- fix: a count and a half of a scale word in ten languages \(sr "tri i po hiljade" is 3500, sl "milijon in pol" is 1500000\) [\#1138](https://github.com/TigreGotico/numtag/pull/1138) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.4.34a1](https://github.com/TigreGotico/numtag/tree/5.4.34a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.4.33a1...5.4.34a1)
@@ -732,10 +748,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.36.0a1...4.37.0a1)
 
-**Merged pull requests:**
-
-- feat: Irish lexicon \(ga\), a writer for the counting form from 0 to 999,999,999,999 [\#986](https://github.com/TigreGotico/numtag/pull/986) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.36.0a1](https://github.com/TigreGotico/numtag/tree/4.36.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.35.0a1...4.36.0a1)
@@ -747,10 +759,6 @@
 ## [4.35.0a1](https://github.com/TigreGotico/numtag/tree/4.35.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.34.1a1...4.35.0a1)
-
-**Merged pull requests:**
-
-- feat: read and write Latvian numbers \(lv\) [\#984](https://github.com/TigreGotico/numtag/pull/984) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.34.1a1](https://github.com/TigreGotico/numtag/tree/4.34.1a1) (2026-12-25)
 
