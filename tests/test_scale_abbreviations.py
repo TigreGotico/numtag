@@ -248,15 +248,34 @@ def test_the_crowns_end_the_number(text, lang, found):
     # a distance, a size and a class before a name that starts with "Euro"
     ("won the 100m Euro title in 2016", "en", [("100", "100"), ("2016", "2016")]), ("the 400m Euro Championships", "en", [("400", "400")]),
     ("the 1500 m Euro Indoor final", "en", [("1500", "1500")]), ("a 6m Euro pallet", "en", [("6", "6")]),
-    ("a 185B Euro engine", "en", [("185", "185")]), ("a 5 K Euro-6 truck", "en", [("5", "5"), ("6", "6")]), ("a 100M Euro deal", "en", [("100", "100")]),
+    ("a 185B Euro engine", "en", [("185", "185")]), ("a 5 K Euro-6 truck", "en", [("5", "5"), ("6", "6")]), ("a 100M Euro deal", "en", [("100M", "100000000")]),
     ("invested 100m Euro in 2016", "en", [("100m", "100000000"), ("2016", "2016")]), ("a loss of 100m Euro for the bank", "en", [("100m", "100000000")]),
     ("a 100m euro deal", "en", [("100m", "100000000")]), ("a 100M Euros deal", "en", [("100M", "100000000")]), ("3 mi de Euro", "pt-BR", [("3 mi", "3000000")]),
+    ("the 100m Euro final", "en", [("100", "100")]), ("the 100m Euro record", "en", [("100", "100")]), ("the 200m Euro semi-finals", "en", [("200", "200")]),
+    ("the 100m Euro semis", "en", [("100", "100")]), ("won 100m Euro gold", "en", [("100", "100")]), ("the 60m Euro sprint", "en", [("60", "60")]),
+    ("the 1500m Euro trials", "en", [("1500", "1500")]), ("the 400m Euro Games race", "en", [("400", "400")]), ("a 100m Euro race", "en", [("100", "100")]),
+    ("2b Euro Area government", "en", [("2", "2")]), ("2b euro area government", "en", [("2", "2")]),
+    # any other word after the currency, and a word after the slash
+    ("Il coûte 3 M Euro chaque année", "fr", [("3 M", "3000000")]), ("It cost 3m Euro last year", "en", [("3m", "3000000")]),
+    ("has grown into a 12bn Euro business", "en", [("12bn", "12000000000")]), ("a 50m Euro move", "en", [("50m", "50000000")]),
+    ("Le club paie €5 M/Saison", "fr", [("5 M", "5000000")]), ("The league pays $5 M/Season", "en", [("5 M", "5000000")]),
+    ("MNC No €5 M/year no change", "en", [("5 M", "5000000")]), ("on average 500 M Euro/ year", "en", [("500 M", "500000000")]),
+    ("$5 M & a car", "en", [("5 M", "5000000")]), ("$20 M & will send", "en", [("20 M", "20000000")]),
+    ("400 m dollars' worth of food", "en", [("400 m", "400000000")]), ("5 m EUR", "en", [("5 m", "5000000")]),
     # a size, a shop and sweets
+    ("$20 M/XL shirt", "en", [("20", "20")]), ("$20 M/2XL shirt", "en", [("20", "20"), ("2", "2")]), ("$20 M/L/XL", "en", [("20", "20")]), ("$9 M & A handbook", "en", [("9", "9")]),
+    ("$20 M & L", "en", [("20", "20")]), ("$20 M & XL shirts", "en", [("20", "20")]),
     ("$20 M/L t-shirt", "en", [("20", "20")]), ("$5 M & S voucher", "en", [("5", "5")]), ("$5 M & M's", "en", [("5", "5")]),
     ("$5 M/year", "en", [("5 M", "5000000")]),
 ])
 def test_the_name_of_a_currency_and_a_capital_after_a_space(text, lang, found):
     assert [(m, v) for m, v, _ in sure(text, lang)] == found
+
+
+@pytest.mark.xfail(strict=True, reason="#1122: a currency code that is also an abbreviation, after a length")
+@pytest.mark.parametrize("text", ["a 5 m SAR boat", "a 5 m CAD drawing"])
+def test_a_length_before_an_abbreviation_that_is_a_currency_code(text):
+    assert [v for _, v, _ in sure(text, "en")] == ["5"]
 
 
 @pytest.mark.parametrize("text, lang, found", [
