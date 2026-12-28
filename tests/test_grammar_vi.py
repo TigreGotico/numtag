@@ -280,7 +280,7 @@ def test_the_word_for_a_half_stays_in_digits(text, digits):
     ("50 năm cuộc đời", ["50"]), ("10 năm lần lượt là 90% và 86%", ["10", "90", "86"]), ("hai mươi năm người", ["20"]),
     ("hàng năm lần thứ hai", ["2"]), ("những năm bài hát", []), ("một phần năm giây", ["1"]), ("tháng năm người", []),
     ("thứ năm tuần này", ["5"]),
-    # "mỗi năm người" is mostly "each year people", "là năm cuộc" the year of an event. The first five are lines of TED2020 and WikiMatrix
+    # "mỗi năm người" is mostly "each year people", "là năm cuộc" the year of an event. The first five are from QED, TED2020 and WikiMatrix
     ("Bởi vì mỗi năm người thắng cuộc lại đến từ một nhóm bộ tộc khác.", ["1"]),
     ("tăng lương mỗi năm người tuyển dụng có thể dùng sự bí mật đó", []), ("hơn nữa mỗi năm người âm cũng chỉ lên có một lần", ["1"]),
     ("Đó là năm cuộc nội chiến kết thúc và cả một thập kí trước khi Albert Einstein được sinh ra!", ["1"]),
