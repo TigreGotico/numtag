@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.6.0a1](https://github.com/TigreGotico/numtag/tree/5.6.0a1) (2026-12-28)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.5.1a1...5.6.0a1)
+
+**Merged pull requests:**
+
+- feat: read and write Bosnian with its own number words \(hiljada, milion\) [\#1148](https://github.com/TigreGotico/numtag/pull/1148) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.5.1a1](https://github.com/TigreGotico/numtag/tree/5.5.1a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.5.0a1...5.5.1a1)
@@ -767,10 +775,6 @@
 ## [4.36.0a1](https://github.com/TigreGotico/numtag/tree/4.36.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.35.0a1...4.36.0a1)
-
-**Merged pull requests:**
-
-- feat: read and write Swahili numbers \(sw\) [\#991](https://github.com/TigreGotico/numtag/pull/991) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.35.0a1](https://github.com/TigreGotico/numtag/tree/4.35.0a1) (2026-12-25)
 
