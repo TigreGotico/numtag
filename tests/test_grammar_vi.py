@@ -7,7 +7,7 @@ numtag. The sources are in numtag/lexicon/vi.json.
 import pytest
 from helpers import read, sure
 
-from numtag import SpokenForm, numbers_to_digits, spell
+from numtag import SpokenForm, numbers_to_digits, spell, tag_mixed_measures
 
 C, O = "cardinal", "ordinal"
 UNITS = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"]
@@ -213,12 +213,11 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
 
 
 # Soha Tra Từ, «năm»: "nhà có năm người"; «không»: "số không". vtudien.com: «băm»
-# "Hà Nội băm sáu phố phường"; «rưỡi» "Hai tháng rưỡi".
+# "Hà Nội băm sáu phố phường".
 @pytest.mark.parametrize("text, values", [
-    pytest.param("nhà có năm người", ["5"], id="lone năm"),
+    pytest.param("chỉ năm con", ["5"], id="năm before con, also the year of an animal"),
     pytest.param("không", ["0"], id="lone không"),
     pytest.param("băm sáu", ["36"], id="băm"),
-    pytest.param("hai tháng rưỡi", ["2.5"], id="rưỡi after a noun"),
     pytest.param("3 triệu 5", ["3500000"], id="digits in the short form"),
     pytest.param("ba tư tuổi", ["34"], id="34, and Ba Tư (Persia)"),
     pytest.param("bà ấy năm tư tuổi", ["54"], id="54, and the fourth year"),
@@ -226,13 +225,80 @@ def test_a_last_decimal_that_is_also_the_year_is_not_sure():
     pytest.param("hai trăm nghìn một trăm gam", ["200000", "100"], id="a price and a hundred"),
     pytest.param("phòng hai trăm một", ["201"], id="a room number with no lẻ"),
     pytest.param("xe buýt số một trăm bốn", ["104"], id="a route number with no lẻ"),
-    pytest.param("ba mươi tám độ rưỡi", ["38.5"], id="rưỡi after the degree"),
+    pytest.param("một thế kỷ rưỡi", ["1", "0.5"], id="rưỡi after a noun of two words"),
     pytest.param("năm triệu chứng", ["5"], id="năm before a name of name_after_number"),
     pytest.param("năm giờ mới dậy", ["5"], id="năm giờ mới: five o'clock, not a year"),
     pytest.param("năm giờ đã dậy rồi", ["5"], id="năm giờ đã: five o'clock, not a year"),
 ])
 @pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader misses this number")
 def test_a_number_that_the_reader_misses(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+# vtudien.com, «rưỡi»: "Từ đặt sau một đơn vị chỉ số để nói một nửa của đơn vị ấy: Một đồng rưỡi; Một tháng rưỡi", "Hai tháng rưỡi"
+@pytest.mark.parametrize("text, count, value, unit", [
+    ("hai tháng rưỡi", "2", "2.5", "tháng"), ("ba mươi tám độ rưỡi", "38", "38.5", "độ"), ("một đồng rưỡi", "1", "1.5", "đồng"),
+    ("2 năm rưỡi", "2", "2.5", "năm"), ("năm tuần rưỡi", "5", "5.5", "tuần"), ("một trăm lẻ năm ngày rưỡi", "105", "105.5", "ngày"),
+    # WikiMatrix and TED2020
+    ("bảy ngày rưỡi", "7", "7.5", "ngày"), ("hai tiếng rưỡi", "2", "2.5", "tiếng"), ("12 cân rưỡi", "12", "12.5", "cân"),
+])
+def test_a_half_after_a_unit(text, count, value, unit):
+    assert vi(text) == [(text.split(f" {unit}")[0], count, C), ("rưỡi", "0.5", "fraction")]
+    assert [(m.text, m.value, m.unit) for m in tag_mixed_measures(text, "vi")] == [(text, value, unit)]
+
+
+@pytest.mark.parametrize("text, values", [
+    # one number with no unit, and half of the scale word
+    ("hai triệu rưỡi", ["2500000"]), ("hai rưỡi", ["2.5"]), ("đến 2 rưỡi chiều", ["2.5"]), ("hai trăm rưỡi nghìn", ["250000"]),
+    # the clock time 3:30 is no 3.5
+    ("ba giờ rưỡi", ["3"]),
+    # no count before the unit
+    ("tháng rưỡi", []), ("gấp rưỡi", []), ("năm tháng rưỡi", []),
+])
+def test_a_half_with_no_counted_unit(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+    assert tag_mixed_measures(text, "vi") == []
+
+
+@pytest.mark.parametrize("text, digits", [
+    ("hai tháng rưỡi", "2 tháng rưỡi"), ("đến hai rưỡi chiều", "đến 2 rưỡi chiều"), ("hai triệu rưỡi", "2500000"),
+])
+def test_the_word_for_a_half_stays_in_digits(text, digits):
+    assert numbers_to_digits(text, "vi") == digits
+    assert [v for _, v, _ in vi(digits)] == [v for _, v, _ in vi(text)]
+
+
+# Soha Tra Từ, «năm»: "nhà có năm người"; vtudien.com: «nhóm» "Chia mỗi nhóm năm người", «lần» "năm lần bảy lượt", «chương» "sách có
+# năm chương", «ngón» "Bàn tay năm ngón"
+@pytest.mark.parametrize("text, values", [
+    ("nhà có năm người", ["5"]), ("Chia mỗi nhóm năm người", ["5"]), ("sách có năm chương", ["5"]), ("bàn tay năm ngón", ["5"]),
+    ("đã dặn đi dặn lại năm lần", ["5"]),
+    # QED, TED2020 and WikiMatrix
+    ("Có năm loại nhà xây dựng", ["5"]), ("Trong vòng năm tuần", ["5"]), ("Cả năm chiếc đã di chuyển", ["5"]), ("ba đến năm tiếng", ["3", "5"]),
+    ("Có thêm năm người khác", ["5"]), ("Khoảng năm giây", ["5"]),
+    # the year, or a part of another number
+    ("50 năm cuộc đời", ["50"]), ("10 năm lần lượt là 90% và 86%", ["10", "90", "86"]), ("hai mươi năm người", ["20"]),
+    ("hàng năm lần thứ hai", ["2"]), ("những năm bài hát", []), ("một phần năm giây", ["1"]), ("tháng năm người", []),
+    ("thứ năm tuần này", ["5"]),
+    # "mỗi năm người" is mostly "each year people", "là năm cuộc" the year of an event. The first five are from QED, TED2020 and WikiMatrix
+    ("Bởi vì mỗi năm người thắng cuộc lại đến từ một nhóm bộ tộc khác.", ["1"]),
+    ("tăng lương mỗi năm người tuyển dụng có thể dùng sự bí mật đó", []), ("hơn nữa mỗi năm người âm cũng chỉ lên có một lần", ["1"]),
+    ("Đó là năm cuộc nội chiến kết thúc và cả một thập kí trước khi Albert Einstein được sinh ra!", ["1"]),
+    ("Đây là năm cuộc tàn sát Wounded Knee diễn ra.", []),
+    ("Đó là năm cuộc nội chiến", []), ("mỗi năm quả đạn", ["5"]), ("bao năm người ta vẫn thế", []), ("nửa năm người ta mới xong", []),
+    # nouns that are not in the list: the year of an animal, months, days
+    ("năm con Rồng", []), ("năm tháng qua", []), ("năm ngày", []),
+])
+def test_five_before_a_counted_noun(text, values):
+    assert [v for _, v, _ in vi(text)] == values
+
+
+@pytest.mark.parametrize("text, values", [
+    pytest.param("Cứ mỗi năm người lại có một người mắc chứng khó đọc", ["5", "1"], id="mỗi năm người: five people, not each year"),
+    pytest.param("cầu thủ Italia xuất sắc nhất năm lần thứ 5", ["5"], id="năm lần thứ: the year, not five times"),
+])
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#983: the vi reader takes the year for 5 or 5 for the year")
+def test_five_or_the_year_that_the_reader_mistakes(text, values):
     assert [v for _, v, _ in vi(text)] == values
 
 
@@ -585,7 +651,7 @@ def test_tu_after_a_joiner_is_four(text, value):
     ("xe buýt số ba mươi hai", "32"),
     ("số điện thoại không chín một hai ba bốn sáu bảy chín tám", "9 1 2 3 4 6 7 9 8"),
     ("gọi một một ba", "1 1 3"),
-    ("cháu bé hai tuổi rưỡi", "2"),
+    ("cháu bé hai tuổi rưỡi", "2 0.5"),
     ("bà tôi tám mươi tư tuổi", "84"),
     ("anh ấy ba mươi ba tuổi", "33"),
     ("con gái mười tám tháng tuổi", "18"),
@@ -598,7 +664,7 @@ def test_tu_after_a_joiner_is_four(text, value):
     ("huyết áp một trăm hai mươi trên tám mươi", "120 80"),
     ("huyết áp mười hai trên tám", "12 8"),
     ("sốt ba mươi chín độ", "39"),
-    ("sốt ba mươi tám độ rưỡi", "38"),
+    ("sốt ba mươi tám độ rưỡi", "38 0.5"),
     ("nhịp tim bảy mươi hai lần một phút", "72 1"),
     ("tiêm hai mũi cách nhau bốn tuần", "2 4"),
     ("nặng sáu mươi lăm ký, cao một mét bảy", "65 1 7"),

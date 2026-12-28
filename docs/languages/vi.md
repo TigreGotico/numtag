@@ -62,6 +62,7 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 | Short form | A digit after "trăm" or a scale word takes the next lower place: "ba trăm bảy" (370), "một nghìn hai" (1200) | Soha Tra Từ, «ba»: "ba trăm bảy (ba trăm bảy mươi)" |
 | 1 after a place | "một" right after "trăm" or a scale word starts a new number: "mười triệu một tháng" (ten million a month) is 10000000 and 1. The short form of 1 is "mốt" | Soha Tra Từ, «mốt»: "hai trăm mốt (hai trăm mười)" |
 | Half | "rưỡi" and "rưởi" after a number: half of the last place word: "một trăm rưỡi" (150), "một triệu rưỡi" (1500000) | vtudien.com, «rưởi»: "để chỉ một nửa của mỗi số ấy" |
+| Half after a unit | "rưỡi" after a count and a unit: 0.5, a number of its own: "một tháng rưỡi" | vtudien.com, «rưỡi»: "Từ đặt sau một đơn vị chỉ số để nói một nửa của đơn vị ấy: Một đồng rưỡi; Một tháng rưỡi" |
 | Decimal word | "phẩy" | CLDR 47 RBNF `vi`: `x.x: ←← phẩy →→;`, Soha Tra Từ, «phẩy» |
 
 ```python
@@ -74,7 +75,7 @@ An ordinal is "thứ" and the cardinal. The ordinals of 1, 2 and 4 are "thứ nh
 
 ## Homographs
 
-"năm" is 5 and the noun "year". "không" is 0 and the negation. "mốt", "tư" and "lăm" are also other words. None of them reads alone. "năm" reads inside a longer number, and "không" reads beside "phẩy". So "năm 2026" holds 2026 only, and "hai mươi năm" (twenty years) is 20. Before a scale word "năm" is the number: "một trăm năm nghìn" is 105000. "Linh năm nay" (Linh, this year) and "bán lẻ năm 2026" (retail in 2026) hold no 5.
+"năm" is 5 and the noun "year". "không" is 0 and the negation. "mốt", "tư" and "lăm" are also other words. None of them reads alone. "năm" reads inside a longer number and before a counted noun ("năm người", five people), and "không" reads beside "phẩy". So "năm 2026" holds 2026 only, and "hai mươi năm" (twenty years) is 20. Before a scale word "năm" is the number: "một trăm năm nghìn" is 105000. "Linh năm nay" (Linh, this year) and "bán lẻ năm 2026" (retail in 2026) hold no 5.
 
 "thứ năm" is the fifth, and "số tư" is number 4. "số năm" is number 5 and also "the number of years", so "năm" has the confidence 0.4 there. So a menu choice in the words "số năm" reads 5 only for a caller that accepts the confidence 0.4.
 
@@ -126,13 +127,13 @@ A short form before a noun has two meanings. "một triệu hai vé" is 1200000 
 
 ## Limits
 
-- "năm" alone is no 5 and "không" alone is no 0. "năm giờ" (five o'clock) and "năm phút" (five minutes) give 5, but "năm người" (five people) gives no number. After a number, the 5 has the confidence 0.4 ("thứ ba năm giờ chiều" is Tuesday at five). Before "giờ mới" and "giờ đã", "năm" is the year: "hai năm giờ mới gặp" gives 2.
+- "năm" alone is no 5 and "không" alone is no 0. "năm giờ" (five o'clock) and "năm phút" (five minutes) give 5, and so does "năm" before a counted noun such as "người", "lần", "loại" and "tuần": "năm người" (five people) gives 5. The list leaves out "con", "căn", "đội", "tháng" and "ngày", because "năm con Rồng" is the year of the Dragon, Năm Căn is a place and "năm tháng" is years and months. After a count, "hàng", "những" or "tháng", the word is the year: "hai mươi năm người" gives 20. After a number, the 5 has the confidence 0.4 ("thứ ba năm giờ chiều" is Tuesday at five). Before "giờ mới" and "giờ đã", "năm" is the year: "hai năm giờ mới gặp" gives 2.
 - A scale word needs a count, and "trăm" needs a count or the rest of its number: "trăm sáu" is 160, and "trăm người" gives no number. "trăm năm" gives no number, because it is also a hundred years.
 - "cả trăm hai mươi người" (a full 120 people) gives 20, because "cả trăm" is a vague quantity. "trăm sáu phẩy năm" gives 106.5. "hăm hai trăm" gives 2200, and "một triệu trăm hai" gives 1000120. "5 trăm sáu" gives 6, because a digit does not count "trăm".
 - "hăm ba người" gives 23. It can also mean to threaten three people.
 - "băm" (30) is not in the lexicon, because "băm" is also "to chop": "băm hai miếng thịt" is to chop two pieces of meat. So "băm sáu" (36) gives 6.
 - "3 triệu 5" (3500000) gives 3000000 and 5, because "3 triệu 5 cái" is also 3 million for five things.
-- A half needs its number right before it: "hai tháng rưỡi" (two months and a half) gives 2.
+- A half after a unit is a number of its own: "hai tháng rưỡi" (two months and a half) gives 2 and 0.5, and `tag_mixed_measures` gives 2.5 with the unit. The units are those of the lexicon list `unit_before_half`. "giờ" is not one of them, because "ba giờ rưỡi" is the time 3:30, so it gives 3. "một thế kỷ rưỡi" (a century and a half) gives 1.
 - "một trăm mấy" (a hundred and some) gives 100.
 - "hai mươi ba lô" is 23 lots and also 20 backpacks. It reads 23.
 - "hai trăm nghìn một trăm gam" (200000 for 100 grams) reads 200100, because "một nghìn một trăm người" is 1100 people.
