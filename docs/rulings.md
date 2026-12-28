@@ -30,6 +30,7 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Halves of a scale noun](reading-rules.md#halves-of-a-scale-noun)
 - [A short scale word after digits](reading-rules.md#a-short-scale-word-after-digits)
 - [A scale word that touches digits](reading-rules.md#a-scale-word-that-touches-digits)
+- [A Turkish scale word with "-lik"](reading-rules.md#a-turkish-scale-word-with--lik)
 - [A fraction of a scale word](reading-rules.md#a-fraction-of-a-scale-word)
 - [A scale noun with no count](reading-rules.md#a-scale-noun-with-no-count)
 

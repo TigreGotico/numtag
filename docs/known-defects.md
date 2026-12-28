@@ -233,8 +233,10 @@ The rows of each table are in the order of their input.
 | [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `-$2 million` | `'-2000000'` | `'2000000' from [('2 million', '2000000')]` | `tests/test_mark_after_a_currency_sign.py::test_a_minus_beside_a_currency_sign` |
 | [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `-$5` | `'-5'` | `'5'` | `tests/test_mark_after_a_currency_sign.py::test_a_minus_beside_a_currency_sign` |
 | [#273](https://github.com/TigreGotico/numtag/issues/273) | en | `2 hundred` | `[('2 hundred', '200', 'cardinal')]` | `[]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_before_hundred` |
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | en | `2½million` | `['2500000']` | `['2.5'] from [('2½', '2.5')]` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#1063](https://github.com/TigreGotico/numtag/issues/1063) | en | `30 hundredth of a second` | `a true assertion` | `assert not True from [('30 hundredth', '3000'), ('second', '2')]` | `tests/test_digits_before_an_ordinal.py::test_digits_and_a_scale_ordinal_below_its_scale` |
 | [#228](https://github.com/TigreGotico/numtag/issues/228) | en | `5 thousand 2 hundred` | `[('5 thousand 2 hundred', '5200', 'cardinal')]` | `[('5 thousand', '5000', 'cardinal')]` | `tests/test_grammar_en.py::TestOpenIssues::test_en_digit_groups_of_thousand_and_hundred` |
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | en | `5million5hundred` | `['5000500']` | `['5']` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#922](https://github.com/TigreGotico/numtag/issues/922) | en | `Pope Pius X (Italian: Pio X; born Giuseppe Melchiorre Sarto; 2 June 1835 – 20 August 1914) was head of the Catholic Church from 4 August 1903 until his death in August 1914.` | `[('X', '10'), ('X', '10')]` | `[('X', '10'), ('2', '2')] from [('X', '10'), ('2', '2'), ('1835', '1835'), ('20', '20'), ('1914', '1914'), ('4', '4'), ('1903', '1903'), ('1914', '1914')]` | `tests/test_open_issues_en.py::test_the_regnal_number_after_pio` |
 | [#1040](https://github.com/TigreGotico/numtag/issues/1040) | en | `Some cruise ships emit as much particulate matter as 1m cars.` | `['1000000']` | `['1']` | `tests/test_open_issues_misc.py::test_a_bare_m_before_people_or_things_is_a_million` |
 | [#908](https://github.com/TigreGotico/numtag/issues/908) | en | `The error was one hundredth of a second.` | `[('one hundredth', '0.01')]` | `[('one hundredth', '0.01'), ('second', '2')]` | `tests/test_open_issues_en.py::test_second_as_a_unit_of_time_is_no_number` |
@@ -251,6 +253,7 @@ The rows of each table are in the order of their input.
 | [#676](https://github.com/TigreGotico/numtag/issues/676) | en | `two one-hundredths` | `['0.02']` | `['2', '1'] from [('two', '2'), ('one', '1')]` | `tests/test_open_issues_en.py::test_one_hundredth_with_a_hyphen` |
 | [#166](https://github.com/TigreGotico/numtag/issues/166) | en | `two point five million three hundred` | `[('two point five million three hundred', '2500300', 'cardinal')]` | `[('two point five million', '2500000', 'cardinal'), ('three hundred', '300', 'cardinal')]` | `tests/test_grammar_en.py::test_en_a_group_after_a_decimal_scale_adds` |
 | [#1045](https://github.com/TigreGotico/numtag/issues/1045) | en | `£3 to 5m` | `['3', '5000000']` | `['3', '5']` | `tests/test_open_issues_misc.py::test_a_short_scale_word_in_a_money_text` |
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | en | `½million` | `['500000']` | `['0.5'] from [('½', '0.5')]` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#1078](https://github.com/TigreGotico/numtag/issues/1078) | en | `−£3m` | `'-3000000'` | `'3000000' from [('3m', '3000000')]` | `tests/test_mark_after_a_currency_sign.py::test_a_minus_beside_a_currency_sign` |
 
 ### eo
@@ -369,6 +372,7 @@ The rows of each table are in the order of their input.
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
 | [#302](https://github.com/TigreGotico/numtag/issues/302) | hi | `1970 अरब लीग शिखर सम्मेलन` | `[('1970', '1970', 'cardinal')]` | `[('1970 अरब', '1970000000000', 'cardinal')]` | `tests/test_grammar_hi.py::TestArabSenseOfArab::test_a_year_before_the_arab_league` |
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | hi | `5अरब देशों` | `['5']` | `['5000000000'] from [('5अरब', '5000000000')]` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#531](https://github.com/TigreGotico/numtag/issues/531) | hi | `spell('3500')` | `holds 'साढ़े तीन हजार'` | `['तीन हज़ार पाँच सौ', 'तीन हजार पाँच सौ', 'साढ़े तीन हज़ार']` | `tests/test_writer.py::TestHindi::test_hajar_after_a_scale_fraction` |
 | [#302](https://github.com/TigreGotico/numtag/issues/302) | hi | `पश्चिमी एशिया में एक अरब संप्रभु राज्य है` | `[('एक', '1', 'cardinal')]` | `[('एक अरब', '1000000000', 'cardinal')]` | `tests/test_grammar_hi.py::TestArabSenseOfArab::test_ek_arab_is_an_arab_before_a_noun` |
 | [#302](https://github.com/TigreGotico/numtag/issues/302) | hi | `बारह अरब जनजातियां` | `[('बारह', '12', 'cardinal')]` | `[('बारह अरब', '12000000000', 'cardinal')]` | `tests/test_grammar_hi.py::TestArabSenseOfArab::test_a_number_before_arab_tribes` |
@@ -406,6 +410,7 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | it | `5mila500` | `['5500']` | `['5']` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#601](https://github.com/TigreGotico/numtag/issues/601) | it | `Nel Salone de' Dugento a Firenze c'erano dugento poltrone.` | `[([41, 48], 'cardinal', '200')]` | `[([15, 22], 'cardinal', '200'), ([41, 48], 'cardinal', '200')] from [('Dugento', '200'), ('dugento', '200')]` | `tests/test_bench_gold_it.py::test_dugento_hall_name` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la grande prima di stasera` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_an_adjective_is_an_ordinal` |
 | [#976](https://github.com/TigreGotico/numtag/issues/976) | it | `la loro prima di campionato` | `[('prima', '1', 'ordinal')]` | `[]` | `tests/test_grammar_it.py::TestHomographs::test_prima_after_loro_is_an_ordinal` |
@@ -514,6 +519,7 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | nl | `5 Mrd` | `['5000000000']` | `['5']` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `Hij werd in 2019 derde` | `['2019', '3']` | `['673'] from [('2019 derde', '673')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 | [#1054](https://github.com/TigreGotico/numtag/issues/1054) | nl | `artikel 5 derde lid` | `['5', '3']` | `['5/3'] from [('5 derde', '5/3')]` | `tests/test_fractions_nl.py::test_digits_before_a_short_ordinal` |
 | [#295](https://github.com/TigreGotico/numtag/issues/295) | nl | `een elfde` | `[('een elfde', '1/11')]` | `[('een', '1'), ('elfde', '11')]` | `tests/test_open_issues_misc.py::test_the_fraction_spelling_reads_back_as_one_fraction` |
@@ -596,6 +602,7 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
+| [#1087](https://github.com/TigreGotico/numtag/issues/1087) | ru | `2-х тысячный отряд` | `['2000']` | `['2', '1000'] from [('2-х', '2'), ('тысячный', '1000')]` | `tests/test_open_issues_misc.py::test_a_scale_word_behind_digits` |
 | [#849](https://github.com/TigreGotico/numtag/issues/849) | ru | `нолю целым одной десятой (the last of 2 calls)` | `['1/10']` | `['0', '1/10'] from [('нолю', '0'), ('одной десятой', '0.1')]` | `tests/test_writer.py::TestRussian::test_a_decimal_in_the_dative_and_the_instrumental_reads_back` |
 | [#848](https://github.com/TigreGotico/numtag/issues/848) | ru | `три целых восемь тысяч шестьсот восемьдесят пять десятитысячных (the last of 2 calls)` | `['7737/2000']` | `['3800', '137/2000'] from [('три целых восемь тысяч', '3800'), ('шестьсот восемьдесят пять десятитысячных', '0.0685')]` | `tests/test_writer.py::TestRussian::test_a_decimal_with_a_thousands_word_in_the_numerator_reads_back` |
 | [#516](https://github.com/TigreGotico/numtag/issues/516) | ru | `тысячи тысяч` | `[]` | `[('тысячи', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::test_ru_thousands_of_thousands_reads_no_number` |

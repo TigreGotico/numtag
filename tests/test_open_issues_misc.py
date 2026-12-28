@@ -95,3 +95,12 @@ def test_a_bare_m_before_people_or_things_is_a_million(text, value):
 ])
 def test_a_short_scale_word_in_a_money_text(text, lang, expected):
     assert values(text, lang) == expected
+
+
+# #1087: no line of the OPUS text on disk has these forms
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1087: a scale word directly behind digits is lost in rare forms")
+@pytest.mark.parametrize("text, lang, value", [("½million", "en", "500000"), ("2½million", "en", "2500000"), ("5mila500", "it", "5500"),
+                                               ("5million5hundred", "en", "5000500"), ("5 Mrd", "nl", "5000000000"),
+                                               ("2-х тысячный отряд", "ru", "2000"), ("5अरब देशों", "hi", "5")])
+def test_a_scale_word_behind_digits(text, lang, value):
+    assert values(text, lang) == [value]
