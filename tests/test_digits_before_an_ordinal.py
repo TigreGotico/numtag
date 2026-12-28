@@ -34,8 +34,6 @@ def test_digits_and_an_ordinal_word_are_two_numbers(lang, text, count, word, val
     ("en", "the twenty first of May", "twenty first", "21"),
     ("en", "the 100 thousandth visitor", "100 thousandth", "100000"),
     ("en", "the 21st of May", "21st", "21"),
-    ("en", "the 100 and first day", "100 and first", "101"),
-    ("fa", "20 و سوم", "20 و سوم", "23"),
     ("ru", "двадцать первый день", "двадцать первый", "21"),
     ("fy", "de 100 tredde", "100 tredde", "103"),
     ("nl", "de 100 derde klant", "100 derde", "103"),

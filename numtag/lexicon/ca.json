@@ -1,5 +1,5 @@
 {
-  "format_version": 53,
+  "format_version": 54,
  "settings": {
   "scale": {
    "value": "long",
@@ -145,6 +145,7 @@
    ],
    "source": "ca.wikipedia \"Sistema horari de 24 hores\": \"el dia comença a les 00.00, just després de mitjanit i acaba a les 24.00\". \"la\" is the article of one o'clock: the Spanish DPD \"hora\" says \"el artículo debe ir en singular (la una\"; no Catalan quote. An hour and minutes written with a point next to one of these words are a time of day, not a decimal."
   },
+  "part_after_joiner": {"value": ["quart"], "source": "GIEC 17.2.2e (Papers/Languages/Iberian/Catalan/giec_17_2_numerals.html): \"un pollastre de quilo i quart\". AVL, Gramàtica normativa valenciana (Papers/Languages/Iberian/Catalan/avl_gramatica_normativa_valenciana.txt): \"Les quatre i quart\"."},
   "joiner": {
    "value": [
     "i"
