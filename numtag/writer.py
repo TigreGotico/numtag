@@ -9,6 +9,7 @@ docs/lexicon-format.md specifies the block.
 import re
 from bisect import bisect_right
 from collections.abc import Iterable
+from copy import deepcopy
 from dataclasses import dataclass, field, replace
 from enum import Enum
 from functools import cache
@@ -349,6 +350,12 @@ def capabilities(lang: str) -> dict:
     except UnsupportedLanguageError:
         return {"lang": lang, "reader": False, "writer": False, "forms": {}, "fraction": False, "scientific": False,
                 "scales": (), "decimals": (), "negative": False}
+    return deepcopy(_capabilities(name))
+
+
+@cache
+def _capabilities(name: str) -> dict:
+    """The table of the lexicon ``name``. Every call shares it, so a caller gets a copy."""
     block = writer_block(name)
     if block is None:
         return {"lang": name, "reader": True, "writer": False, "negative": False}
