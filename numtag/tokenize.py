@@ -525,9 +525,11 @@ def _word_tokens(text: str, start: int, end: int, gap: str, previous: Token | No
             folded = ""
     lookup = folded or word.casefold()
 
+    # the offset of each letter: a soft hyphen in the word is no letter
+    offsets = [start + k for k, char in enumerate(word) if char != SOFT_HYPHEN] if SOFT_HYPHEN in word else range(start, end)
+
     def span(a: int, b: int) -> tuple[str, int, int]:
-        """The text of the letters from ``a`` to ``b`` with its offsets: a soft hyphen in the word is no letter."""
-        offsets = [start + k for k, char in enumerate(word) if char != SOFT_HYPHEN]
+        """The text of the letters from ``a`` to ``b`` with its offsets."""
         first, last = offsets[a], offsets[b - 1] + 1
         return text[first:last], first, last
 
@@ -852,14 +854,29 @@ def _split_prefixes(tokens: list[Token], lexicon: "Lexicon") -> list[Token]:
     return found
 
 
+def _joiner_cuts(word: str, script: Script) -> list[int]:
+    """The places in ``word`` where a joiner prefix can end, the last first: not past the letters of the longest prefix,
+    and never in front of a mark. A character that folds to nothing, such as the Arabic tatweel, adds no letter, so of the
+    cuts behind the same letter only the last counts."""
+    longest = max((len(unicodedata.normalize("NFD", prefix)) for prefix in script.joiner_prefixes), default=0)
+    letters, cuts = 0, {}
+    for cut in range(1, len(word)):
+        letters += script.fold(word[cut - 1]) != ""
+        if letters > longest:
+            break
+        if not unicodedata.category(word[cut]).startswith("M"):
+            cuts[letters] = cut
+    return list(cuts.values())[::-1]
+
+
 def _joiner_split(token: Token, lexicon: "Lexicon") -> tuple[Token, Token] | None:
     """The joiner prefix and the rest of ``token`` when the rest is a number
     word, with or without a clitic prefix. The marks on the prefix letter go
     with the prefix ("وَ")."""
     script = lexicon.script
-    for cut in range(len(token.text) - 1, 0, -1):
+    for cut in _joiner_cuts(token.text, script):
         head, rest = token.text[:cut], token.text[cut:]
-        if script.fold(head) not in script.joiner_prefixes or unicodedata.category(rest[0]).startswith("M"):
+        if script.fold(head) not in script.joiner_prefixes:
             continue
         key = script.fold(rest)
         if key in lexicon.number_words or strip_clitic(key, lexicon):
@@ -888,8 +905,9 @@ class CompoundWord:
 def _split_compound(word: str, compound: CompoundWord) -> list[tuple[int, int]]:
     """The offsets of the fewest parts that ``word`` splits into; [] when it splits in no way. Among splits with as many
     parts, the one with the longest last part wins."""
-    # best[k]: the fewest parts that cover word[:k], as a list of offsets
-    best: dict[int, list[tuple[int, int]]] = {0: []}
+    # best[k]: the count of the fewest parts that cover word[:k], where the parts before the last one end, and the start of
+    # the last one
+    best: dict[int, tuple[int, int, int]] = {0: (0, 0, 0)}
     for covered in range(len(word)):
         if covered not in best:
             continue
@@ -902,11 +920,17 @@ def _split_compound(word: str, compound: CompoundWord) -> list[tuple[int, int]]:
                 if part not in compound.parts or (part in compound.inner and (start == 0 or end == len(word))) \
                         or (part in compound.last and end < len(word)):
                     continue
-                split = best[covered] + [(start, end)]
-                if end not in best or len(split) < len(best[end]):
-                    best[end] = split
-    found = best.get(len(word), [])
-    return found if len(found) > 1 else []
+                count = best[covered][0] + 1
+                if end not in best or count < best[end][0]:
+                    best[end] = count, covered, start
+    if len(word) not in best or best[len(word)][0] < 2:
+        return []
+    found, end = [], len(word)
+    while end:
+        _, covered, start = best[end]
+        found.append((start, end))
+        end = covered
+    return found[::-1]
 
 
 def _split_fused(word: str, lexicon: "Lexicon") -> list[tuple[int, int, str]]:
