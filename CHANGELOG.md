@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.9.1a2](https://github.com/TigreGotico/numtag/tree/5.9.1a2) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.1a1...5.9.1a2)
+
+**Merged pull requests:**
+
+- fix: "ten other places" in Ukrainian is not five [\#1169](https://github.com/TigreGotico/numtag/pull/1169) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- perf: read a long run of Persian words linked by the zero-width non-joiner in linear time [\#1168](https://github.com/TigreGotico/numtag/pull/1168) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.9.1a1](https://github.com/TigreGotico/numtag/tree/5.9.1a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.0a2...5.9.1a1)
@@ -723,10 +732,6 @@
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a5...4.42.0a1)
 
-**Merged pull requests:**
-
-- feat\(lb\): read and write Luxembourgish numbers [\#1007](https://github.com/TigreGotico/numtag/pull/1007) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-
 ## [4.41.2a5](https://github.com/TigreGotico/numtag/tree/4.41.2a5) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a4...4.41.2a5)
@@ -746,7 +751,6 @@
 **Merged pull requests:**
 
 - refactor: one function builds a rule for all writer scripts [\#1009](https://github.com/TigreGotico/numtag/pull/1009) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
-- test: read only the golden rows of the language that is checked [\#1006](https://github.com/TigreGotico/numtag/pull/1006) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.41.2a2](https://github.com/TigreGotico/numtag/tree/4.41.2a2) (2026-12-25)
 
