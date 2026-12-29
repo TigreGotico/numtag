@@ -394,7 +394,7 @@ The rows of each table are in the order of their input.
 | [#918](https://github.com/TigreGotico/numtag/issues/918) | hr | `Bilo ih je oko tisuće.` | `['tisuće']` | `[]` | `tests/test_vanished_words.py::test_a_known_vanished_word` |
 | [#747](https://github.com/TigreGotico/numtag/issues/747) | hr | `dva cijela i pedeset` | `[2.5]` | `[2.0, 50.0] from [('dva', '2'), ('pedeset', '50')]` | `tests/test_writer.py::TestCroatian::test_a_decimal_with_the_whole_word_reads_back` |
 | [#236](https://github.com/TigreGotico/numtag/issues/236) | hr | `par milijuna` | `[]` | `[('milijuna', '1000000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_croatian_par_before_a_scale_word` |
-| [#100](https://github.com/TigreGotico/numtag/issues/100) | hr | `stotine tisuća ljudi` | `[]` | `[('tisuća', '1000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_croatian_plural_hundreds_noun_without_count_before_thousand` |
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | hr | `par stotina tisuća kuna` | `[]` | `[('stotina tisuća', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_croatian_par_before_hundreds_of_thousands` |
 | [#885](https://github.com/TigreGotico/numtag/issues/885) | hr | `tisuću jedna desetina` | `[('tisuću jedna desetina', '100.1', 'fraction')]` | `[('tisuću jedna', '1001', 'cardinal'), ('desetina', '0.1', 'fraction')]` | `tests/test_grammar_slavic.py::TestScales::test_croatian_tenths_after_a_thousand` |
 
 ### hu
@@ -641,6 +641,14 @@ The rows of each table are in the order of their input.
 | [#251](https://github.com/TigreGotico/numtag/issues/251) | sr | `četvrt sata` | `[('četvrt', '0.25', 'fraction')]` | `[]` | `tests/test_grammar_sr.py::TestOpenIssues::test_quarter_noun_before_a_unit` |
 | [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `Бабилон 5 и по улози` | `['5']` | `['5.5'] from [('5 и по', '5.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
 | [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `формуле 1 и по томе` | `['1']` | `['1.5'] from [('1 и по', '1.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
+
+### sr-Latn
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | sr-Latn | `mnogo stotina hiljada ljudi` | `[]` | `[('stotina hiljada', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_serbian_mnogo_before_hundreds_of_thousands` |
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | sr-Latn | `puno stotina hiljada ljudi` | `[]` | `[('stotina hiljada', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_serbian_puno_before_hundreds_of_thousands` |
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | sr-Latn | `više stotina hiljada ljudi` | `[]` | `[('stotina hiljada', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_serbian_vise_before_hundreds_of_thousands` |
 
 ### sw
 
