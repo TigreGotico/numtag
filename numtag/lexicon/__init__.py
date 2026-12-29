@@ -791,6 +791,11 @@ class Lexicon:
             | (self.decimal_markers if self.decimal_marker_glued else frozenset())
 
     @cached_property
+    def longest_number_word(self) -> int:
+        """The letters of the longest number word."""
+        return max(map(len, self.number_words), default=1)
+
+    @cached_property
     def digit_scale_pattern(self) -> re.Pattern | None:
         """The scale words at the start of a word glued to digits, each with at most one unit word before it:
         ko "만" in "3만원", "만오천" in "1만오천원". A word of ``digit_scale_exceptions`` holds none, unless
