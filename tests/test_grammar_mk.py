@@ -55,6 +55,11 @@ def test_a_word_of_two_meanings_has_a_low_confidence():
     assert sure("Северниот пол", "mk") == [("пол", "0.5", 0.4)]
     assert sure("второ пиво", "mk") == [("второ", "2", 0.4)]
     assert sure("втор пат", "mk") == [("втор", "2", 1.0)]
+    # «четврт» is also a district of a town and a quarter: "градска четврт", "четврт кило" (drmj.eu)
+    assert sure("старата градска четврт", "mk") == [("четврт", "4", 0.4)]
+    assert sure("четврт кило", "mk") == [("четврт", "4", 0.4)]
+    assert sure("четврти ден", "mk") == [("четврти", "4", 1.0)]
+    assert sure("дваесет и четврт", "mk") == [("дваесет и четврт", "24", 1.0)]
 
 
 @pytest.mark.parametrize("text", [

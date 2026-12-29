@@ -54,6 +54,7 @@
    "value": false,
    "source": "structural, no external source: the cited pages show no comma between classes."
   },
+  "ten_joins_unit_ordinal": {"value": false, "source": "The ordinal 11th is one word, \"ग्यारहवाँ\", so \"ten\" and a unit ordinal are two numbers: CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml), %spellout-ordinal-masculine: \"7: =%spellout-cardinal=वाँ;\"; \"11: ग्यारह;\" in %spellout-cardinal"},
   "ordinal_style": {
    "value": "last_word",
    "source": "CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml), %spellout-ordinal-masculine: \"7: =%spellout-cardinal=वाँ;\": an ordinal is one word."

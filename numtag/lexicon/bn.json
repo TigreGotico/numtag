@@ -56,6 +56,7 @@
    "value": false,
    "source": "structural, no external source: the cited pages show no comma between classes."
   },
+  "ten_joins_unit_ordinal": {"value": false, "source": "The ordinal 11th is one word, \"এগারোতম\", so \"ten\" and a unit ordinal are two numbers: CLDR common/rbnf/bn.xml, commit 951424004be6 (Papers/Languages/Indo-Aryan/Bengali/cldr_rbnf_bn_951424004be6.xml), %spellout-ordinal: \"11: =%spellout-cardinal=তম;\" with the cardinal \"এগারো\" of this lexicon"},
   "ordinal_style": {
    "value": "last_word",
    "source": "en.wiktionary, \"Appendix:Bengali numerals\" (oldid 95460450; Papers/Languages/Indo-Aryan/Bengali/wikt_en_appendix_bengali_numerals.html): the ordinals 1 to 10 are words of their own (\"প্রথম (prothom)\")."

@@ -2416,10 +2416,7 @@ class Grammar:
             elif entry.standalone and self.tokens[j].gap != "-":
                 continue  # "dix premiers" is 10 and 1st, never 11th
             elif self.lex.ordinal_style == "last_word" \
-                    and (_room_for(prefix, value) or (teens and _teen(value))) \
-                    and (self.lex.ten_joins_unit_ordinal
-                         or not (len(value) == 1 and prefix.numerator.endswith("10"))):
-                # a unit ordinal joins no "ten": "ten third" is 10 and 3rd
+                    and (self._takes_ordinal(prefix, value) or (teens and _teen(value))):
                 found.append(Parse(end, prefix + Rational(value), Kind.ORDINAL,
                                    parts=_add_count(before, j, end, Rational(value))))
             elif self.lex.ordinal_style == "first_word" and _whole(prefix).endswith("00") \
@@ -2433,10 +2430,16 @@ class Grammar:
                                   ambiguous=rest.ambiguous or single and rest.end == end)
                           for rest in self._ordinal_rest(end, Rational(value), entry.ambiguous,
                                                          _piece(Role.COUNT, j, end, Rational(value)))]
-            elif self.lex.ordinal_style == "tail_words" and _room_for(prefix, value):
+            elif self.lex.ordinal_style == "tail_words" and self._takes_ordinal(prefix, value):
                 found += self._ordinal_rest(end, prefix + Rational(value), False,
                                             _add_count(before, j, end, Rational(value)))
         return found
+
+    def _takes_ordinal(self, count: Rational, value: str) -> bool:
+        """An ordinal word adds to ``count``. Where the teen ordinals are words of their own, a unit ordinal
+        joins no "ten": "ten third" is 10 and 3rd."""
+        return _room_for(count, value) and (self.lex.ten_joins_unit_ordinal
+                                            or not (len(value) == 1 and count.numerator.endswith("10")))
 
     def _ordinal_rest(self, j: int, value: Rational, ambiguous: bool, parts: Pieces) -> list[Parse]:
         """The parse so far, and in "every_word" and "tail_words" style each
@@ -2455,7 +2458,7 @@ class Grammar:
                           for ten in self._readings(k, "ten") if _round_ten(ten.value)]
         if self.lex.ordinal_style in ("every_word", "tail_words"):
             for entry in self._readings(j, "ordinal"):
-                if _room_for(value, entry.value):
+                if self._takes_ordinal(value, entry.value):
                     found += self._ordinal_rest(j + 1, value + Rational(entry.value), False,
                                                 _add_count(parts, j, j + 1, Rational(entry.value)))
         if self.lex.scale_ordinal_after_count and self.lex.ordinal_style == "every_word":

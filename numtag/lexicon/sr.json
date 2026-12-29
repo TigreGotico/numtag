@@ -96,6 +96,7 @@
    "value": false,
    "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/sr/pages/icu78-sr_Latn-renderings.txt): no rendering puts a comma between two groups of a number."
   },
+  "ten_joins_unit_ordinal": {"value": false, "source": "The ordinal 11th is one word, \"jedanaesti\", so \"ten\" and a unit ordinal are two numbers: ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/sr/pages/icu78-sr_Latn-renderings.txt): %spellout-ordinal writes \"jedanaesti\" for 11; the endings are those of the class sr.ordinal."},
   "ordinal_style": {
    "value": "last_word",
    "source": "Vikipedija (sr), \"Редни број\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/srwp-redni-broj.txt): \"сто педесети, милионити, двеста седамдесет пет хиљада осамсто тридесет седми\": only the last word is ordinal."

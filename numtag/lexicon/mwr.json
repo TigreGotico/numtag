@@ -155,6 +155,7 @@
    "value": false,
    "source": "structural, no external source: the cited pages show no comma between classes."
   },
+  "ten_joins_unit_ordinal": {"value": false, "source": "The ordinal 11th is one word, \"इगियारमौ\", so \"ten\" and a unit ordinal are two numbers: Bahal, Kalicharan (1964), Ādhunik Rājasthānī kā Saṃracanātmak Vyākaraṇ (Papers/Languages/Indo-Aryan/Marwari/bahal1964_adhunik_rajasthani_vyakaran.pdf), read from the page scan, §5.2.3, book p. 61: \"पैलौ दूजौ~बीजौ तीजौ चौथौ पांचमौ छठौ\"; \"छ से ऊपर के क्रमसूचकों की रचना गणनामूलकों के साथ -मौ प्रत्यय के योग से होती है\": \"सात सातमौ\", \"नव नमौ\", \"दस दसमौ\", \"इगियारै इगियारमौ\", \"बारै बारमौ\", \"तेरै तेरमौ\""},
   "ordinal_style": {
    "value": "last_word",
    "source": "CLDR 49 RBNF hi (unicode-org/cldr release-49, common/rbnf/hi.xml), %spellout-ordinal-masculine: \"7: =%spellout-cardinal=वाँ;\": an ordinal is one word."

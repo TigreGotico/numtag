@@ -55,6 +55,17 @@ Every word of a Russian cardinal declines, so a ten in the genitive, dative or a
 [('двадцати пяти', '25'), ('девять', '9')]
 ```
 
+A unit ordinal joins a ten from twenty up, and never ten: the ordinals from 11th to 19th are words of their own ("одиннадцатый"). So "десять первых лет" is 10 and 1st, and "двадцать первых" is 21st. In Russian, ten and a part word are a fraction: "десять пятых" is 2.
+
+```python
+>>> read('десять первых лет', 'ru')
+[('десять', '10'), ('первых', '1')]
+>>> read('двадцать первых', 'ru')
+[('двадцать первых', '21')]
+>>> read('deset prvních let', 'cs')
+[('deset', '10'), ('prvních', '1')]
+```
+
 ## Examples from the gold rows
 
 ```python
@@ -276,6 +287,15 @@ A count of men has its own forms, "двајца" and "петмина", and a num
 [('илјада и шестото', '1006')]
 ```
 
+"четврт" is the ordinal "fourth", and it is also two nouns: a district of a town ("градска четврт") and a quarter ("четврт кило"). So the lone word reads as 4 with the confidence 0.4. The usual form of the ordinal, "четврти", is sure.
+
+```python
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers('старата градска четврт', 'mk')]
+[('четврт', '4', 0.4)]
+>>> [(m.text, m.value, m.confidence) for m in tag_numbers('четврти кат', 'mk')]
+[('четврти', '4', 1.0)]
+```
+
 ## Bulgarian: the joiner of an ordinal
 
 The plural part word has the form of the masculine ordinal: "пети" is "fifths" and also "fifth". An ordinal of several words has "и" before its last word, so "сто и пети" is the 105th. With no "и", and where the words end, the count is over the parts: "сто пети" is 100/5. The confidence is low, because people write the ordinal without the "и" too. "десет трети" is sure: 13th is one word. Before a word the ordinal stays, because a text can leave the "и" out: "сто пети ред" is the 105th. After a ten it stays where the words end too: "двайсет пети" is the 25th, as no text that was read has such a count of parts. A form that names no parts, as "сто пета", is an ordinal in each place.
@@ -390,13 +410,15 @@ An ending that is also the ending of an ordinal has its own rule: [Counts with t
 
 ## Plural part words that are also ordinals
 
-In Russian, Ukrainian and Polish the plural part word has the form of the plural ordinal: "пятых" is "fifths" and also "fifth". A fraction in digits is written with a slash, so digits before such a word count things and the word is the ordinal: "3 пятых класса" is three fifth-grade classes. A count in words keeps the fraction, and a part word that is no ordinal form, as "четверти", keeps the fraction after digits too.
+In Russian, Ukrainian, Belarusian and Polish the plural part word has the form of the plural ordinal: "пятых" is "fifths" and also "fifth". A fraction in digits is written with a slash, so digits before such a word count things and the word is the ordinal: "3 пятых класса" is three fifth-grade classes. A count in words keeps the fraction, and a part word that is no ordinal form, as "четверти", keeps the fraction after digits too.
 
 ```python
 >>> read("В школе 3 пятых класса.", "ru")
 [('3', '3'), ('пятых', '5')]
 >>> read("W szkole 3 piąte klasy.", "pl")
 [('3', '3'), ('piąte', '5')]
+>>> read("7 дзясятых", "be")
+[('7', '7'), ('дзясятых', '10')]
 >>> read("три пятых", "ru")
 [('три пятых', '0.6')]
 >>> read("3 четверти", "ru")
