@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.7.0a1](https://github.com/TigreGotico/numtag/tree/5.7.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.6.0a1...5.7.0a1)
+
+**Merged pull requests:**
+
+- feat: write Belarusian, Icelandic, Macedonian and Tamil numbers \(be, is, mk, ta\) [\#1151](https://github.com/TigreGotico/numtag/pull/1151) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.6.0a1](https://github.com/TigreGotico/numtag/tree/5.6.0a1) (2026-12-28)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.5.1a1...5.6.0a1)
@@ -646,10 +654,6 @@
 ## [5.0.0a1](https://github.com/TigreGotico/numtag/tree/5.0.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.42.1a1...5.0.0a1)
-
-**Breaking changes:**
-
-- fix!: refuse a language with no lexicon instead of reading another language [\#992](https://github.com/TigreGotico/numtag/pull/992) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.42.1a1](https://github.com/TigreGotico/numtag/tree/4.42.1a1) (2026-12-26)
 
