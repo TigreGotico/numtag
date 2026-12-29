@@ -63,13 +63,44 @@ def test_the_pronoun_other_has_a_low_confidence():
 
 
 @pytest.mark.parametrize("text", [
-    "Мы адзін аднаго разумеем.", "адна адной", "адзін за адным",     # each other, one after another
+    "Мы адзін аднаго разумеем.", "адна адной", "адно адному", "адзін за адным",     # each other, one after another
     "адзін і той чалавек", "адны і тыя падзеі",                     # the same
     "сотні тысяч людзей", "мільярды зорак", "некалькі тысяч",       # an unknown amount
     "Сарока сядзіць на дрэве.",                                     # a magpie
 ])
 def test_no_number(text):
     assert read(text, "be") == []
+
+
+# Валочка, Зелянко 2012, p. 86: the apostrophe is inside the word, "сям’я", "двух’ярусны"
+@pytest.mark.parametrize("text, numbers", [
+    ("члены сем'і", []), ("структура сем’яў", []), ("23 семʼі", [("23", "23", C)]), ("двух’ярусны дом", []),
+    ("двух'ярусны", []), ("'два'", [("два", "2", C)]), ("’пяць’", [("пяць", "5", C)]),
+])
+def test_an_apostrophe_joins_the_letters_of_one_word(text, numbers):
+    assert read(text, "be") == numbers
+
+
+@pytest.mark.parametrize("text, numbers", [
+    ("у 2014 трэці раз", [("2014", "2014", C), ("трэці", "3", O)]),
+    ("4 Трэці дывізіён", [("4", "4", C), ("Трэці", "3", O)]),
+    ("у 19:24 трэці энергаблок", [("19", "19", C), ("24", "24", C), ("трэці", "3", O)]),
+    ("4 трэція палкі", [("4", "4", C), ("трэція", "3", O)]),
+    ("3 чвэрці", [("3 чвэрці", "0.75", F)]),  # «чвэрці» is no ordinal
+])
+def test_an_ordinal_after_digits_is_no_part(text, numbers):
+    assert read(text, "be") == numbers
+
+
+@pytest.mark.parametrize("text, numbers", [
+    ("дзве першыя кнігі", [("дзве", "2", C), ("першыя", "1", O)]),
+    ("37 першых сакратароў", [("37", "37", C), ("першых", "1", O)]),
+    ("З пачатку 1985 першыя два авіяпалка", [("1985", "1985", C), ("першыя", "1", O), ("два", "2", C)]),
+    ("стаяць два другія", [("два", "2", C), ("другія", "2", O)]),
+    ("адна першая", [("адна", "1", C), ("першая", "1", O)]),
+])
+def test_first_and_second_name_no_part(text, numbers):
+    assert read(text, "be") == numbers
 
 
 def test_two_numbers_stay_two():

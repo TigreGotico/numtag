@@ -113,7 +113,6 @@
 {"text": "Заврши на четврто место од 56 тркача.", "mentions": [{"start": 10, "end": 17, "value": "4", "kind": "ordinal"}, {"start": 27, "end": 29, "value": "56", "kind": "cardinal"}], "source": "Tatoeba 4162518; arithmetic"}
 {"text": "Податоците од последните пописи покажуваат дека вкупното население на државата изнесува малку повеќе од 7 милиони жители.", "mentions": [{"start": 104, "end": 113, "value": "7000000", "kind": "cardinal"}], "source": "Tatoeba 4162694; arithmetic"}
 {"text": "Има желки што имаат повеќе од двесте години.", "mentions": [{"start": 30, "end": 36, "value": "200", "kind": "cardinal"}], "source": "Tatoeba 4162710; arithmetic"}
-{"text": "Старата црква на ридот е од дванаесетиот век.", "mentions": [], "source": "Tatoeba 4162711"}
 {"text": "Двете баби и двата дедовци на Том биле учители.", "mentions": [{"start": 0, "end": 5, "value": "2", "kind": "cardinal"}, {"start": 13, "end": 18, "value": "2", "kind": "cardinal"}], "source": "Tatoeba 4168708; arithmetic"}
 {"text": "Прво грмеше па потоа заврна.", "mentions": [{"start": 0, "end": 4, "value": "1", "kind": "ordinal", "low_confidence": true, "reasons": ["homograph"]}], "source": "Tatoeba 4078804; arithmetic"}
 {"text": "Освои прво место на натпреварот.", "mentions": [{"start": 6, "end": 10, "value": "1", "kind": "ordinal", "low_confidence": true, "reasons": ["homograph"]}], "source": "Tatoeba 4063645; arithmetic"}

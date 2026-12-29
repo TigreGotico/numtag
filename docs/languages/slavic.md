@@ -14,9 +14,9 @@ numtag reads Russian, Ukrainian, Belarusian, Bulgarian, Macedonian, Polish, Czec
 |---|---|---|---|---|---|
 | Russian | every `ru` tag | `numtag/lexicon/ru.json` | short | 229 | 228 |
 | Ukrainian | every `uk` tag | `numtag/lexicon/uk.json` | short | 184 | 184 |
-| Belarusian | every `be` tag | `numtag/lexicon/be.json` | short | 182 | 182 |
+| Belarusian | every `be` tag | `numtag/lexicon/be.json` | short | 184 | 184 |
 | Bulgarian | every `bg` tag | `numtag/lexicon/bg.json` | short | 163 | 163 |
-| Macedonian | every `mk` tag | `numtag/lexicon/mk.json` | long | 164 | 164 |
+| Macedonian | every `mk` tag | `numtag/lexicon/mk.json` | long | 163 | 163 |
 | Polish | every `pl` tag | `numtag/lexicon/pl.json` | long | 167 | 167 |
 | Czech | every `cs` tag | `numtag/lexicon/cs.json` | long | 185 | 184 |
 | Slovak | every `sk` tag | `numtag/lexicon/sk.json` | long | 154 | 154 |
@@ -240,11 +240,19 @@ Each word and each setting in a lexicon carries the source of its rule. [../lexi
 
 "другі" is the ordinal of 2, and it is also the pronoun "another". Each of its forms has a low confidence. "сарака" is the genitive of "сорак" (40) and has one meaning: the bird is "сарока".
 
+"трэці" is the ordinal of 3, and it is also the plural of "трэць" (a third). After a count in words it is the part: "дзве трэці" is 2/3. After digits it is the ordinal, as "треті" is in Ukrainian.
+
+numtag reads the official spelling. It does not read the words of the older spelling, such as "дзьве" (2) and "дзьвесьце" (200): "дваццаць дзьве" gives 20 only.
+
 ```python
 >>> [(m.text, m.value, m.confidence < 0.5) for m in tag_numbers('у другой палове дня', 'be')]
 [('другой', '2', True), ('палове', '0.5', True)]
 >>> read('Мы плацім гаспадару сарака.', 'be')
 [('сарака', '40')]
+>>> read('у 2014 трэці раз', 'be')
+[('2014', '2014'), ('трэці', '3')]
+>>> read('дваццаць дзьве', 'be')
+[('дваццаць', '20')]
 ```
 
 ## Macedonian: the joiner and the counting forms
@@ -252,6 +260,8 @@ Each word and each setting in a lexicon carries the source of its rule. [../lexi
 "и" stands before the last part of a number: "триста дваесет и пет" is 325. Правопис на македонскиот јазик (2017), § 170, gives this rule. Printed text also leaves the "и" out, or repeats it, so the reader takes each form.
 
 A count of men has its own forms, "двајца" and "петмина", and a number word takes the article: "двете", "вториот". An approximate count in "-ина", as "триесетина", names no exact number and gives none.
+
+"шестото" is "the sixth", and it is also the neuter of "шестоти" (600th). The reader takes the sixth, so "илјада и шестото" is 1006 and never 1600.
 
 ```python
 >>> read('триста дваесет и пет', 'mk')
@@ -262,6 +272,8 @@ A count of men has its own forms, "двајца" and "петмина", and a num
 [('вториот', '2')]
 >>> read('пред триесетина минути', 'mk')
 []
+>>> read('илјада и шестото', 'mk')
+[('илјада и шестото', '1006')]
 ```
 
 ## Bulgarian: the joiner of an ordinal
