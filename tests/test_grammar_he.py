@@ -1,5 +1,7 @@
 """Hebrew grammar rules. Each expected value is worked out by hand in the
 comment beside it; sources are in numtag/lexicon/he.json."""
+import subprocess
+import sys
 import unittest
 
 import pytest
@@ -145,6 +147,14 @@ class TestPartWordsAndLoneDozen(unittest.TestCase):
         for text in ("ב-2 (שני) עותקים", "תוך 2 (שני) ימי עסקים"):
             with self.subTest(text=text):
                 self.assertEqual(he(text), [("2", "2", C), ("שני", "2", C)])
+
+    def test_a_row_of_dots_in_a_table_of_contents(self):
+        # chapter two, on page 12. A pattern that can split the row takes hours for 60 dots, so another process
+        # reads the text and the limit stops it
+        code = "\n".join(("from numtag import tag_numbers", "for dots in 60, 5000:",
+                          "    print([(m.value, m.kind.value) for m in tag_numbers('פרק שני ' + '.' * dots + ' 12', 'he')])"))
+        run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, check=True)
+        self.assertEqual(run.stdout, "[('2', 'cardinal'), ('12', 'cardinal')]\n" * 2)
 
     def test_the_masculine_second_keeps_its_count_in_a_longer_number(self):
         # 2/3; 20 + 2 = 22; 2 x 1000000; -2

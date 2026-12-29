@@ -24,7 +24,8 @@ EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
 EASTERN_DECIMAL_MARK = "٫"
 # The end of a clause with no other word before it. A comma, a closing bracket, a quote, dots that trail off
 # ("...") and a direction mark do not end a clause, and an opening bracket or a dash starts more of it.
-CLAUSE_END = re.compile(r"""(?:\.{2,}|[\s,…)\]}"'»”’״\u200e\u200f\u202a-\u202e\u2066-\u2069])*"""
+# "(?!\.)" takes a row of dots whole: a row that could split in parts would take exponential time.
+CLAUSE_END = re.compile(r"""(?:\.{2,}(?!\.)|[\s,…)\]}"'»”’״\u200e\u200f\u202a-\u202e\u2066-\u2069])*"""
                         r"""(?:\Z|(?<!\.)\.(?![.\w])|[!?;:׃](?!\w))""")
 
 # A weak number: an article alone before a noun, or a word with a common
