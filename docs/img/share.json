@@ -239,16 +239,16 @@
    "leader": false
   },
   {
-   "lang": "vi",
+   "lang": "mk",
    "rows": 163,
    "rows_right": 163,
    "share": 100.0,
    "leader": false
   },
   {
-   "lang": "mk",
-   "rows": 164,
-   "rows_right": 164,
+   "lang": "vi",
+   "rows": 163,
+   "rows_right": 163,
    "share": 100.0,
    "leader": false
   },
@@ -344,16 +344,16 @@
    "leader": false
   },
   {
-   "lang": "be",
-   "rows": 182,
-   "rows_right": 182,
+   "lang": "sq",
+   "rows": 183,
+   "rows_right": 183,
    "share": 100.0,
    "leader": false
   },
   {
-   "lang": "sq",
-   "rows": 183,
-   "rows_right": 183,
+   "lang": "be",
+   "rows": 184,
+   "rows_right": 184,
    "share": 100.0,
    "leader": false
   },
