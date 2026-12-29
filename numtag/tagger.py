@@ -22,6 +22,11 @@ from numtag.tokenize import (
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
 EASTERN_DECIMAL_MARK = "٫"
+# The end of a clause with no other word before it. A comma, a closing bracket, a quote, dots that trail off
+# ("...") and a direction mark do not end a clause, and an opening bracket or a dash starts more of it.
+# "(?!\.)" takes a row of dots whole: a row that could split in parts would take exponential time.
+CLAUSE_END = re.compile(r"""(?:\.{2,}(?!\.)|[\s,…)\]}"'»”’״\u200e\u200f\u202a-\u202e\u2066-\u2069])*"""
+                        r"""(?:\Z|(?<!\.)\.(?![.\w])|[!?;:׃](?!\w))""")
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -599,7 +604,9 @@ def _mention(text: str, lexicon: Lexicon, run: list[Token], i: int, start: int, 
         pieces = ((Role.MINUS, i, start, None),) + pieces
     kind = _kind(lexicon, words, parse)
     # "היום השני" is the second day; "השני עשר" stays 12
-    if len(words) == 1 and lexicon.script.fold(words[0].text) in lexicon.lone_ordinals:
+    if len(words) == 1 and (lexicon.script.fold(words[0].text) in lexicon.lone_ordinals
+                            or start == i and words[0].norm in lexicon.ordinals_before_stop
+                            and CLAUSE_END.match(text, words[0].end)):
         kind = Kind.ORDINAL
     span = (run[i].start, words[-1].end)
     return NumberMention(

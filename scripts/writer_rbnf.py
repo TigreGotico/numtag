@@ -187,7 +187,7 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
 
 
 ENTRY_KEYS = {"cldr", "file", "cardinal", "ordinal", "gender", "scale", "replace", "onp_words", "round", "maximum", "plural",
-              "ordinal_gender", "year", "decimal", "decimal_text", "rulesets", "note"}
+              "ordinal_gender", "year", "decimal_text", "rulesets", "note"}
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
 # (name, variant name, source[, "whole_only"]) for a later variant), the ordinal rule sets of each
@@ -283,11 +283,7 @@ TABLE = {
     "ka": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": None,
            "scale": ("long", "«მილიარდ» is 10^9 and «ბილიონ» 10^12, the long scale")},
     "kk": {"cldr": 45, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal",
-           "scale": ("short", "«миллиард» is 10^9 and «триллион» 10^12, the short scale"),
-           "decimal": ("The x.x rule reads the decimals as a count after a word of their power of ten, "
-                       "\"←← бүтін →%%fractions→;\" and %fractions \"100: жүзден ←%spellout-cardinal←;\". The writer "
-                       "block has no reading in that order, so the lexicon has no decimal word, and a number with "
-                       "decimals raises UnsupportedFormError.")},
+           "scale": ("short", "«миллиард» is 10^9 and «триллион» 10^12, the short scale")},
     "km": {"cldr": 44, "cardinal": "spellout-numbering", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE),
            "note": ("The cardinal form reads %spellout-numbering: %spellout-cardinal is \"0: =%spellout-numbering=;\" "
                     "alone, with no -x rule and no x.x rule.")},
@@ -533,8 +529,13 @@ def decimal_block(lang: str, xml: dict, cardinal: str) -> dict:
     if "decimal_text" in TABLE[lang]:
         text, why = TABLE[lang]["decimal_text"]
         rule, where = {"value": "x.x", "text": text}, f"{where}: {why}"
-    if "decimal" in TABLE[lang]:
-        return {"word": None, "places": 3, "source": f"{where}. {TABLE[lang]['decimal']}"}
+    if by_place := re.fullmatch(r"←← (\S+) →%%(\S+)→;", rule["text"]) if rule else None:
+        word, name = by_place.groups()
+        rows = [(r["value"], re.fullmatch(rf"(.+) ←%{cardinal}←;", r["text"])) for r in xml[name]]
+        places = [match.group(1) for k, (value, match) in enumerate(rows, 1) if match and value == "1" + "0" * k]
+        return {"word": word, "place_words": places, "places": 3, "read": "number", "source": (
+            f"{where} \"x.x: {rule['text']}\" and %{name} \"10: {xml[name][0]['text']}\", \"100: {xml[name][1]['text']}\": the whole "
+            "part, the word, the word of the power of ten and the decimals as one count.")}
     match = re.fullmatch(r"←←([\s\u200b]*)(\S+?)([\s\u200b]*)→→→?;", rule["text"]) if rule else None
     if not match:
         sys.exit(f"{lang}: the x.x rule {rule and rule['text']!r} is not «←← word →→»")

@@ -288,7 +288,10 @@ def test_a_value_that_is_no_number_raises_invalid_number_error(value, message):
     ("-3", "eu", {"case": "absolutive"}, "sign", r"^eu: case 'absolutive' has no form for -3$"),
     ("-3", "ar", {"form": "ordinal"}, "sign", r"^ordinals must be whole numbers from 1$"),
     ("2.5", "ar", {"form": "ordinal"}, "decimal", r"^ordinals must be whole numbers from 1$"),
-    ("0.5", "kk", {}, "decimal", r"^kk: no decimal word; a number with decimals has no reading$"),
+    ("0.5", "zh", {}, "decimal", r"^zh: no decimal word; a number with decimals has no reading$"),
+    ("0.5", "kk", {"decimals": "digits"}, "decimal", r"^kk: no digit by digit reading of decimals$"),
+    ("0.5", "kk", {"form": "digits"}, "decimal", r"^kk: no digit by digit reading of decimals$"),
+    ("0.000000000001", "kk", {"places": 12}, "decimal", r"^kk: no reading of more than 11 decimals$"),
     ("2.5", "en", {"decimals": "fraction"}, "decimal", r"^en: no fraction reading of decimals$"),
     ("1500", "zh", {"scientific": True}, "scientific", r"^zh: no scientific form$"),
 ])
@@ -320,19 +323,13 @@ def test_a_name_that_no_language_has_is_a_plain_value_error(call, message):
     assert type(raised.value) is ValueError
 
 
-# he writes no masculine ordinal 2 (#782); tests/test_capabilities.py holds the strict xfail
-REFUSED_CELLS = {("he", "ordinal", None), ("he", "ordinal", "masculine")}
-
-
 @pytest.mark.parametrize("lang", numtag.writer_languages())
 def test_capabilities_says_what_spell_writes(lang):
     table = numtag.capabilities(lang)
     for form, spec in table["forms"].items():
-        if (lang, form, None) not in REFUSED_CELLS:
-            assert numtag.spell("2", lang, form=form)
+        assert numtag.spell("2", lang, form=form)
         for gender in spec["genders"]:
-            if (lang, form, gender) not in REFUSED_CELLS:
-                assert numtag.spell("2", lang, form=form, gender=gender)
+            assert numtag.spell("2", lang, form=form, gender=gender)
         for case, genders in spec["cases"].items():
             for gender in genders:
                 assert numtag.spell("2", lang, form=form, case=case, gender=gender)

@@ -109,6 +109,7 @@ class TestSchema(unittest.TestCase):
     def test_the_converter_of_a_word_list_splits_phrases_and_folds_apostrophes(self):
         folded = {"after_short_form", "and_a_half", "and_a_quarter", "article_prefix", "cued_number", "decimal_unit_word",
                   "less_a_quarter", "name_after_number", "name_after_unit", "noun_after_number", "number_name",
+                  "ordinal_before_stop",
                   "partitive_cue", "percent_phrase", "vague_clitic", "vague_hundred_counter", "vague_of"}
         for key, f in WORD_FIELDS.items():
             words = ("d'un" if key in folded else "d’un", "mil")
@@ -201,12 +202,12 @@ class TestVersion(unittest.TestCase):
 
     def test_a_lexicon_with_another_version_is_refused_by_name(self):
         variants = Variants(self)
-        for version in (25, 61, 0, "62", None):
+        for version in (25, 62, 0, "63", None):
             data = _file("en")
             data["format_version"] = version
             variants.write("variant", data)
             with self.subTest(version=version), self.assertRaisesRegex(
-                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 62"):
+                    ValueError, rf"variant: format_version {version!r} is unknown; this loader reads version 63"):
                 load.__wrapped__("variant")
 
     def test_a_lexicon_with_no_required_key_is_refused_by_name(self):
@@ -344,6 +345,15 @@ class TestVersion(unittest.TestCase):
         variants.write("variant", data)
         with self.assertRaisesRegex(ValueError, "variant: unknown key 'many' in the whole word of decimal case 'nominative'"):
             load.__wrapped__("variant")
+
+    def test_place_words_need_the_number_read_and_a_word_for_each_place(self):
+        for change, message in (({"read": "digits"}, "need the decimal read 'number' and no other"),
+                                ({"variant_read": ["digits"]}, "need the decimal read 'number' and no other"),
+                                ({"place_words": ["оннан", "жүзден"]}, "are fewer than 'places'")):
+            data = _file("kk")
+            data["writer"]["decimal"].update(change)
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, f"variant: the decimal 'place_words' {message}"):
+                lexicon_module._check("variant", data)
 
     def test_a_cue_of_cued_number_needs_a_verdict_that_it_reads(self):
         variants = Variants(self)

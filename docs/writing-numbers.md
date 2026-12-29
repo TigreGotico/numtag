@@ -68,7 +68,7 @@ see: api.md, errors.md, round-trip.md
 | Value | How the decimals read |
 |---|---|
 | `"digits"` | One word for each decimal |
-| `"number"` | The decimals as one number |
+| `"number"` | The decimals as one number. In Kazakh the word of the power of ten comes first: «үш бүтін жүзден он төрт» is 3.14 |
 | `"fraction"` | The whole part with a whole word, and the decimals as a fraction of a power of ten |
 
 ```python

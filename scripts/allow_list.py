@@ -2075,7 +2075,6 @@ SRC.update({
  "he_above_maximum": HE_JSON + " cardinal form has the maximum 10^18 - 1, the writer's own limit, so spell raises ValueError above it; " + HE_ONP + " writes a power of ten («אחת כפול עשר בחזקת מאה») or the number with the scale word «טריליון», with the article «ה» for an ordinal.",
  "he_quadrillion": "Hebrew Wikipedia, «שמות מספרים» (Papers/Languages/Semitic/Hebrew/hewiki-שם_המספר-rev44323581.txt): \"ביליון (2), טריליון (3), קוודריליון (4), קווינטיליון (5)\"; \"יש 15 אפסים לפי השיטה האמריקנית\": in the American scale 10^15 is «קוודריליון», and the Academy list has it (Papers/Languages/Semitic/Hebrew/hewiki-שיחה_שמות_מספרים-academy-2013-quote.txt); " + HE_ONP + " writes a count of «אלף» before «טריליון» («אלף טריליון» for 10^15), which reads as the same number.",
  "he_ordinal_gender_above": "Hebrew Wikipedia, «שמות מספרים» (Papers/Languages/Semitic/Hebrew/hewiki-שם_המספר-rev44323581.txt): \"כאשר משתמשים במספר סודר מ־11 ומעלה, חוזרים להשתמש במספר היסודי ביידוע, ומתאימים את מין המספר למינו של שם העצם\": the cardinal of the gender of the noun, with the article; " + HE_ONP + " writes the masculine cardinal for gender=\"feminine\" («האחד עשר» for 11).",
- "he_ordinal_second": HE_JSON + " has no rule for the masculine ordinal 2 «שני»: the reader reads «שני» as the cardinal 2 (numtag issue 782), so spell raises UnsupportedFormError, a ValueError; " + HE_ONP + " writes «שני».",
  "he_ordinal_gender": "CLDR RBNF he (scripts/cldr/he.xml), %spellout-ordinal-feminine \"1: ראשונה;\", \"3: שלישית;\": the feminine ordinal 1 to 10 ends in «ה» or «ת»; " + HE_ONP + " writes the masculine ordinal for gender=\"feminine\".",
  "he_masculine": "CLDR RBNF he (scripts/cldr/he.xml), %spellout-cardinal-masculine \"3: שלושה;\", \"13: >> עשר;\" and %%and-masculine \"1: ו=%%spellout-numbering-m=;\": the masculine count is «שלושה», «ארבעה עשר»; " + HE_ONP + " writes the feminine count («שלוש», «ארבע עשרה») for gender=\"masculine\".",
  "he_decimal_number": "CLDR RBNF he (scripts/cldr/he.xml), %spellout-numbering \"x.x: << נקודה >>;\": the decimal word and the decimals; the call asks for digits=\"number\", so numtag reads the decimals as one number, «עשרים וחמש»; " + HE_ONP + " reads each decimal digit as one word, to 3 places, whatever `digits` says. Some of these spellings do not read back (numtag issue 788).",
@@ -2133,7 +2132,7 @@ def category_he(row, got):
         if got == {"err": "ValueError"}:
             if out is None: return None
             if number >= 10 ** 18: return "he_above_maximum" if out.startswith("ה") else None
-            return "he_ordinal_second" if number == 2 and kw.get("gender") != "feminine" and out == "שני" else None
+            return None
         if out is None or mine is None or not he_reads(row, mine): return None
         if number >= 10 ** 15 and "קוודריליון" in mine and "אלף טריליון" in out: return "he_quadrillion"
         if kw.get("gender") == "feminine" and number <= 10 and out == HE_ORD_M[int(number) - 1]: return "he_ordinal_gender"

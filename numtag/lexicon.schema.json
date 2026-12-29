@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TigreGotico/numtag/blob/dev/numtag/lexicon.schema.json",
-  "title": "numtag lexicon, format version 62",
+  "title": "numtag lexicon, format version 63",
   "type": "object",
   "properties": {
     "format_version": {
-      "const": 62
+      "const": 63
     },
     "extends": {
       "type": "string"
@@ -165,6 +165,7 @@
         "negative_particle": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "noun_after_count": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "lone_ordinal": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
+        "ordinal_before_stop": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "number_name": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "name_after_number": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
         "name_after_unit": {"properties": {"value": {"type": "array", "items": {"type": "string"}, "default": []}, "source": {"type": "string"}}, "required": ["value", "source"], "additionalProperties": false},
@@ -279,7 +280,7 @@
         },
         "decimal": {
           "type": "object",
-          "properties": {"word": {"type": ["string", "null"]}, "variant_word": {"type": "array", "items": {"type": "string"}}, "places": {"type": "integer", "minimum": 0}, "read": {"enum": ["digits", "number", "fraction"]}, "variant_read": {"type": "array", "items": {"enum": ["digits", "number", "fraction"]}}, "whole_ruleset": {"type": "string"}, "by_case": {"type": "object", "additionalProperties": {"type": "object", "properties": {"numerator": {"type": "string"}, "one": {"type": "string"}, "other": {"type": "string"}, "whole": {"type": "object", "properties": {"one": {"type": "string"}, "other": {"type": "string"}}, "required": ["one", "other"], "additionalProperties": {"type": "string"}}}, "required": ["numerator", "one", "other", "whole"], "additionalProperties": {"type": "string"}}}, "joined": {"type": "boolean", "default": false}, "ruleset": {"type": "string"}, "fraction_limit": {"type": "object", "properties": {"places": {"type": "integer", "minimum": 1}, "unless": {"type": "array", "items": {"type": "object", "properties": {"whole": {"type": "string"}, "numerator": {"type": "string"}, "numerator_below": {"type": "string", "pattern": "^[1-9][0-9]*$"}}, "minProperties": 1, "additionalProperties": false}}}, "additionalProperties": false}, "source": {"type": "string"}},
+          "properties": {"word": {"type": ["string", "null"]}, "place_words": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "variant_word": {"type": "array", "items": {"type": "string"}}, "places": {"type": "integer", "minimum": 0}, "read": {"enum": ["digits", "number", "fraction"]}, "variant_read": {"type": "array", "items": {"enum": ["digits", "number", "fraction"]}}, "whole_ruleset": {"type": "string"}, "by_case": {"type": "object", "additionalProperties": {"type": "object", "properties": {"numerator": {"type": "string"}, "one": {"type": "string"}, "other": {"type": "string"}, "whole": {"type": "object", "properties": {"one": {"type": "string"}, "other": {"type": "string"}}, "required": ["one", "other"], "additionalProperties": {"type": "string"}}}, "required": ["numerator", "one", "other", "whole"], "additionalProperties": {"type": "string"}}}, "joined": {"type": "boolean", "default": false}, "ruleset": {"type": "string"}, "fraction_limit": {"type": "object", "properties": {"places": {"type": "integer", "minimum": 1}, "unless": {"type": "array", "items": {"type": "object", "properties": {"whole": {"type": "string"}, "numerator": {"type": "string"}, "numerator_below": {"type": "string", "pattern": "^[1-9][0-9]*$"}}, "minProperties": 1, "additionalProperties": false}}}, "additionalProperties": false}, "source": {"type": "string"}},
           "required": ["word", "places", "source"],
           "anyOf": [{"properties": {"read": {"const": "fraction"}}, "required": ["read", "by_case"]}, {"properties": {"variant_read": {"contains": {"const": "fraction"}}}, "required": ["variant_read", "by_case"]}, {"not": {"anyOf": [{"properties": {"read": {"const": "fraction"}}, "required": ["read"]}, {"properties": {"variant_read": {"contains": {"const": "fraction"}}}, "required": ["variant_read"]}]}}],
           "additionalProperties": false
