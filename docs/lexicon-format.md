@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `63`. Required. |
+| `format_version` | The integer `64`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 63. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 64. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -326,6 +326,8 @@ Every role that makes forms (all but `ordinal_suffix`, `scale_abbreviation` and 
 | `numerator` | string | `""` | A denominator that stands alone as this numerator over it (ar "ربع" is 1/4). | ar: `{"word": "ثلث", "role": "denominator", "numerator": "1"}` |
 | `weak_alone` | boolean | `false` | A denominator that also names one part alone, with no count and no article, at the confidence of a homograph (eu "laurden"). A number, a decimal marker or a joiner before the word cancels it. On a scale entry, the scale word reads only when another number word follows it in the same number. Alone, it gives no mention (ru "тысячи двухсот" is 1200, "тысячи людей" holds no number). | eu: `{"word": "heren", "role": "denominator", "weak_alone": true}` |
 | `invariant` | boolean | `false` | A denominator with one form for every numerator (fa "سوم" in "دو سوم"). | fr-FR: `{"word": "tiers", "role": "denominator", "invariant": true}` |
+| `ends_phrase` | boolean | `false` | On a plural `denominator` that is also another word (uk "других", other): after a count in words it names parts only where the words end, and never after a count equal to its value. Before a word, the count and the word are two numbers. | uk: `{"word": "других", "role": "denominator", "value": "2", "plural": true, "ends_phrase": true}`: "десять других" is 10/2, and "десять других місць" is 10 and 2 |
+| `counted_by` | list of strings | none | On a `denominator` that is also an ordinal: the last words of the counts that it agrees with. After any other count in words it names no part. Without it, every count takes the word. | be: `{"word": "трэці", "role": "denominator", "value": "3", "plural": true, "counted_by": ["дзве", "тры", "чатыры"]}`: "дзве трэці" is 2/3, and "чатырнаццаць трэці" is 14 and the third |
 | `cardinal` | string | `""` | On a `denominator`: the cardinal word that it ends in when its last word takes a suffix (eu "hamarren" has "hamar"). So "hogeita hamarren bat" is one part of 30, with the confidence 0.4, because "-(r)en bat" also means "about". | eu: `{"word": "bosten", "role": "denominator", "cardinal": "bost"}` |
 | `teens` | boolean | `false` | A ten that takes a number from ten to nineteen after it, as well as a unit ("soixante-dix" is 70). | fr-FR: `{"word": "soixante", "role": "ten", "teens": true}` |
 | `after_article` | boolean | `false` | An ordinal read only after an ordinal article ("a noua", not "noua clădire"). | mt: `{"word": "ħames", "role": "ordinal", "after_article": true}` |
@@ -347,7 +349,7 @@ Every role that makes forms (all but `ordinal_suffix`, `scale_abbreviation` and 
 | `after_year` | boolean | `false` | On a plural scale word: the form stands with no article or count, so it can follow a year. Four digits from 1000 to 2099 with no group mark are then no count of it ("in 2020 millions of people" is 2020, and "2,020 millions" is 2020000000), unless a currency sign or code stands before them ("$2020 millions" is 2020000000). | en: `{"word": "millions", "role": "scale_noun", "rank": 1, "plural": true, "after_year": true}` |
 | `spaced` | boolean | `false` | On an `ordinal_ending`: the ending also follows the cardinal after a space. | ko: `{"word": "번째", "role": "ordinal_ending", "spaced": true}`, so "백두 번째" is the 102nd |
 
-A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`, `ablative_denominator`) reads `value`, `addend`, `initial`, `bound`, `before_decimals`, `cued`, `next_place`, `needs_joiner`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `after_year`, `context` and `weak_alone`. `half` reads `bound`, and `ordinal_ending` reads `spaced`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
+A role that gives a value (`unit`, `ten`, `hundred`, `collective`, `article_collective`, `denominator`, `ordinal`, `fraction`, `decimal_zero`, `value_word`, `unit_and_half`, `rational`, `teen`, `teen_suffix`, `prefix_addend`, `ablative_denominator`) reads `value`, `addend`, `initial`, `bound`, `before_decimals`, `cued`, `next_place`, `needs_joiner`, `takes_unit`, `takes_units`, `case`, `ordinal_unit`, `numerator`, `weak_alone`, `invariant`, `ends_phrase`, `counted_by`, `cardinal`, `teens`, `after_article`, `weak_at_end`, `joined_count`, `weak_after`, `weak_before`, `standalone`, `number_after` and `context`. A scale role reads `value`, `rank`, `count`, `counted`, `after_year`, `context` and `weak_alone`. `half` reads `bound`, and `ordinal_ending` reads `spaced`. `ordinal_scale` reads `value` and `after_article`. A mark role reads no key besides those that make forms.
 
 ### Context cues
 

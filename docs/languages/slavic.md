@@ -251,7 +251,7 @@ Each word and each setting in a lexicon carries the source of its rule. [../lexi
 
 "другі" is the ordinal of 2, and it is also the pronoun "another". Each of its forms has a low confidence. "сарака" is the genitive of "сорак" (40) and has one meaning: the bird is "сарока".
 
-"трэці" is the ordinal of 3, and it is also the plural of "трэць" (a third). After a count in words it is the part: "дзве трэці" is 2/3. After digits it is the ordinal, as "треті" is in Ukrainian.
+"трэці" is the ordinal of 3, and it is also the plural of "трэць" (a third). After "дзве", "тры" or "чатыры" it is the part: "дзве трэці" is 2/3. Each other count takes the genitive plural "трацей", so after it "трэці" is the ordinal: "чатырнаццаць трэці" is 14 and the third. "два" counts no feminine noun, so "дваццаць два трэці" is 22 and the third. After digits it is the ordinal too, as "треті" is in Ukrainian.
 
 numtag reads the official spelling. It does not read the words of the older spelling, such as "дзьве" (2) and "дзьвесьце" (200): "дваццаць дзьве" gives 20 only.
 
@@ -260,6 +260,8 @@ numtag reads the official spelling. It does not read the words of the older spel
 [('другой', '2', True), ('палове', '0.5', True)]
 >>> read('Мы плацім гаспадару сарака.', 'be')
 [('сарака', '40')]
+>>> read('дзве трэці', 'be'), read('у дзве тысячы чатырнаццаць трэці раз', 'be')
+([('дзве трэці', '2/3')], [('дзве тысячы чатырнаццаць', '2014'), ('трэці', '3')])
 >>> read('у 2014 трэці раз', 'be')
 [('2014', '2014'), ('трэці', '3')]
 >>> read('дваццаць дзьве', 'be')
@@ -426,6 +428,17 @@ In Russian, Ukrainian, Belarusian and Polish the plural part word has the form o
 ```
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "Дробные числительные пишутся раздельно, например: две пятых (2/5)".
+
+The plural of Ukrainian "другий" also means "other". After a count in words it names halves only where the words end, and never after a count of two. Before a word, the count and the ordinal are two numbers.
+
+```python
+>>> read("десять других", "uk"), read("десять других місць", "uk")
+([('десять других', '5')], [('десять', '10'), ('других', '2')])
+>>> read("дві другі книги", "uk")
+[('дві', '2'), ('другі', '2')]
+```
+
+> Горох, Тлумачення, «другий» (Papers/Languages/Slavic/Ukrainian/goroh_druhyi.html): "тільки мн. Інші з числа однорідних"
 
 ## Counts with the ending of an ordinal
 
