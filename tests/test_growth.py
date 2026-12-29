@@ -4,6 +4,8 @@ must stay below 12. A quadratic split search took 17 to 18 times as long on
 250 and 2000 copies of one number word, and more than 80 times as long on a
 run with joiners. Load on the machine only makes a ratio larger, so the
 lowest of up to ATTEMPTS measures counts."""
+import subprocess
+import sys
 import time
 import unittest
 from unittest import mock
@@ -77,6 +79,24 @@ class TestGrowth(unittest.TestCase):
         self.assertEqual(len(tag_numbers("tisuća " * 1500, "hr")), 1500)
         self.assertEqual(len(tag_numbers("mil " * 1500, "pt-PT")), 1500)
         self.assertEqual(tag_numbers("million " * 1500, "en"), [])
+
+    def test_one_long_word(self):
+        # a base64 string or a pasted link, and number words with no space between them
+        for unit, lang in (("x", "he"), ("x", "ar"), ("x", "mt"), ("و\u0640", "ar"), ("만", "ko"), ("tre", "nb"), ("zwei", "de")):
+            with self.subTest(unit=unit, lang=lang):
+                self.assert_linear(unit, lang, 500 // len(unit))
+
+    def test_forty_thousand_letters_beside_a_number(self):
+        # he "ושלושה" is "and three", ar "وعشرون" is "and twenty", nb "fem" is 5, ko "3만" is 30000. A split that folds or
+        # copies the word at each letter takes minutes, so another process reads the texts and the limit stops it
+        code = "\n".join(("from numtag import tag_numbers",
+                          "for lang, unit, word in (('he', 'x', 'ושלושה'), ('ar', 'x', 'وعشرون'), ('nb', 'x', 'fem'), ('ko', 'x', '3만')):",
+                          "    long = unit * 40000",
+                          "    for text in (word + ' ' + long, long + ' ' + word + ' ' + long, long + ' ' + word):",
+                          "        print(lang, *[m.value for m in tag_numbers(text, lang)])"))
+        run = subprocess.run([sys.executable, "-X", "utf8", "-c", code], capture_output=True, encoding="utf-8", timeout=60, check=True)
+        self.assertEqual(run.stdout.splitlines(),
+                         [f"{lang} {value}" for lang, value in (("he", 3), ("ar", 20), ("nb", 5), ("ko", 30000)) for _ in range(3)])
 
     def test_ordinary_text(self):
         for unit, lang in (("dois dias e três horas ", "pt-PT"), ("two days and three hours ", "en")):
