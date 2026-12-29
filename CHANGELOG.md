@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.9.0a1](https://github.com/TigreGotico/numtag/tree/5.9.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.8.1a2...5.9.0a1)
+
+**Merged pull requests:**
+
+- feat: speak Kazakh decimals and the Hebrew masculine second [\#1158](https://github.com/TigreGotico/numtag/pull/1158) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.8.1a2](https://github.com/TigreGotico/numtag/tree/5.8.1a2) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.8.1a1...5.8.1a2)
@@ -735,10 +743,6 @@
 ## [4.41.2a1](https://github.com/TigreGotico/numtag/tree/4.41.2a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a3...4.41.2a1)
-
-**Merged pull requests:**
-
-- fix: keep the count of one in sv, nn and nl ordinals, and read and write Greek part words [\#1003](https://github.com/TigreGotico/numtag/pull/1003) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.41.1a3](https://github.com/TigreGotico/numtag/tree/4.41.1a3) (2026-12-25)
 
