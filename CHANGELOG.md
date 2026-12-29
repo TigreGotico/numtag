@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.8.1a1](https://github.com/TigreGotico/numtag/tree/5.8.1a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.8.0a1...5.8.1a1)
+
+**Merged pull requests:**
+
+- fix: read "stotine tisuća" as an amount and "dva i četvrt miliona" as 2250000 \(hr, bs, sr\) [\#1157](https://github.com/TigreGotico/numtag/pull/1157) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.8.0a1](https://github.com/TigreGotico/numtag/tree/5.8.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.7.0a1...5.8.0a1)
@@ -751,10 +759,6 @@
 ## [4.41.0a2](https://github.com/TigreGotico/numtag/tree/4.41.0a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.0a1...4.41.0a2)
-
-**Merged pull requests:**
-
-- ci: fail a consumer check on a test that passes with numtag dev [\#1000](https://github.com/TigreGotico/numtag/pull/1000) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.41.0a1](https://github.com/TigreGotico/numtag/tree/4.41.0a1) (2026-12-25)
 

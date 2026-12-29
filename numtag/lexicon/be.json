@@ -1,5 +1,5 @@
 {
-  "format_version": 62,
+  "format_version": 63,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF be.xml (CLDR version 44), %spellout-cardinal-masculine \"1000000000: ←%spellout-cardinal-masculine← $(cardinal,one{мільярд}few{мільярды}other{мільярдаў})$[ →→];\", \"1000000000000: ←%spellout-cardinal-masculine← $(cardinal,one{трыльён}few{трыльёны}other{трылёнаў})$[ →→];\": «мільярд» is 10^9 and «трыльён» 10^12, the short scale."},
     "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/be.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""},

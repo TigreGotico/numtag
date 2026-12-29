@@ -640,7 +640,6 @@ class TestOpenIssues(unittest.TestCase):
     def test_bulgarian_counted_hundreds_before_thousand(self):
         self.assertEqual(read("пет стотици хиляди", "bg"), [("пет стотици хиляди", "500000", C)])
 
-    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/100")
     def test_croatian_plural_hundreds_noun_without_count_before_thousand(self):
         self.assertEqual(read("stotine tisuća ljudi", "hr"), [])
 
@@ -660,6 +659,22 @@ class TestOpenIssues(unittest.TestCase):
     @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
     def test_croatian_par_before_a_scale_word(self):
         self.assertEqual(read("par milijuna", "hr"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
+    def test_croatian_par_before_hundreds_of_thousands(self):
+        self.assertEqual(read("par stotina tisuća kuna", "hr"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
+    def test_serbian_vise_before_hundreds_of_thousands(self):
+        self.assertEqual(read("više stotina hiljada ljudi", "sr-Latn"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
+    def test_serbian_mnogo_before_hundreds_of_thousands(self):
+        self.assertEqual(read("mnogo stotina hiljada ljudi", "sr-Latn"), [])
+
+    @pytest.mark.xfail(strict=True, raises=AssertionError, reason="https://github.com/TigreGotico/numtag/issues/236")
+    def test_serbian_puno_before_hundreds_of_thousands(self):
+        self.assertEqual(read("puno stotina hiljada ljudi", "sr-Latn"), [])
 
     def test_croatian_desetak_before_a_scale_word(self):
         self.assertEqual(read("desetak milijuna", "hr"), [])

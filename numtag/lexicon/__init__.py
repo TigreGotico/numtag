@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 62
+FORMAT_VERSION = 63
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -393,6 +393,8 @@ class Lexicon:
     and_a_half: tuple[tuple[str, ...], ...] = _words("and_a_half", _folded_phrases, default=[])
     # "kasoro robo" in "saa nne kasoro robo": words that take a quarter from the number before them.
     less_a_quarter: tuple[tuple[str, ...], ...] = _words("less_a_quarter", _folded_phrases, default=[])
+    # "i četvrt" in "dva i četvrt miliona": words that add a quarter to a count before a scale word.
+    and_a_quarter: tuple[tuple[str, ...], ...] = _words("and_a_quarter", _folded_phrases, default=[])
     range_cues: frozenset[str] = _words("range_cue")
     # "yüzde" in "yüzde yüz": a percent word before the number, which then is the amount, never a homograph.
     percent_before: frozenset[str] = _words("percent_before", default=[])
