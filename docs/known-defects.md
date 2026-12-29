@@ -370,7 +370,6 @@ The rows of each table are in the order of their input.
 
 | Issue | Language | Input | Expected | Actual | Test |
 |---|---|---|---|---|---|
-| [#782](https://github.com/TigreGotico/numtag/issues/782) | he | `spell('2', form='ordinal', gender='masculine')` | `no error` | `UnsupportedFormError: rule set 'no-rule' has no rule for 2` | `tests/test_capabilities.py::test_the_refused_cells_spell` |
 | [#1139](https://github.com/TigreGotico/numtag/issues/1139) | he | `במאה ה-19` | `['19']` | `['100', '19'] from [('במאה', '100'), ('19', '19')]` | `tests/test_grammar_he.py::test_the_word_for_a_century_is_no_number` |
 | [#1139](https://github.com/TigreGotico/numtag/issues/1139) | he | `המאה ה-15` | `['15']` | `['100', '15'] from [('המאה', '100'), ('15', '15')]` | `tests/test_grammar_he.py::test_the_word_for_a_century_is_no_number` |
 | [#1139](https://github.com/TigreGotico/numtag/issues/1139) | he | `המאה התשיעית` | `['9']` | `['100', '9'] from [('המאה', '100'), ('התשיעית', '9')]` | `tests/test_grammar_he.py::test_the_word_for_a_century_is_no_number` |

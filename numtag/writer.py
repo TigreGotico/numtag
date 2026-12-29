@@ -373,7 +373,8 @@ def _capabilities(name: str) -> dict:
                        "names": tuple(sorted({n for v in variants for n in v.get("names", ())}
                                              | (_late_names(writer) if form == "cardinal" else set())))}
     scales = tuple(sorted({scale for spec in block["forms"].values() for scale in spec.get("scale", {})}))
-    decimals = ("digits", "number") + (("fraction",) if "by_case" in block["decimal"] else ())
+    decimals = (("number",) if "place_words" in block["decimal"] else ("digits", "number")) \
+        + (("fraction",) if "by_case" in block["decimal"] else ())
     return {"lang": name, "reader": is_reader(name), "writer": True, "forms": forms, "fraction": bool(block.get("fraction")),
             "scientific": "scientific" in block, "scales": scales,
             "decimals": decimals if block["decimal"]["word"] else (),
@@ -751,6 +752,13 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
         if whole == "0" and spec["whole"].get("zero") == "":
             return " ".join(([writer.minus(spec["numerator"])] if negative else []) + parts)
         return " ".join([writer.render(spec["numerator"], whole, negative), spec["whole"][_category(writer, spec["whole"], whole)], *parts])
+    if fraction and (place_words := writer.decimal.get("place_words")):
+        if decimals == "digits":
+            raise UnsupportedFormError(f"{writer.name}: no digit by digit reading of decimals", "decimal")
+        if len(fraction) > len(place_words):
+            raise UnsupportedFormError(f"{writer.name}: no reading of more than {len(place_words)} decimals", "decimal")
+        # kk "үш бүтін жүзден он төрт" is 3.14: the word of the hundredths, then their count
+        return " ".join([text, word, place_words[len(fraction) - 1], writer.render(ruleset, fraction.lstrip("0"))])
     if fraction:
         if decimals == "number":
             zeros = len(fraction) - len(fraction.lstrip("0"))
@@ -789,6 +797,8 @@ def _each_digit(writer: Writer, ruleset: str, negative: bool, whole: str, fracti
     if fraction and word is None:
         raise UnsupportedFormError(f"{writer.name}: no decimal word; a number with decimals has no reading",
                                    "decimal")
+    if fraction and "place_words" in writer.decimal:
+        raise UnsupportedFormError(f"{writer.name}: no digit by digit reading of decimals", "decimal")
     if fraction:
         words += [word, *[writer.render(ruleset, d) for d in fraction]]
         if writer.decimal.get("joined"):

@@ -25,6 +25,26 @@ def texts(lang: str, values: list[str], **options) -> list[str]:
 VALUES = ["0", "1", "2", "11", "21", "100", "101", "1000", "1001", "1000000"]
 
 
+class TestKazakhDecimals(unittest.TestCase):
+    """kk.xml %spellout-cardinal "x.x: ←← бүтін →%%fractions→;", %%fractions "10: оннан ←%spellout-cardinal←;",
+    "100: жүзден ←%spellout-cardinal←;", "1000: мыңнан ←%spellout-cardinal←;", "1000000: миллионнан ←%spellout-cardinal←;"."""
+
+    def test_the_power_of_ten_comes_before_the_count(self):
+        # kaz-tili.kz has the same two forms: "нөл бүтін оннан бес" and "сексен төрт бүтін жүзден он үш"
+        self.assertEqual(texts("kk", ["0.5", "84.13", "3.5", "3.14", "3.05", "2.125"]),
+                         ["нөл бүтін оннан бес", "сексен төрт бүтін жүзден он үш", "үш бүтін оннан бес", "үш бүтін жүзден он төрт",
+                          "үш бүтін жүзден бес", "екі бүтін мыңнан жүз жиырма бес"])
+
+    def test_the_places_and_the_sign(self):
+        self.assertEqual(texts("kk", ["3.14159", "-1.5", "2.0"]), ["үш бүтін мыңнан жүз қырық екі", "минус бір бүтін оннан бес", "екі"])
+        self.assertEqual(first("0.000001", "kk"), "нөл бүтін миллионнан бір")
+        # a whole number has no decimals to refuse; kk.xml %spellout-cardinal "2: екі;"
+        self.assertEqual(texts("kk", ["2", "2.00", "-2"], decimals="digits"), ["екі", "екі", "минус екі"])
+        with self.assertRaisesRegex(UnsupportedFormError, "^kk: no fraction form$"):
+            spell("1/2", "kk", decimals="digits")
+        self.assertEqual(texts("kk", ["3.14159"], places=1), ["үш бүтін оннан бір"])
+
+
 class TestRollback(unittest.TestCase):
     def test_af_ordinal_of_an_even_hundred_takes_the_rule_before(self):
         # af.xml %spellout-ordinal "20: =%spellout-numbering=ste;" before "102: ←%spellout-numbering← honderd→%%ord-ste→;",

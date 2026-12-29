@@ -1,5 +1,7 @@
 """Hebrew grammar rules. Each expected value is worked out by hand in the
 comment beside it; sources are in numtag/lexicon/he.json."""
+import subprocess
+import sys
 import unittest
 
 import pytest
@@ -122,6 +124,44 @@ class TestPartWordsAndLoneDozen(unittest.TestCase):
         # #782: "היום השני" is the second day; "שני ספרים" is two books
         self.assertEqual(he("היום השני"), [("השני", "2", O)])
         self.assertEqual(he("שני ספרים"), [("שני", "2", C)])
+
+    def test_the_bare_masculine_second_is_the_ordinal_where_no_word_follows(self):
+        # Hebrew Wikipedia: «פרק ראשון, פרק שני»; CLDR he: the count that stands alone is «שניים». «יום שני», the second day, is Monday
+        for text in ("שני", "פרק שני", "פרק שני.", "(פרק שני)", 'ה"פרק שני"', "יום שני", "ביום שני!", "פרק שני \n",
+                     "פרק שני: מבוא", "(פרק שני). מבוא", "פרק שני...", "פרק שני\u200f", "פרק שני\u200f. מבוא"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text)[0], ("שני", "2", O))
+
+    def test_the_bare_masculine_second_is_the_count_before_a_word(self):
+        # two children, two "experts", two (or three) books, Shani Cohen, on Monday morning
+        for text in ("שני ילדים", 'שני "מומחים"', "שני (או שלושה) ספרים", "שני – ארוכים", "שני, שלושה ילדים", "שני, 3 ילדים", "שני כהן", "ביום שני בבוקר", "שני\nילדים"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text)[0], ("שני", "2", C))
+
+    def test_the_count_keeps_its_noun_behind_a_mark(self):
+        # in 2 (two) copies; within 2 (two) business days; "two" children; two, (and) maybe three, children; two... children
+        for text in ("(שני) ילדים", '"שני" ילדים', "שני, אולי שלושה, ילדים", "שני, ואולי שלושה, ילדים", "שני... ילדים", "שני… ילדים",
+                     "שני\u200f ילדים", "שני ₪", "שני %", "פרק שני, קבוצה שנייה"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text)[0], ("שני", "2", C))
+        for text in ("ב-2 (שני) עותקים", "תוך 2 (שני) ימי עסקים"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text), [("2", "2", C), ("שני", "2", C)])
+
+    def test_a_row_of_dots_in_a_table_of_contents(self):
+        # chapter two, on page 12. A pattern that can split the row takes hours for 60 dots, so another process
+        # reads the text and the limit stops it
+        code = "\n".join(("from numtag import tag_numbers", "for dots in 60, 5000:",
+                          "    print([(m.value, m.kind.value) for m in tag_numbers('פרק שני ' + '.' * dots + ' 12', 'he')])"))
+        run = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=60, check=True)
+        self.assertEqual(run.stdout, "[('2', 'cardinal'), ('12', 'cardinal')]\n" * 2)
+
+    def test_the_masculine_second_keeps_its_count_in_a_longer_number(self):
+        # 2/3; 20 + 2 = 22; 2 x 1000000; -2
+        self.assertEqual(he("שני שלישים"), [("שני שלישים", "2/3", F)])
+        self.assertEqual(he("עשרים ושני"), [("עשרים ושני", "22", C)])
+        self.assertEqual(he("שני מיליון"), [("שני מיליון", "2000000", C)])
+        self.assertEqual(he("מינוס שני"), [("מינוס שני", "-2", C)])
 
     def test_a_plural_part_word_takes_the_count(self):
         # 3/1000 = 0.003 (#784); 3/9 = 1/3 (#783); 3/4 = 0.75 and 12/16 = 0.75 (#785)

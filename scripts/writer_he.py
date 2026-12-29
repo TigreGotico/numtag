@@ -21,7 +21,7 @@ SOURCES = "knowledge/wiki/audits/numtag/lang-ports/el-ar-he-fa-kab/sources/he/"
 WIKI = Path.home() / "AgentWorkspaces" / SOURCES
 CLDR_FILE = ROOT / "scripts/cldr/he.xml"
 CLDR = "CLDR RBNF he (common/rbnf/he.xml, unicode-org/cldr c0b65ae; scripts/cldr/he.xml)"
-ISSUES = {"ORD2": "782", "NINTH": "783", "THOUSANDTH": "784", "CHELEK": "785", "FIFTH": "786", "ZERO": "787", "DECNUM": "788"}
+ISSUES = {"NINTH": "783", "THOUSANDTH": "784", "CHELEK": "785", "FIFTH": "786", "ZERO": "787", "DECNUM": "788"}
 ACADEMY_F = "hewiki-שיחה_שמות_מספרים-academy-2013-quote.txt"
 HEWIKT_TRILLION_F = "hewikt-טריליון-extract.txt"
 HEWIKI_F = "hewiki-שם_המספר-rev44323581.txt"
@@ -123,7 +123,7 @@ THOUSANDS = ("אלף", "אלפיים", "שלושת אלפים", "ארבעת אל
              "תשעת אלפים", "עשרת אלפים")
 SCALES = [(6, "מיליון"), (9, "מיליארד"), (12, "טריליון"), (15, "קוודריליון")]
 MAXIMUM = "9" * 18
-ORD_M = ("ראשון", None, "שלישי", "רביעי", "חמישי", "שישי", "שביעי", "שמיני", "תשיעי", "עשירי")
+ORD_M = ("ראשון", "שני", "שלישי", "רביעי", "חמישי", "שישי", "שביעי", "שמיני", "תשיעי", "עשירי")
 ORD_FEM = ("ראשונה", "שנייה", "שלישית", "רביעית", "חמישית", "שישית", "שביעית", "שמינית", "תשיעית", "עשירית")
 PART_ONE = {5: "חמישית", 6: "שישית", 7: "שביעית", 8: "שמינית", 9: "תשיעית", 10: "עשירית", 100: "מאית", 1000: "אלפית"}
 PART_MANY = {5: "חמישיות", 6: "שישיות", 7: "שביעיות", 8: "שמיניות", 9: "תשיעיות", 10: "עשיריות", 100: "מאיות"}
@@ -208,8 +208,8 @@ ORD_CAP = (hewiki("כאשר משתמשים במספר סודר מ־11 ומעלה
            "ordinal there. The ordinal form goes to 10^18 - 1, the cardinal form of this writer. SILVER: no saved text prints the article before "
            "a number of two or more words other than «החמישה עשר»; its place before the first word only follows the printed «החמישה עשר». No saved text prints "
            + silver("האחד עשר") + "")
-ORD2 = ("The masculine ordinal 2 is «שני» (CLDR «2: שני;»). The reader reads «שני» as the cardinal 2 ({ORD2}), so the writer raises "
-        "UnsupportedFormError for the masculine ordinal 2 (the writer's own limit); the feminine «שנייה» reads back")
+ORD2 = ("The masculine ordinal 2 is «שני» (CLDR «2: שני;»). The same word is the count before a noun («שני ספרים»), so the reader reads the ordinal "
+        "only where no word follows («פרק שני»)")
 FRACTION_SRC = (hewiki("כאשר המכנה מעל 2 וקטן מ־5, יבואו המונה והמכנה בזכר כגון רבע, שני רבעים, שלושה רבעים, שני שלישים וכו'.",
                        "כאשר המכנה מעל 4, יבוא המונה והמכנה בנקבה כמו חמישית, שלוש חמישיות.",
                        "שלושה חדרים וחצי או שלושה וחצי חדרים",
@@ -314,7 +314,7 @@ def unit(gender):
 
 def ordinal(name, words, first_source, above):
     """Ordinals 1 to 10 have words; 11 and up is the cardinal ``above`` with the article «ה» or none."""
-    rules = [R(i + 1, w if w else "=%no-rule=", first_source if i == 0 else (ORD2 if w is None else None)) for i, w in enumerate(words)]
+    rules = [R(i + 1, w, first_source if i == 0 else ORD2 if w == "שני" else None) for i, w in enumerate(words)]
     return name, rules + [R(11, above)]
 
 
@@ -379,7 +379,7 @@ def variants(*names, source=None):
 
 def ruleset_source(name):
     if name == "no-rule":
-        return fill("A rule set with no rule: a number that has no word raises UnsupportedFormError. " + ORD2 + ". " + PART_NOTE)
+        return fill("A rule set with no rule: a number that has no word raises UnsupportedFormError. " + PART_NOTE)
     if name.startswith("ordinal"):
         return fill(ORD_SRC + ". " + ORD_CAP + ". " + ORD2)
     if name.startswith("part"):
