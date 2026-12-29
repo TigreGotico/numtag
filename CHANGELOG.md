@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.8.0a1](https://github.com/TigreGotico/numtag/tree/5.8.0a1) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.7.0a1...5.8.0a1)
+
+**Merged pull requests:**
+
+- feat: read Belarusian and Macedonian numbers [\#1154](https://github.com/TigreGotico/numtag/pull/1154) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.7.0a1](https://github.com/TigreGotico/numtag/tree/5.7.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.6.0a1...5.7.0a1)
@@ -755,10 +763,6 @@
 ## [4.40.0a2](https://github.com/TigreGotico/numtag/tree/4.40.0a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.40.0a1...4.40.0a2)
-
-**Merged pull requests:**
-
-- docs: the parts of a number whose scale stands before its count [\#999](https://github.com/TigreGotico/numtag/pull/999) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.40.0a1](https://github.com/TigreGotico/numtag/tree/4.40.0a1) (2026-12-25)
 
