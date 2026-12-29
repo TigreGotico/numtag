@@ -169,6 +169,8 @@ A ruling is a decided reading of a number phrase. This page links each section t
 - [Serbian in two scripts](languages/slavic.md#serbian-in-two-scripts)
 - [Bosnian and Croatian](languages/slavic.md#bosnian-and-croatian)
 - [The scale](languages/slavic.md#the-scale)
+- [Belarusian: "другі" and "сарака"](languages/slavic.md#belarusian-другі-and-сарака)
+- [Macedonian: the joiner and the counting forms](languages/slavic.md#macedonian-the-joiner-and-the-counting-forms)
 - [Bulgarian: the joiner of an ordinal](languages/slavic.md#bulgarian-the-joiner-of-an-ordinal)
 - [Bulgarian numbers with no noun](languages/slavic.md#bulgarian-numbers-with-no-noun)
 - [Croatian "jedna stotina"](languages/slavic.md#croatian-jedna-stotina)

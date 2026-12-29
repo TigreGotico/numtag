@@ -239,6 +239,13 @@
    "leader": false
   },
   {
+   "lang": "mk",
+   "rows": 163,
+   "rows_right": 163,
+   "share": 100.0,
+   "leader": false
+  },
+  {
    "lang": "vi",
    "rows": 163,
    "rows_right": 163,
@@ -340,6 +347,13 @@
    "lang": "sq",
    "rows": 183,
    "rows_right": 183,
+   "share": 100.0,
+   "leader": false
+  },
+  {
+   "lang": "be",
+   "rows": 184,
+   "rows_right": 184,
    "share": 100.0,
    "leader": false
   },

@@ -31,7 +31,7 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
                  "tr": (",", "virgül"), "az": (",", "tam", "vergül"),
                  "el": (",", "κόμμα"), "zh": (".", "点", "點"), "ja": (".", "点"), "ko": (".", "점"), "vi": (",", "phẩy"), "lb": (",", "komma"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
                  "fa": (".", "٫", "ممیز"), "kab": (",",),
-                 "ru": (",", "запятая"), "uk": (",", "кома"),
+                 "ru": (",", "запятая"), "uk": (",", "кома"), "be": (",", "коска"), "mk": (",", "запирка", "кома"),
                  "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek"),
                  "cs": (",",), "sk": (",", "celá", "celé", "celých", "čiarka"),
                  "sl": (",", "cela", "celi", "cele", "celih", "vejica"), "hr": (",", "zarez", "cijela", "cijelih", "cijele"),
@@ -57,8 +57,10 @@ DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula
 #: 16.4 Partitivos: "centésimo, -a", "milésimo, -a", "millonésimo, -a".
 #: pl: the denominators of pl.json, which are the ordinals of CLDR rbnf pl.xml.
 #: ru: Rozental (1985), § 45, item 3: "три целых и шесть седьмых"; CLDR rbnf ru.xml, and the denominators of ru.json.
+#: be: verbum.by, "цэлы": "Лік, які складаецца з адзінак", and the denominators of be.json.
 #: uk: CLDR rbnf uk.xml: "$(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>", and the denominators of uk.json.
 WHOLE_PART = {
+    "be": ({"цэлых", "цэлая", "цэлай", "цэлыя"}, r"(дзясят|сот|(дзесяці|ста)?(тысяч|(мі|бі|тры)ль(ён|ярд))н)(ая|ай|ую|ыя|ых|ым|ымі)"),
     "cs": ({"celá", "celé", "celých"}, r"(deset|set|(deseti|sta)?(tisíc|miliont|miliardt))in(a|ě|u|ou|y|ám|ách|ami)?"
                                        r"|(?!\w+in(a|ě|u|ou|y|ám|ách|ami)?$|půl$|čtvrt[ěií]?$)\w+"),
     "gl": ({"unidade", "unidades"}, r"(décim|centésim|(dez|cen)?(mil|(mi|bi|tri)llon)ésim)[oa]s?"),

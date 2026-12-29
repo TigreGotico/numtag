@@ -17,11 +17,11 @@ Each row is one lexicon in `numtag/lexicon/`. The columns answer these questions
 - **Vague words**: does `tag_vague_quantities` find amounts such as "several" ([vague-quantities.md](../vague-quantities.md))? "one" means one phrase only.
 - **Gold rows right**: how many rows of `tests/gold/<tag>.jsonl` does numtag read right? A dash means that the language has no gold file. The rows are the tests of the project, so [benchmarks.md](../benchmarks.md) has the evidence from outside.
 
-![Of 89 lexicons, 73 read cardinals, 72 read ordinals and 72 read fractions. 89 write cardinals, 80 write ordinals and 62 write fractions. 37 use the long scale.](../img/coverage.png)
+![Of 89 lexicons, 75 read cardinals, 74 read ordinals and 74 read fractions. 89 write cardinals, 80 write ordinals and 62 write fractions. 38 use the long scale.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from the lexicons.
 
-![40 of 59 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](../img/share.png)
+![42 of 61 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -55,7 +55,7 @@ The leader languages are the languages that a native speaker of the project revi
 | Arabic (Egyptian) | `arz` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | yes | no | - | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | Asturian | `ast` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 178 of 179 (99.4%) | [ibero.md](ibero.md) |
 | Azerbaijani | `az` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 176 of 176 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
-| Belarusian | `be` | no reader | cardinals, ordinals | - | no | no | - | - |
+| Belarusian | `be` | cardinals, ordinals, fractions | cardinals, ordinals | short | no | no | 184 of 184 (100.0%) | [slavic.md](slavic.md) |
 | Bulgarian | `bg` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 163 of 163 (100.0%) | [slavic.md](slavic.md) |
 | Bosnian | `bs` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | yes | - | [slavic.md](slavic.md) |
 | Catalan | `ca` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 230 of 232 (99.1%) | [ibero.md](ibero.md) |
@@ -93,7 +93,7 @@ The leader languages are the languages that a native speaker of the project revi
 | Lao | `lo` | no reader | cardinals, ordinals | - | no | no | - | - |
 | Lithuanian | `lt` | cardinals, ordinals, fractions | cardinals | short | no | yes | 167 of 167 (100.0%) | [baltic.md](baltic.md) |
 | Latvian | `lv` | cardinals, ordinals, fractions | cardinals | short | no | yes | 189 of 191 (99.0%) | [baltic.md](baltic.md) |
-| Macedonian | `mk` | no reader | cardinals, ordinals | - | no | no | - | - |
+| Macedonian | `mk` | cardinals, ordinals, fractions | cardinals, ordinals | long | no | no | 163 of 163 (100.0%) | [slavic.md](slavic.md) |
 | Malay | `ms` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | one | 161 of 162 (99.4%) | [it-ro-eu-id.md](it-ro-eu-id.md) |
 | Maltese | `mt` | cardinals, ordinals, fractions | cardinals | short | no | no | 182 of 185 (98.4%) | [el-ar-he-fa-kab.md](el-ar-he-fa-kab.md) |
 | Mirandese | `mwl` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 173 of 173 (100.0%) | [ibero.md](ibero.md) |
