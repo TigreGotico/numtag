@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.8.1a2](https://github.com/TigreGotico/numtag/tree/5.8.1a2) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.8.1a1...5.8.1a2)
+
+**Merged pull requests:**
+
+- perf: read the lexicon once for the capability table [\#1160](https://github.com/TigreGotico/numtag/pull/1160) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.8.1a1](https://github.com/TigreGotico/numtag/tree/5.8.1a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.8.0a1...5.8.1a1)
@@ -751,10 +759,6 @@
 ## [4.41.1a1](https://github.com/TigreGotico/numtag/tree/4.41.1a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.0a2...4.41.1a1)
-
-**Merged pull requests:**
-
-- fix\(sw\): write "na" before a hundred with nothing after it, from 1100 to 9900 [\#1002](https://github.com/TigreGotico/numtag/pull/1002) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.41.0a2](https://github.com/TigreGotico/numtag/tree/4.41.0a2) (2026-12-25)
 
