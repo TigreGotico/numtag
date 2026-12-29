@@ -1,5 +1,5 @@
 {
-  "format_version": 61,
+  "format_version": 62,
   "settings": {
     "half_of_scale": {"value": true, "source": "OPUS OpenSubtitles pl: \"Milion i pół?\": the half after \"i\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF pl renders 10^9 as \"miliard\" and 10^12 as \"bilion\": Polish counts in the long scale. Wiktionary (en), \"bilion\": \"trillion\", 10^12."},

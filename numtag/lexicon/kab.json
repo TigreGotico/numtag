@@ -1,5 +1,5 @@
 {
-  "format_version": 61,
+  "format_version": 62,
   "settings": {
     "half_of_scale": {"value": true, "source": "Tatoeba sentence 10728926 \"Ugar n umelyun d wezgen\" (\"more than a million and a half\"): the half after \"d\" is half of the scale word before it."},
     "scale": {

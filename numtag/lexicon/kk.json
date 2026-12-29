@@ -1,5 +1,5 @@
 {
-  "format_version": 61,
+  "format_version": 62,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF kk.xml (CLDR version 45), %spellout-cardinal \"1000000000: миллиард[ →→];\", \"1000000000000: триллион[ →→];\": «миллиард» is 10^9 and «триллион» 10^12, the short scale."},
     "decimal_mark": {"value": ",", "source": "Unicode CLDR release-44, common/main/kk.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<decimal>,</decimal>\""},
@@ -88,7 +88,7 @@
       ]}
     },
     "forms": {"cardinal": {"variants": [{"ruleset": "spellout-cardinal", "reason": "standard", "source": "CLDR RBNF kk.xml (CLDR version 45), %spellout-cardinal"}], "maximum": "999999999999999999"}, "ordinal": {"variants": [{"ruleset": "spellout-ordinal", "reason": "standard", "source": "CLDR RBNF kk.xml (CLDR version 45), %spellout-ordinal"}], "maximum": "999999999999999999"}},
-    "decimal": {"word": null, "places": 3, "source": "CLDR RBNF kk.xml (CLDR version 45), %spellout-cardinal. The x.x rule reads the decimals as a count after a word of their power of ten, \"←← бүтін →%%fractions→;\" and %fractions \"100: жүзден ←%spellout-cardinal←;\". The writer block has no reading in that order, so the lexicon has no decimal word, and a number with decimals raises UnsupportedFormError."},
+    "decimal": {"word": "бүтін", "place_words": ["оннан", "жүзден", "мыңнан", "он мыңнан", "жүз мыңнан", "миллионнан", "он миллионнан", "жүз миллионнан", "миллиардтан", "он миллиардтан", "жүз миллиардтан"], "places": 3, "read": "number", "source": "CLDR RBNF kk.xml (CLDR version 45), %spellout-cardinal \"x.x: ←← бүтін →%%fractions→;\" and %fractions \"10: оннан ←%spellout-cardinal←;\", \"100: жүзден ←%spellout-cardinal←;\": the whole part, the word, the word of the power of ten and the decimals as one count."},
     "fraction": null
   }
 }

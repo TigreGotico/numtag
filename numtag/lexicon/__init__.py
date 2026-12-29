@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 61
+FORMAT_VERSION = 62
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -371,6 +371,8 @@ class Lexicon:
     # Words as written that are ordinals where they stand alone and counts
     # inside a longer number (he "השני").
     lone_ordinals: frozenset[str]
+    # Words that are ordinals before a stop and counts before a word: he "פרק שני" is chapter two, "שני ספרים" is two books.
+    ordinals_before_stop: frozenset[str] = _words("ordinal_before_stop", _folded, default=[])
     articles: frozenset[str] = _words("article_one")
     of_words: frozenset[str] = _words("of")
     denominator_particles: frozenset[str]
@@ -952,7 +954,7 @@ RULE_KEYS = frozenset(("value", "radix", "text", "round", "source"))
 FORM_KEYS = frozenset(("variants", "gender", "case", "minimum", "maximum", "scale"))
 VARIANT_KEYS = frozenset(("ruleset", "reason", "source", "names", "whole_only"))
 DECIMAL_CASE_KEYS = frozenset(("numerator", "one", "other", "whole"))
-DECIMAL_KEYS = frozenset(("word", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
+DECIMAL_KEYS = frozenset(("word", "place_words", "variant_word", "places", "read", "variant_read", "whole_ruleset", "by_case",
                           "fraction_limit", "joined", "ruleset", "source"))
 SCIENTIFIC_KEYS = frozenset(("times", "source", "mantissa", "exponent", "after", "variants"))
 SCIENTIFIC_VARIANT_KEYS = frozenset(("names", "exponent", "after", "source"))
@@ -1142,6 +1144,11 @@ def _check_writer(lang: str, writer: dict) -> None:
     for read in [writer["decimal"].get("read", "digits"), *writer["decimal"].get("variant_read", [])]:
         if read not in ("digits", "number", "fraction"):
             raise ValueError(f"{lang}: the decimal read {read!r} is not 'digits', 'number' or 'fraction'")
+    if "place_words" in writer["decimal"]:
+        if [writer["decimal"].get("read"), *writer["decimal"].get("variant_read", [])] != ["number"]:
+            raise ValueError(f"{lang}: the decimal 'place_words' need the decimal read 'number' and no other")
+        if len(writer["decimal"]["place_words"]) < writer["decimal"]["places"]:
+            raise ValueError(f"{lang}: the decimal 'place_words' are fewer than 'places'")
     if "fraction" in [writer["decimal"].get("read"), *writer["decimal"].get("variant_read", [])]:
         if "by_case" not in writer["decimal"]:
             raise ValueError(f"{lang}: the decimal read 'fraction' needs 'by_case'")
