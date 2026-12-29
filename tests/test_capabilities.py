@@ -41,6 +41,35 @@ class TestNoWriter(unittest.TestCase):
             spell("1", "mt")
 
 
+def test_the_second_call_reads_no_lexicon(monkeypatch):
+    read, seen = numtag.lexicon._read, []
+    monkeypatch.setattr(numtag.lexicon, "_read", lambda lang: seen.append(lang) or read(lang))
+    numtag.writer._capabilities.cache_clear()
+    first = capabilities("de")
+    assert "de" in seen
+    seen.clear()
+    assert capabilities("de") == capabilities("de-AT") == first
+    assert seen == []
+
+
+def test_a_caller_that_changes_the_table_changes_its_own_copy():
+    before = repr(capabilities("ar"))
+    table = capabilities("ar")
+    table["forms"]["cardinal"]["cases"].clear()
+    table["forms"]["cardinal"]["maximum"] = "0"
+    del table["forms"]["ordinal"], table["reader"]
+    assert repr(capabilities("ar")) == before
+
+
+def test_an_unknown_language_raises_each_time():
+    for _ in range(3):
+        assert capabilities("xx")["writer"] is False
+        with pytest.raises(UnsupportedLanguageError):
+            spell("1", "xx")
+        with pytest.raises(UnsupportedLanguageError):
+            tag_numbers("1", "xx")
+
+
 def test_a_tag_resolves_to_its_lexicon():
     assert capabilities("pt")["lang"] == "pt-PT"
     assert capabilities("en-GB")["lang"] == "en"

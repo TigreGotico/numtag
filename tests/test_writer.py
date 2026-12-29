@@ -278,6 +278,8 @@ class Variants:
         test.addCleanup(writer_module._writer.cache_clear)
         writer_module._case_names.cache_clear()
         test.addCleanup(writer_module._case_names.cache_clear)
+        writer_module._capabilities.cache_clear()
+        test.addCleanup(writer_module._capabilities.cache_clear)
         test.addCleanup(load.cache_clear)
 
     def write(self, name: str, data: dict) -> None:
@@ -286,6 +288,7 @@ class Variants:
         target.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
         tagger_module.LEXICONS = tuple(sorted({*tagger_module.LEXICONS, name}))
         tagger_module.lexicon_name.cache_clear()
+        writer_module._capabilities.cache_clear()
         load.cache_clear()
 
 
