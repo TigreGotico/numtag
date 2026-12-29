@@ -371,16 +371,20 @@ Digits after a decimal marker are the decimal digits only when no part word foll
 
 > Slovar slovenskega knjižnega jezika (SSKJ², Fran), "stotinka" (knowledge/wiki/audits/numtag/follow-up-prs/sources/sl/fran-stotinka.txt): "del na sto enakih delov razdeljene merske enote", "mat. ena cela, pet stotink 1,05"
 
-Words follow the same rule. A count before a part word that is no power of ten is the numerator of that part, never a decimal digit. In Russian the whole part, "целых" and the fraction add, with or without "и": "две целых три пятых" is 2 3/5. No source here gives Ukrainian a whole part before such a fraction, so in "дві цілих три п'ятих" the whole part and the fraction are two numbers.
+Words follow the same rule. A count before a part word that is no power of ten is the numerator of that part, never a decimal digit. In Russian, Ukrainian and Belarusian the whole part, "целых" and the fraction add, with or without "и": "две целых три пятых" is 2 3/5, and Ukrainian "дві цілих і п'ять десятих" is 2.5.
 
 ```python
 >>> read("Ответ: две целых три пятых.", "ru")
 [('две целых три пятых', '2.6')]
 >>> read("Відповідь: дві цілих три п'ятих.", "uk")
-[('дві', '2'), ("три п'ятих", '0.6')]
+[("дві цілих три п'ятих", '2.6')]
+>>> read("дві цілих і п'ять десятих", "uk"), read("сем цэлых і пяць дзясятых", "be")
+([("дві цілих і п'ять десятих", '2.5')], [('сем цэлых і пяць дзясятых', '7.5')])
 ```
 
 > Д. Э. Розенталь, "Справочник по правописанию и литературной правке", 4th edition (1985), § 45, item 3: "три целых и шесть седьмых"
+>
+> Г. М. Колісник, І. В. Смаглій, Числівник (ДВНЗ УДХТУ, 2013), p. 22: "Змішані дроби можна читати як дві цілих і одна третя або дві цілих одна третя"
 
 ## Case endings after digits
 

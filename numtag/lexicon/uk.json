@@ -1,5 +1,5 @@
 {
-  "format_version": 63,
+  "format_version": 64,
   "settings": {
     "half_of_scale": {"value": true, "source": "OPUS uk: \"Бо який відморозок не захоче мільйона з половиною баксів собі в кишеню за вкрадений товар\": the half after \"з\" is half of the scale word before it."},
     "scale": {"value": "short", "source": "Кравчук, Янченко, «Математика 5» (2022), p. 31 (Papers/Languages/Slavic/Ukrainian/numerals/scale/kravchuk_yanchenko2022_p31_pdf34.png, read from the page image): «1 000 000 000 000 — один трильйон;», «1 000 000 000 000 000 — один квадрильйон;», «1 000 000 000 000 000 000 — один квінтильйон.», after «клас мільярдів»: a -illion counts in the short scale. СУМ-11, т. 1 (1970), p. 186, «більйон»: «Назва числа 1 000 000 000 і його цифрового позначення; тисяча мільйонів». CLDR RBNF uk departs from these sources: it renders 10^12 as \"один більйон\" and 10^15 as \"один більярд\". СУМ-20, т. 1 (2010), p. 517, gives «більйон» as «Те саме, що мільярд.», and its entry «більярд» has no number sense: «Гра кулями на спеціально обладнаному столі.» The entries of «більярд» keep the value of CLDR."},
@@ -27,6 +27,7 @@
   "words": {
     "digit_ending": {"value": ["ти", "ох", "ьох", "вох", "тьма"], "source": "«Правопис числівників» (Papers/Languages/Slavic/Ukrainian/zno_if_ua_pravopys_chyslivnykiv.html): \"кількісні числівники цифрами пишемо без нього: для 3 осіб (читаємо трьох ), за 5 днів , а не 3-х, 3-ох, 5-ти\". The norm calls the endings wrong, and texts have them. OPUS (Papers/Languages/Slavic/opus_digit_case_endings_pl_ru_uk_cs_bg_lt.txt): \"10-ти мільйонів\", \"32-ох мільйонів людей\", \"84-ьох мільйонів американців\", \"2-вох мільйонів дітей\", \"35-тьма мільярдами доларів\". \"-ма\" stays out: \"57-ма армія\" is the ordinal \"сьома\"."},
     "joiner": {"value": ["з", "із"], "source": "Wiktionary (en), \"половина\" and \"пів\" give the half; \"з\" (also \"із\") joins a half to a whole: a paraphrase, the usage example is not on those pages."},
+    "whole_part_joiner": {"value": ["і"], "source": "Г. М. Колісник, І. В. Смаглій, Числівник (ДВНЗ УДХТУ, 2013), p. 22 (Papers/Languages/Slavic/Ukrainian/numerals/udhtu2013_chyslivnyk_metod_vkazivky.pdf): \"Змішані дроби можна читати як дві цілих і одна третя або дві цілих одна третя\"."},
     "count_ending": {"value": ["2-х", "3-х", "4-х", "-ма", "7-ми", "8-ми", "00-ми"], "source": "OPUS (Papers/Languages/Slavic/opus_ordinal_like_count_endings_ru_uk_lt.txt): \"понад 4-х тисяч чоловік\", \"ризикнути 10-ма мільйонами\", \"до 8-ми\". They are the ends of \"двох\", \"трьох\", \"чотирьох\", \"десятьма\", \"восьми\" and \"шістьмастами\". \"90-ми\" is a decade. «Правопис числівників» (Papers/Languages/Slavic/Ukrainian/zno_if_ua_pravopys_chyslivnykiv.html) calls such endings wrong: \"за 5 днів , а не 3-х, 3-ох, 5-ти\"."},
     "decimal_marker": {"value": ["цілих", "ціла", "цілої"], "source": "CLDR RBNF uk: \"x.x: << $(cardinal,one{ціла}other{цілих})$ >%%fractions-feminine>;\" and the genitive \"цілої\"."},
     "minus": {"value": ["мінус"], "source": "CLDR RBNF uk: \"-x: мінус >>;\"."},
@@ -40,7 +41,7 @@
     "half_unit": {"value": [], "source": "Wiktionary (en), \"пів\": \"пів року\", \"half a year\": the half is its own word, read by the half role."},
     "abbreviation": {"value": [], "source": "No Ukrainian number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR common/main/uk.xml (unicode-org/cldr c0b65ae): the decimal symbol is a comma; a comma before the first digit marks decimals."},
-    "word_apostrophe": {"value": ["'", "’", "ʼ"], "source": "Український правопис (2019), § 7 \"Апостроф\": \"Апостроф пишемо перед\" я, ю, є, ї after a labial consonant, as in \"б’ю, п’ять, п’є\". The page writes U+2019, CLDR writes U+02BC, and texts also use U+0027: all three are the same letter."},
+    "word_apostrophe": {"value": ["'", "’", "ʼ", "`", "´"], "source": "Український правопис (2019), § 7 \"Апостроф\": \"Апостроф пишемо перед\" я, ю, є, ї after a labial consonant, as in \"б’ю, п’ять, п’є\". The page writes U+2019, CLDR writes U+02BC, and texts also use U+0027: all three are the same letter. LanguageTool, UkrainianWordTokenizer.java (Papers/Languages/Slavic/Ukrainian/languagetool_UkrainianWordTokenizer.java), WEIRD_APOSTROPH_PATTERN reads U+0060 and U+00B4 between a consonant and \"[єїюя]\" as the apostrophe that people type."},
     "ordinal_suffix_mark": {"value": ["-"], "source": "CLDR RBNF uk %digits-ordinal-masculine: \"0: =#,##0=-$(ordinal,few{ій}other{ий})$;\": the ordinal ending follows the digits after a hyphen."},
     "range_cue": {"value": ["між"], "source": "Wiktionary (en), \"між\": \"between, among\", expressing position in space or time."}
   },

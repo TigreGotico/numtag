@@ -412,6 +412,10 @@ class Grammar:
         joined = [i + 1] if policy != Joiner.NEVER and self._is_word(i, self.lex.joiners) else []
         return joined if policy == Joiner.REQUIRED else [i] + joined
 
+    def _after_whole_part(self, marker: int) -> list[int]:
+        """Where a fraction starts after the decimal marker and its own joiner: uk "дві цілих і одна третя"."""
+        return [marker + 2] if self._is_word(marker + 1, self.lex.whole_part_joiners) else []
+
     def _takes_multiplier(self, i: int) -> bool:
         return any(e.role in SCALE_ROLES for e in self._entries(i)) and not self.closes(i - 1) and not self._own_count(i) \
             and not self._names(i)
@@ -899,7 +903,7 @@ class Grammar:
         found = fractions + [(origin, end, written) for end, (parts, written, origin) in best.items()
                              if parts and end not in taken]
         if self.lex.decimal_fractions:
-            for start in starts:
+            for start in starts + self._after_whole_part(i):
                 found += [(start, end, written) for end, written in self._decimal_fractions(start)]
         return found
 
@@ -1597,9 +1601,14 @@ class Grammar:
         # sw "milioni mbili na robo tatu" is 2 750 000, as "milioni mbili na nusu" is 2 500 000
         part_of = ONE.scaled(last.unit if self.lex.scale_before_count and self.lex.half_of_scale else 0)
         starts = self._after_joiner(last.end, self.lex.joiner_before_half)
-        if self.lex.joiner_after_decimal_marker != Joiner.NEVER and self._is_word(last.end, self.lex.decimal_markers):
+        marked = self._is_word(last.end, self.lex.decimal_markers)
+        if marked and self.lex.joiner_after_decimal_marker != Joiner.NEVER:
             # "три целых и шесть седьмых": the whole part, its marker, a joiner and a fraction
             starts += self._after_joiner(last.end + 1, self.lex.joiner_after_decimal_marker)
+        # "дві цілих і одна третя", but "дві цілих і третя книга" is 2 and the third: the parts have a count
+        counted = marked and bool(self.lex.whole_part_joiners)
+        if counted:
+            starts += [last.end + 1] + self._after_whole_part(last.end)
         # "hogeita lau unitate eta bost hamarren": a noun for the whole part, a joiner and a fraction
         whole_noun = self._is_word(last.end, self.lex.whole_part_nouns)
         if whole_noun:
@@ -1634,6 +1643,10 @@ class Grammar:
                 # "tusen og to halve" is 1002/2
                 whole = {f.end for f in self._zero_and_thousand_parts(start, sure=False)}
                 fractions = [f for f in fractions if f.end not in whole]
+            if counted and j > last.end:
+                found += [replace(f, value=_sum(run) + f.value, parts=parts + f.parts)
+                          for f in fractions if f.parts and f.parts[0][0] == Role.COUNT]
+                continue
             found += [replace(f, value=_sum(run) + f.value * part_of, ambiguous=f in lone and f.ambiguous, parts=parts + f.parts,
                               # "hamar unitate eta bi heren" is 10 and 2/3, no decimal
                               decimal=f.decimal or whole_noun and j > last.end + 1

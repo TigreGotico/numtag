@@ -18,7 +18,7 @@ A file is a JSON object with these keys.
 
 | Key | Content |
 |---|---|
-| `format_version` | The integer `63`. Required. |
+| `format_version` | The integer `64`. Required. |
 | `extends` | The name of a base lexicon. Optional. |
 | `settings` | An object. Each key is a setting, and each value is `{"value": ..., "source": ...}`. |
 | `words` | An object. Each key is a word list, and each value is `{"value": [...], "source": ...}`. |
@@ -30,7 +30,7 @@ A file with no `extends` that reads numbers holds `settings`, `words` and `entri
 
 ### Version and refusal
 
-The loader reads `format_version` first. It reads only version 63. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
+The loader reads `format_version` first. It reads only version 64. It refuses a file with another version, or with none, and the error names the lexicon, the version of the file and the version that the loader reads. It also refuses a key that it does not read, and the error names the key and the place: the lexicon, a section, a setting, a word list, an inflection class or an entry. An entry holds only the keys that the loader reads for its role, so a key of another role is refused too.
 
 A change to this format adds a key, a role or a value, or changes what a key does. Such a change raises `format_version` by one. The same commit changes the schema, the loader, this page and a test, and moves every lexicon to the new version. The loader reads one version only.
 
@@ -229,6 +229,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `unspaced_word` | no | With `word_spaces` `false`: words that hold a number word and name no number. The tokenizer cuts each one whole, so no number reads inside it ("一共", "altogether"). | zh: `["一共", "一起"]` |
 | `unspaced_cued_word` | no | Words like those of `unspaced_word` that a neighbour can turn back into a number. The item holds `value`, `source` and an optional `context`, a list of cues as in [Context cues](#context-cues), with a `then` of `"number"` or `"word"`. `prev` names the piece right before the word in the same run. A `prev` item of two letters or more matches the letters right before the word in the same written word: `分之` before 百. `next` names words that the letters right after it start with. The tokenizer uses the first cue that matches: with `"number"` it does not cut the word whole, so the number word inside it reads. With no match, it cuts the word whole. A cue names literal words or `cue_` classes, not the built-in `@` classes. A `next` item `@<name>+<word>` matches one or more words of the class and then the word: `@zh_numeral+次` matches "十五次", not "九点". An optional `words` list limits a cue to those words of `value`: a cue with `"words": ["周三"]` applies only after 周三. | zh: 周三 is Wednesday in "下周三开会", but before 次 it is 周 and the count 3: "每周三次" |
 | `decimal_unit_word` | no | Words that join a whole number to a decimal fraction and nothing else. The word never marks a decimal on its own: a fraction whose denominator is a power of ten must follow it, with the joiner in between or not. So fr "deux unités et quinze centièmes" is 2.15 and "deux unités et quatre boîtes" is two numbers. | fr-FR: `["unité", "unités"]`; gl: `["unidade", "unidades"]` |
+| `whole_part_joiner` | no | Joiners between a decimal marker and a fraction. They join nothing else: "дві цілих і одна третя" is 7/3, "дві цілих і п'ять десятих" is 2.5, and "п'ять цілих і шість розбитих" is 5 and 6. With this list, a fraction right after the marker adds to the whole part too. The fraction has a count: "дві цілих і третя книга" is 2 and the 3rd. | uk: `["і"]` |
 | `year_noun` | no | A noun for a year. After it and a word of `ordinal_particle`, a number of 1000 or more is the year and no ordinal ("mwaka wa 1984"). | sw: `["mwaka"]` |
 | `whole_part_noun` | no | Nouns that end the whole part before a joiner and a fraction. The whole number and the fraction are then one number, and it is a decimal only when the denominator is a power of ten. So eu "hogeita lau unitate eta bost hamarren" is 24.5 and "hamar unitate eta bi heren" is 10 and 2/3, a fraction. | eu: `["unitate"]` |
 | `vague_before_count` | no | Vague words that take a word of `vague_count` after them, alone or with one scale word, into the vague quantity. | tr: `["birkaç"]` |
@@ -245,7 +246,7 @@ A word list holds a `value`, a list of strings, and a `source`. Every list may b
 | `vague_of` | no | A word that joins a plural scale word to the scale word that it counts, in `tag_vague_quantities` ("milhares de milhões"). | pt-PT: `["de"]` |
 | `vague_hundred_counter` | no | A vague quantity word that counts the hundred after it, so the hundred and a scale word after it name no number ("nekoliko sto tisuća"). | hr: `["nekoliko"]` |
 | `partitive_cue` | no | With `whole_count_before_part`: after this word in the same clause, a count of 1000 or more is a year or the whole of which a part is taken, so it takes no part word ("od pet tisuća trećina"). | hr: `["od", "u", "godine"]` |
-| `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: `["'", "’"]` |
+| `word_apostrophe` | no | Marks that join letters into one word ("п'ять"). | uk: ``["'", "’", "ʼ", "`", "´"]`` |
 
 ## Inflection classes
 

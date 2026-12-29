@@ -34,7 +34,7 @@ from numtag.tokenize import COMPOUND_MARK, SUFFIX_MARK, CompoundWord, Script, To
 
 _HERE = Path(__file__).parent
 
-FORMAT_VERSION = 63
+FORMAT_VERSION = 64
 # The verdicts of a context cue.
 CUE_VERDICTS = ("number", "word", "homograph")
 # A word in the text of a writer rule.
@@ -337,6 +337,8 @@ class Lexicon:
     whole_markers: frozenset[str] = _words("whole_marker", default=[])
     # "deux unités et quinze centièmes": a word that joins a whole number to a decimal fraction only.
     decimal_unit_words: frozenset[str] = _words("decimal_unit_word", _folded, default=[])
+    # uk "і" in "дві цілих і одна третя": a joiner between a decimal marker and a fraction, and nowhere else.
+    whole_part_joiners: frozenset[str] = _words("whole_part_joiner", default=[])
     # "unitate" in "hogeita lau unitate eta bost hamarren": a noun that ends the whole part before a fraction.
     whole_part_nouns: frozenset[str] = _words("whole_part_noun", default=[])
     minus_words: frozenset[str] = _words("minus")

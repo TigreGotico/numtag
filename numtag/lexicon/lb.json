@@ -1,5 +1,5 @@
 {
-  "format_version": 63,
+  "format_version": 64,
   "settings": {
     "scale": {"value": "long", "source": "CLDR RBNF lb (scripts/cldr/lb.xml), %spellout-numbering: \"1000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Milliard}other{Milliarden})$[ →→]\", \"1000000000000: ←%spellout-cardinal-feminine← $(cardinal,one{Billioun}other{Billiounen})$[ →→]\""},
     "whole_count_before_part": {"value": true, "source": "This rule is structural, with no outside source for a count of thousands. numtag issue 1035: \"dausend Drëttel\" is 1000/3, as \"zwee Drëttel\" is 2/3."},
