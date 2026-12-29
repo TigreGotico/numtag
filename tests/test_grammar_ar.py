@@ -87,6 +87,16 @@ class TestArabic(unittest.TestCase):
         self.assertEqual(ar("خلال السنوات الست عشرة الماضية"), [("الست عشرة", "16", C)])
         self.assertEqual(ar("الست-مئة"), [("الست-مئة", "600", C)])
 
+    def test_the_joiner_keeps_its_marks_and_its_tatweel(self):
+        # "and twenty": the joiner with three tatweel signs, with a fatha, and with both; the span is the number word.
+        # 100 + 20 = 120. The hamza above makes another letter of the joiner
+        twenty = "عشرون"
+        for joiner in ("و\u0640\u0640\u0640", "و\u064e", "و\u0640\u064e", "و\u064e\u0640"):
+            with self.subTest(joiner=ascii(joiner)):
+                self.assertEqual(ar(joiner + twenty), [(twenty, "20", "cardinal")])
+        self.assertEqual(ar("مئة و\u0640\u0640" + twenty), [("مئة و\u0640\u0640" + twenty, "120", "cardinal")])
+        self.assertEqual(ar("و\u0654" + twenty), [])
+
     def test_a_definite_group_and_one_ordinal_word_is_a_homograph(self):
         # "المئة والثاني" is the 102nd or "the hundred, and the second"; the ordinal with its ten is one number
         def confidences(text):
