@@ -17,6 +17,7 @@ READS = {
     "sr-Latn-BA": "sr-Latn", "zh-Hant-TW": "zh",
     "cy": "cy", "cy-GB": "cy", "cym": "cy", "ko": "ko", "ko-KR": "ko", "ko-KP": "ko", "kor": "ko", "vi": "vi",
     "vi-VN": "vi", "vie": "vi", "ga-IE": "ga", "sw-KE": "sw", "sw-TZ": "sw",
+    "be-BY": "be", "bel": "be", "is-IS": "is", "isl": "is", "mk-MK": "mk", "mkd": "mk", "ta-IN": "ta", "ta-LK": "ta", "tam": "ta",
     "bs": "bs", "bs-BA": "bs", "bos": "bs",
     "lb": "lb", "ltz": "lb", "lb-LU": "lb", "lb_lu": "lb", "lb-DE": "lb",
     # codes that BCP 47 or CLDR replaces with the code of the lexicon

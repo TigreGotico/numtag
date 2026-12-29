@@ -30,18 +30,18 @@ FRACTION_LISTS = ("denominator_first_particle", "fraction_over", "fraction_part"
 NAMES = {
     "acw": "Arabic (Hijazi)", "aeb": "Arabic (Tunisian)", "af": "Afrikaans", "afb": "Arabic (Gulf)", "am": "Amharic",
     "an": "Aragonese", "apc": "Arabic (Levantine)", "ar": "Arabic", "arq": "Arabic (Algerian)", "ars": "Arabic (Najdi)",
-    "ary": "Arabic (Moroccan)", "arz": "Arabic (Egyptian)", "ast": "Asturian", "az": "Azerbaijani", "bg": "Bulgarian",
+    "ary": "Arabic (Moroccan)", "arz": "Arabic (Egyptian)", "ast": "Asturian", "az": "Azerbaijani", "be": "Belarusian", "bg": "Bulgarian",
     "bn": "Bengali", "bs": "Bosnian", "ca": "Catalan", "ca-ES-valencia": "Catalan (Valencian)", "cs": "Czech", "cy": "Welsh", "da": "Danish",
     "de": "German", "de-CH": "German (Switzerland)", "de-LI": "German (Liechtenstein)", "el": "Greek", "en": "English",
     "en-US": "English (United States)", "eo": "Esperanto", "es": "Spanish", "et": "Estonian", "eu": "Basque", "fa": "Persian",
     "fi": "Finnish", "fil": "Filipino", "fr-BE": "French (Belgium)", "fr-CH": "French (Switzerland)", "fr-FR": "French",
     "fy": "West Frisian", "ga": "Irish", "gl": "Galician", "he": "Hebrew", "hi": "Hindi", "hr": "Croatian", "hu": "Hungarian",
-    "hy": "Armenian", "id": "Indonesian", "it": "Italian", "ja": "Japanese", "ka": "Georgian", "kab": "Kabyle", "kk": "Kazakh",
-    "km": "Khmer", "ko": "Korean", "lb": "Luxembourgish", "lo": "Lao", "lt": "Lithuanian", "lv": "Latvian", "ms": "Malay",
+    "hy": "Armenian", "id": "Indonesian", "is": "Icelandic", "it": "Italian", "ja": "Japanese", "ka": "Georgian", "kab": "Kabyle", "kk": "Kazakh",
+    "km": "Khmer", "ko": "Korean", "lb": "Luxembourgish", "lo": "Lao", "lt": "Lithuanian", "lv": "Latvian", "mk": "Macedonian", "ms": "Malay",
     "mt": "Maltese", "mwl": "Mirandese", "mwr": "Marwari", "my": "Burmese", "nb": "Norwegian Bokmål", "ne": "Nepali",
     "nl": "Dutch", "nn": "Norwegian Nynorsk", "oc": "Occitan", "pl": "Polish", "pt-BR": "Portuguese (Brazil)",
     "pt-PT": "Portuguese (Portugal)", "ro": "Romanian", "ru": "Russian", "sk": "Slovak", "sl": "Slovene", "sq": "Albanian",
-    "sr": "Serbian", "sr-Latn": "Serbian (Latin script)", "sv": "Swedish", "sw": "Swahili", "th": "Thai", "tr": "Turkish",
+    "sr": "Serbian", "sr-Latn": "Serbian (Latin script)", "sv": "Swedish", "sw": "Swahili", "ta": "Tamil", "th": "Thai", "tr": "Turkish",
     "uk": "Ukrainian", "vi": "Vietnamese", "zh": "Chinese"}
 
 HEADER = """# Supported languages

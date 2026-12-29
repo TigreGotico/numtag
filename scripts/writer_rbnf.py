@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from splice_writer import render, splice  # noqa: E402
+from rbnf_be_is_mk_ta import ENTRIES, PLURALS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -48,7 +49,8 @@ SYMBOLS = ("Unicode CLDR release-44, common/main/{lang}.xml, <symbols numberSyst
            "(Papers/Reference/Standards/cldr44_main_number_symbols.json)")
 ROOT_SYMBOLS = "common/main/root.xml, <symbols numberSystem=\"latn\">: \"{root}\""
 # The marks of each language: (decimal, group), as common/main/<lang>.xml gives them; "↑↑↑" inherits root.
-MARKS = {"root": (".", ","), "af": (",", "\xa0"), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
+MARKS = {"root": (".", ","), "af": (",", "\xa0"), "be": (",", "\xa0"), "is": (",", "."), "mk": (",", "."),
+         "ta": ("↑↑↑", "↑↑↑"), "am": ("↑↑↑", "↑↑↑"), "cy": ("↑↑↑", "↑↑↑"), "fil": ("↑↑↑", "↑↑↑"),
          "ga": ("↑↑↑", "↑↑↑"), "hy": (",", "\xa0"),
          "ka": (",", "\xa0"), "kk": (",", "\xa0"), "km": ("↑↑↑", "↑↑↑"), "lo": (",", "."), "my": ("↑↑↑", "↑↑↑"),
          "th": ("↑↑↑", "↑↑↑")}
@@ -58,7 +60,6 @@ LAO_FILE = "Papers/Languages/Tai-Kadai/Lao/wiktionary_lao_number_words.json"
 LAO = f"en.wiktionary ({LAO_FILE})"
 LAO_MODULE = f"en.wiktionary, Module:number list/data/lo ({LAO_FILE})"
 NO_SCALE = "the rule sets name no word for 10^9 or 10^12 of their own, so the scale changes no value"
-PLURALS = "CLDR plural rules {lang} (Papers/Reference/Standards/cldr44_plurals.xml, <pluralRules locales=\"{locales}\">), whole numbers: {rules}"
 SR_PLURAL = PLURALS.format(lang="sr", locales="bs hr sh sr", rules=(
     "\"one\": \"v = 0 and i % 10 = 1 and i % 100 != 11\", \"few\": \"v = 0 and i % 10 = 2..4 and i % 100 != 12..14\", "
     "other for the rest"))
@@ -186,10 +187,11 @@ def cy_hundreds(part: str, one: str) -> list[tuple]:
 
 
 ENTRY_KEYS = {"cldr", "file", "cardinal", "ordinal", "gender", "scale", "replace", "onp_words", "round", "maximum", "plural",
-              "decimal", "decimal_text", "rulesets", "note"}
+              "ordinal_gender", "year", "decimal", "decimal_text", "rulesets", "note"}
 # lang: CLDR version of the XML (None, with "file", where no CLDR release has its rules), the rule set of each form
 # ("ordinal" None where the XML has no spellout-ordinal), the cardinal rule sets of each gender (a name, or
-# (name, variant name, source[, "whole_only"]) for a later variant), the scale and its reason (writer-only lexicons), word replacements
+# (name, variant name, source[, "whole_only"]) for a later variant), the ordinal rule sets of each
+# gender ("ordinal_gender"), the rule set of a year ("year") where it is not the cardinal, the scale and its reason (writer-only lexicons), word replacements
 # {CLDR word: (word, source)}, the words where ovos-number-parser differs ("onp_words": (pattern, source)), a "round" text
 # for a rule {(rule set, base value): (text, source)}, the plural categories of a "$(cardinal,...)$" rule, "rulesets"
 # {name: (source, [(base value, text[, radix[, source]])])}, and notes on the conversion. The rules of "rulesets" are a rule
@@ -380,6 +382,7 @@ TABLE = {
                     "is the form for a noun of the class of «mtu». The writer gets no noun, so it writes no other "
                     "class")},
     "th": {"cldr": 44, "cardinal": "spellout-cardinal", "ordinal": "spellout-ordinal", "scale": ("short", NO_SCALE)},
+    **ENTRIES,
 }
 
 SR_LATIN = dict(zip("абвгдђежзијклљмнњопрстћуфхцчџш",
@@ -578,8 +581,9 @@ def block(lang: str) -> dict:
     if unknown := sorted(entry.keys() - ENTRY_KEYS):
         sys.exit(f"{lang}: unknown key {', '.join(unknown)} in TABLE")
     xml, cldr, own = rule_sets(lang), read_xml(lang), entry.get("rulesets", {})
-    roots = [entry["cardinal"]] + ([entry["ordinal"]] if entry["ordinal"] else []) + [
-        variant(lang, spec)["ruleset"] for specs in entry.get("gender", {}).values() for spec in specs]
+    roots = [entry["cardinal"]] + [entry[key] for key in ("ordinal", "year") if entry.get(key)] + [
+        variant(lang, spec)["ruleset"] for key in ("gender", "ordinal_gender")
+        for specs in entry.get(key, {}).values() for spec in specs]
     names = reached(xml, roots)
     if unread := sorted({*own, *(name for name, _ in entry.get("round", {}))} - {*names}):
         sys.exit(f"{lang}: no rule reads the rule set {', '.join(unread)} of TABLE")
@@ -601,7 +605,9 @@ def block(lang: str) -> dict:
         rulesets[name] = {"source": source, "rules": convert_rules(lang, name, xml[name])}
     forms = {"cardinal": form(lang, xml, "cardinal", entry.get("gender"))}
     if entry["ordinal"]:
-        forms["ordinal"] = form(lang, xml, "ordinal")
+        forms["ordinal"] = form(lang, xml, "ordinal", entry.get("ordinal_gender"))
+    if "year" in entry:
+        forms["year"] = form(lang, xml, "year")
     note = f". {entry['note'].rstrip('.')}" if "note" in entry else ""
     out = {"source": f"{cldr_name(lang)} (scripts/cldr/{lang}.xml){note}. CLDR RBNF has no fraction rules, so the "
                      "block has no fraction reading", "rulesets": rulesets, "forms": forms}
