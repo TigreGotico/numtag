@@ -642,6 +642,14 @@ The rows of each table are in the order of their input.
 | [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `Бабилон 5 и по улози` | `['5']` | `['5.5'] from [('5 и по', '5.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
 | [#1143](https://github.com/TigreGotico/numtag/issues/1143) | sr | `формуле 1 и по томе` | `['1']` | `['1.5'] from [('1 и по', '1.5')]` | `tests/test_a_count_and_a_half_of_a_scale.py::test_a_serbian_preposition_after_digits` |
 
+### sr-Latn
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | sr-Latn | `mnogo stotina hiljada ljudi` | `[]` | `[('stotina hiljada', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_serbian_mnogo_before_hundreds_of_thousands` |
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | sr-Latn | `puno stotina hiljada ljudi` | `[]` | `[('stotina hiljada', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_serbian_puno_before_hundreds_of_thousands` |
+| [#236](https://github.com/TigreGotico/numtag/issues/236) | sr-Latn | `više stotina hiljada ljudi` | `[]` | `[('stotina hiljada', '100000', 'cardinal')]` | `tests/test_grammar_slavic.py::TestOpenIssues::test_serbian_vise_before_hundreds_of_thousands` |
+
 ### sw
 
 | Issue | Language | Input | Expected | Actual | Test |

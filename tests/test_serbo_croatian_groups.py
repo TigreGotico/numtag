@@ -28,6 +28,22 @@ def test_a_group_with_no_count_before_a_scale_word(text, lang, vague):
     assert [q.text for q in tag_vague_quantities(text, lang)] == [vague]
 
 
+@pytest.mark.parametrize("text, lang, vague", [
+    ("It lost millions, thousands of people left.", "en", ["millions", "thousands"]),
+    ("It costs hundreds-thousands of dollars.", "en", ["hundreds", "thousands"]),
+    ("A empresa perdeu milhões, milhares de pessoas ficaram sem emprego.", "pt",
+     ["milhões", "milhares"]),
+    ("milhões, centenas de milhares", "pt", ["milhões", "centenas de milhares"]),
+    # "tisuće" and "hiljade" alone are no vague words
+    ("stotine, tisuće ljudi", "hr", ["stotine"]),
+    ("stotine, tisuća ljudi", "hr", ["stotine"]),
+    ("stotine-tisuća ljudi", "hr", ["stotine"]),
+    ("stotine, hiljade ljudi", "bs", ["stotine"]),
+])
+def test_two_quantities_in_a_list(text, lang, vague):
+    assert [q.text for q in tag_vague_quantities(text, lang)] == vague
+
+
 def test_the_scale_of_hundreds_of_thousands():
     # more than one hundred thousand: at least two
     [quantity] = tag_vague_quantities("stotine tisuća ljudi", "hr")

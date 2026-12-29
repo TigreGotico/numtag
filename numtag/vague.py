@@ -5,8 +5,10 @@ whose lower bound is two of the scale. "several" and "muitos" are an AMOUNT:
 no value, no scale and no bound. The words are the ``vague_quantifier``
 entries of each lexicon, each with its source; the same list stops a scale
 word right after one of them from reading a number (grammar ``_after_vague``).
-A plural scale word and the scale word it counts make one magnitude, with a
-``vague_of`` word between ("milhares de milhões") or none (hr "stotine tisuća").
+A plural scale word and the scale word it counts make one magnitude, joined by a
+``vague_of`` word ("milhares de milhões"). Only a ``vague_before_count`` word joins
+a ``vague_count`` word with no word and no mark between (hr "stotine tisuća"):
+"millions, thousands" is two quantities.
 """
 from bisect import bisect_left
 
@@ -62,8 +64,12 @@ def tag_vague_quantities(text: str, lang: str) -> list[VagueQuantity]:
             direct = len(scales)
             counted = bool(scales) and scales[-1].plural
             while counted and end < len(run) and free(run[end]):
-                # hr "stotine tisuća": a genitive needs no word between
                 at = end + (not run[end].is_digits and run[end].norm in lexicon.vague_of)
+                # hr "stotine tisuća": a genitive needs no word between
+                if at == end and not (run[end - 1].norm in lexicon.vague_before_count
+                                      and run[end].norm in lexicon.vague_count
+                                      and text[run[end - 1].end:run[end].start].isspace()):
+                    break
                 if at == len(run) or not free(run[at]) or not (entry := _scale(lexicon, run[at])):
                     break
                 scales.append(entry)
