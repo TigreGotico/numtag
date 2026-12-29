@@ -1860,6 +1860,9 @@ class Grammar:
                     continue
                 if ordinal_after_article:
                     continue
+                if entry.counted_by and self.tokens[end - 1].norm not in entry.counted_by \
+                        or entry.ends_phrase and (numerator == entry.value or not self._ends_part(end + 1)):
+                    continue
                 # nl "de drie derde landen": as many parts as the whole has count things, but for "drie derde van het land"
                 if self.lex.whole_fraction_before and entry.invariant and numerator == entry.value \
                         and self._readings(end, "ordinal") and not self._ends_part(end + 1) \

@@ -1,5 +1,5 @@
 {
-  "format_version": 64,
+  "format_version": 65,
   "settings": {
     "half_of_scale": {"value": true, "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"Kupna cena je milijon in pol dolarjev.\": the half after \"in\" is half of the scale word before it."},
     "scale": {"value": "long", "source": "CLDR RBNF sl renders 10^9 as \"ena milijarda\" and 10^12 as \"en bilijon\": Slovene counts in the long scale."},

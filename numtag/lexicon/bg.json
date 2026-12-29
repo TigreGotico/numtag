@@ -1,5 +1,5 @@
 {
-  "format_version": 64,
+  "format_version": 65,
   "settings": {
     "half_of_scale": {"value": true, "source": "OPUS WikiMatrix bg: \"Като се умножи осем хиляди и половина на квадрат, се получават около 73 милиона.\" (8500 squared is about 73 million): the half after \"и\" is half of the scale word before it."},
     "scale": {"value": "short", "source": "CLDR RBNF bg renders 10^9 as \"един милиард\" and 10^12 as \"един трилион\": Bulgarian names 10^9 \"милиард\" and counts the -illions in the short scale."},
