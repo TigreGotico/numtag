@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.9.0a2](https://github.com/TigreGotico/numtag/tree/5.9.0a2) (2026-12-29)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.0a1...5.9.0a2)
+
+**Merged pull requests:**
+
+- perf: read one long word in linear time [\#1164](https://github.com/TigreGotico/numtag/pull/1164) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.9.0a1](https://github.com/TigreGotico/numtag/tree/5.9.0a1) (2026-12-29)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.8.1a2...5.9.0a1)
@@ -755,10 +763,6 @@
 ## [4.41.1a2](https://github.com/TigreGotico/numtag/tree/4.41.1a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.1a1...4.41.1a2)
-
-**Merged pull requests:**
-
-- ci: run the suites of the two OVOS parsers as consumers [\#1004](https://github.com/TigreGotico/numtag/pull/1004) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.41.1a1](https://github.com/TigreGotico/numtag/tree/4.41.1a1) (2026-12-25)
 
