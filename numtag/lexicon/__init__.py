@@ -371,7 +371,7 @@ class Lexicon:
     # Words as written that are ordinals where they stand alone and counts
     # inside a longer number (he "השני").
     lone_ordinals: frozenset[str]
-    # Words that are ordinals before a stop and counts before a word: he "פרק שני" is chapter two, "שני ספרים" is two books.
+    # Words that are ordinals at the end of a clause and counts before a word: he "פרק שני" is chapter two, "שני ספרים" is two books.
     ordinals_before_stop: frozenset[str] = _words("ordinal_before_stop", _folded, default=[])
     articles: frozenset[str] = _words("article_one")
     of_words: frozenset[str] = _words("of")

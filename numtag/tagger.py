@@ -22,8 +22,10 @@ from numtag.tokenize import (
 # The Arabic-Indic and the Extended Arabic-Indic digits, and the Arabic decimal separator.
 EASTERN_DIGITS = ("٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
 EASTERN_DECIMAL_MARK = "٫"
-# The marks that close a phrase right behind a word.
-STOPS = ".,;:!?…)]}\"'»”’״׃"
+# The end of a clause with no other word before it. A comma, a closing bracket, a quote, dots that trail off
+# ("...") and a direction mark do not end a clause, and an opening bracket or a dash starts more of it.
+CLAUSE_END = re.compile(r"""(?:\.{2,}|[\s,…)\]}"'»”’״\u200e\u200f\u202a-\u202e\u2066-\u2069])*"""
+                        r"""(?:\Z|(?<!\.)\.(?![.\w])|[!?;:׃](?!\w))""")
 
 # A weak number: an article alone before a noun, or a word with a common
 # meaning that is no number. Scores are deterministic, not probabilities.
@@ -603,7 +605,7 @@ def _mention(text: str, lexicon: Lexicon, run: list[Token], i: int, start: int, 
     # "היום השני" is the second day; "השני עשר" stays 12
     if len(words) == 1 and (lexicon.script.fold(words[0].text) in lexicon.lone_ordinals
                             or start == i and words[0].norm in lexicon.ordinals_before_stop
-                            and _before_stop(lexicon, text, words[0].end)):
+                            and CLAUSE_END.match(text, words[0].end)):
         kind = Kind.ORDINAL
     span = (run[i].start, words[-1].end)
     return NumberMention(
@@ -611,16 +613,6 @@ def _mention(text: str, lexicon: Lexicon, run: list[Token], i: int, start: int, 
         _gender(lexicon, words), CONFIDENCE[reason], number_scale=_number_scale(lexicon, words),
         reasons=frozenset() if reason is None else frozenset({reason}), parts=_parts(text, run, pieces),
         lang=lexicon.lang)
-
-
-def _before_stop(lexicon: Lexicon, text: str, end: int) -> bool:
-    """Whether the text ends at ``end``, or a mark that closes a phrase stands there. A quote or a bracket after a space
-    opens the next phrase: "שני \"מומחים\"" is two "experts". A comma before a number lists counts: "שני, שלושה ילדים" is two
-    or three children."""
-    rest = text[end:]
-    if rest.startswith(",") and (following := rest[1:].split(maxsplit=1)):
-        return not following[0][0].isdecimal() and fold(following[0].strip(STOPS)) not in lexicon.readings
-    return not rest.strip() or rest[0] in STOPS
 
 
 def _parts(text: str, run: list[Token], pieces: Pieces) -> tuple[Part, ...]:

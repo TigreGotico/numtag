@@ -125,7 +125,8 @@ class TestPartWordsAndLoneDozen(unittest.TestCase):
 
     def test_the_bare_masculine_second_is_the_ordinal_where_no_word_follows(self):
         # Hebrew Wikipedia: «פרק ראשון, פרק שני»; CLDR he: the count that stands alone is «שניים». «יום שני», the second day, is Monday
-        for text in ("שני", "פרק שני", "פרק שני.", "פרק שני, קבוצה שנייה", "(פרק שני)", 'ה"פרק שני"', "יום שני", "ביום שני!", "פרק שני \n"):
+        for text in ("שני", "פרק שני", "פרק שני.", "(פרק שני)", 'ה"פרק שני"', "יום שני", "ביום שני!", "פרק שני \n",
+                     "פרק שני: מבוא", "(פרק שני). מבוא", "פרק שני...", "פרק שני\u200f", "פרק שני\u200f. מבוא"):
             with self.subTest(text=text):
                 self.assertEqual(he(text)[0], ("שני", "2", O))
 
@@ -134,6 +135,16 @@ class TestPartWordsAndLoneDozen(unittest.TestCase):
         for text in ("שני ילדים", 'שני "מומחים"', "שני (או שלושה) ספרים", "שני – ארוכים", "שני, שלושה ילדים", "שני, 3 ילדים", "שני כהן", "ביום שני בבוקר", "שני\nילדים"):
             with self.subTest(text=text):
                 self.assertEqual(he(text)[0], ("שני", "2", C))
+
+    def test_the_count_keeps_its_noun_behind_a_mark(self):
+        # in 2 (two) copies; within 2 (two) business days; "two" children; two, (and) maybe three, children; two... children
+        for text in ("(שני) ילדים", '"שני" ילדים', "שני, אולי שלושה, ילדים", "שני, ואולי שלושה, ילדים", "שני... ילדים", "שני… ילדים",
+                     "שני\u200f ילדים", "שני ₪", "שני %", "פרק שני, קבוצה שנייה"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text)[0], ("שני", "2", C))
+        for text in ("ב-2 (שני) עותקים", "תוך 2 (שני) ימי עסקים"):
+            with self.subTest(text=text):
+                self.assertEqual(he(text), [("2", "2", C), ("שני", "2", C)])
 
     def test_the_masculine_second_keeps_its_count_in_a_longer_number(self):
         # 2/3; 20 + 2 = 22; 2 x 1000000; -2

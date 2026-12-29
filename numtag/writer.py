@@ -456,8 +456,6 @@ def spell(value: "str | int | float | Decimal", lang: str, *, form: SpokenForm =
         raise ValueError(f"decimals is 'digits', 'number' or 'fraction', not {decimals!r}")
     if decimals == "fraction" and "by_case" not in writer.decimal:
         raise UnsupportedFormError(f"{writer.name}: no fraction reading of decimals", "decimal")
-    if decimals == "digits" and "place_words" in writer.decimal:
-        raise UnsupportedFormError(f"{writer.name}: no digit by digit reading of decimals", "decimal")
     if scientific and "scientific" not in writer.block:
         raise UnsupportedFormError(f"{writer.name}: no scientific form", "scientific")
     spec = writer.spec(form, scale)
@@ -748,6 +746,8 @@ def _plain(writer: Writer, ruleset: str, negative: bool, whole: str, fraction: s
             return " ".join(([writer.minus(spec["numerator"])] if negative else []) + parts)
         return " ".join([writer.render(spec["numerator"], whole, negative), spec["whole"][_category(writer, spec["whole"], whole)], *parts])
     if fraction and (place_words := writer.decimal.get("place_words")):
+        if decimals == "digits":
+            raise UnsupportedFormError(f"{writer.name}: no digit by digit reading of decimals", "decimal")
         if len(fraction) > len(place_words):
             raise UnsupportedFormError(f"{writer.name}: no reading of more than {len(place_words)} decimals", "decimal")
         # kk "үш бүтін жүзден он төрт" is 3.14: the word of the hundredths, then their count

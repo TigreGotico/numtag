@@ -38,6 +38,10 @@ class TestKazakhDecimals(unittest.TestCase):
     def test_the_places_and_the_sign(self):
         self.assertEqual(texts("kk", ["3.14159", "-1.5", "2.0"]), ["үш бүтін мыңнан жүз қырық екі", "минус бір бүтін оннан бес", "екі"])
         self.assertEqual(first("0.000001", "kk"), "нөл бүтін миллионнан бір")
+        # a whole number has no decimals to refuse; kk.xml %spellout-cardinal "2: екі;"
+        self.assertEqual(texts("kk", ["2", "2.00", "-2"], decimals="digits"), ["екі", "екі", "минус екі"])
+        with self.assertRaisesRegex(UnsupportedFormError, "^kk: no fraction form$"):
+            spell("1/2", "kk", decimals="digits")
         self.assertEqual(texts("kk", ["3.14159"], places=1), ["үш бүтін оннан бір"])
 
 
