@@ -53,6 +53,7 @@
    "value": false,
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 177 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"astoņtūkstoš piecsimt divdesmit pieci\": the grammar writes no comma between the classes of a number."
   },
+  "ten_joins_unit_ordinal": {"value": false, "source": "The ordinal 11th is one word, \"vienpadsmitais\", so \"ten\" and a unit ordinal are two numbers: Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vienpadsmitais,-ā ‘the eleventh’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"11. \", \"vienpadsmitais\"."},
   "ordinal_style": {
    "value": "last_word",
    "source": "Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, page \"Skaitļa vārdi\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skaitlav.txt): \"pirmais, divpadsmitais, trīsdesmit piektais\", and \"Lokot skaitļa vārdu savienojumu , tiek locīts pēdējais skaitļa vārds, bet pārējie skaitļa vārdi paliek nemainīgi.\": only the last word of an ordinal is ordinal."

@@ -61,6 +61,7 @@
    "value": false,
    "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): no rendering puts a comma between the groups of a number."
   },
+  "ten_joins_unit_ordinal": {"value": false, "source": "The ordinal 11th is one word, \"vienuoliktas\", so \"ten\" and a unit ordinal are two numbers: ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-ordinal-masculine writes \"vienuoliktas\" for 11; the endings are those of the classes lt.ordinal and lt.ordinal.definite."},
   "ordinal_style": {
    "value": "last_word",
    "source": "ICU 78 rendering of the CLDR 48 rules (knowledge/wiki/audits/numtag/lexicons/lt/pages/icu78-lt-renderings.txt): %spellout-ordinal-masculine writes \"dvidešimt pirmas\" for 21: only the last word is ordinal. Visaginas municipality, \"Skaičių rašymo atmintinė\", \"Parengta pagal www.vlkk.lt informaciją\" (knowledge/wiki/audits/numtag/lexicons/lt/pages/visaginas-skaiciu-atmintine.txt): \"2025 metai (skaitome du tūkstančiai dvidešimt penktieji metai)\"."
