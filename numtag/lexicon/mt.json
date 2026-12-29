@@ -1,5 +1,5 @@
 {
-  "format_version": 61,
+  "format_version": 62,
   "settings": {
     "half_of_scale": {"value": true, "source": "en.wiktionary, \"nofs\": \"seklu u nofs\" (a century and a half): the half after \"u\" is half of the unit before it. No page on disk shows it after a scale word."},
     "scale": {"value": "short", "source": "CLDR RBNF mt (unicode-org/cldr release-49, common/rbnf/mt.xml): \"1000000000: biljun[ u >>];\" names 10^9, the short scale."},

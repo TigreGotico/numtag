@@ -1,5 +1,5 @@
 {
-  "format_version": 61,
+  "format_version": 62,
  "settings": {
   "and_a_half_digit_limit": {
    "value": 2,
@@ -157,6 +157,34 @@
    "value": [],
    "source": "Serbian marks the counted noun by case, with no \"of\" word."
   },
+  "vague_before_count": {
+   "value": [
+    "desetina",
+    "desetine",
+    "desetini",
+    "desetinu",
+    "desetinom",
+    "desetinama",
+    "deseci",
+    "desecima",
+    "stotine",
+    "stotinama"
+   ],
+   "source": "A group with no count before a scale word is an amount of that scale word and not the scale word: Školski rječnik hrvatskoga jezika (IHJJ, rjecnik.hr), «stotina» (Papers/Languages/Slavic/Serbo-Croatian/ihjj_skolski_rjecnik_croatian_numeral_entries.txt): \"2. nedefinirano mnoštvo [ Na trgu su bile stotine ljudi. ;\"; Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"; Wiktionary, \"desetak\", Serbo-Croatian (knowledge/wiki/audits/numtag/follow-up-prs/hr-nekoliko/sources/wikt-sh-desetak.wikitext): \"around [[ten]]\", with \"desé(t)ci\" and \"desé(t)cima\" in its declension table."
+  },
+  "vague_count": {
+   "value": [
+    "hiljada",
+    "hiljade",
+    "tisuća",
+    "tisuće",
+    "miliona",
+    "milijarde",
+    "milijardi",
+    "biliona"
+   ],
+   "source": "The scale words in the genitive that a group takes, as in \"stotine ljudi\": the entries of this lexicon."
+  },
   "vague_clitic": {
    "value": [
     "sam",
@@ -190,6 +218,12 @@
     "i po"
    ],
    "source": "OPUS (Papers/Languages/opus_half_after_a_count_lt_sr_hr_sl_id_ms_az_bg.txt): \"Odgovor je da æe koštati 6 i po miliona dolara.\", \"Pre godinu i po dana, rodila sam svoje prvo dete.\": \"i po\" adds a half to the number before it."
+  },
+  "and_a_quarter": {
+   "value": [
+    "i četvrt"
+   ],
+   "source": "Wiktionary (en), \"četvrt\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-cetvrt.txt): \"quarter\". \"i\" adds it to the count, as in \"dva i po\"."
   },
   "half_unit": {
    "value": [],
@@ -692,6 +726,12 @@
    "role": "hundred",
    "value": "300",
    "source": "Wiktionary (en), \"trista\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-trista.txt): \"trȉsto (Croatia)\" beside \"trȉsta\", \"three hundred\"."
+  },
+  {
+   "word": "stotina",
+   "role": "hundred",
+   "value": "100",
+   "source": "Wiktionary (en), \"stotina\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-stotina.txt): \"a group of one hundred (100)\". The noun with no count is one hundred, as \"stotinu\" is, so \"stotina hiljada\" is 100000."
   },
   {
    "word": "stotinu",
@@ -2213,6 +2253,56 @@
    "role": "collective",
    "value": "12",
    "source": "Wiktionary (en), \"tucet\" (knowledge/wiki/audits/numtag/lexicons/sr/pages/wikt-tucet.txt): \"(with genitive) dozen\"; \"tucetu\" is in its declension table."
+  },
+  {
+   "word": "desetina",
+   "role": "vague_quantifier",
+   "source": "Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"."
+  },
+  {
+   "word": "desetine",
+   "role": "vague_quantifier",
+   "source": "Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"."
+  },
+  {
+   "word": "desetini",
+   "role": "vague_quantifier",
+   "source": "Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"."
+  },
+  {
+   "word": "desetinu",
+   "role": "vague_quantifier",
+   "source": "Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"."
+  },
+  {
+   "word": "desetinom",
+   "role": "vague_quantifier",
+   "source": "Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"."
+  },
+  {
+   "word": "desetinama",
+   "role": "vague_quantifier",
+   "source": "Hrvatski jezični portal, «desetina» (Papers/Languages/Slavic/Serbo-Croatian/hjp_croatian_numeral_entries.txt): \"2. oko deset, usp. desetak\"."
+  },
+  {
+   "word": "deseci",
+   "role": "vague_quantifier",
+   "source": "Wiktionary, \"desetak\", Serbo-Croatian (knowledge/wiki/audits/numtag/follow-up-prs/hr-nekoliko/sources/wikt-sh-desetak.wikitext): \"around [[ten]]\", with \"desé(t)ci\" and \"desé(t)cima\" in its declension table."
+  },
+  {
+   "word": "desecima",
+   "role": "vague_quantifier",
+   "source": "Wiktionary, \"desetak\", Serbo-Croatian (knowledge/wiki/audits/numtag/follow-up-prs/hr-nekoliko/sources/wikt-sh-desetak.wikitext): \"around [[ten]]\", with \"desé(t)ci\" and \"desé(t)cima\" in its declension table."
+  },
+  {
+   "word": "stotine",
+   "role": "vague_quantifier",
+   "source": "Školski rječnik hrvatskoga jezika (IHJJ, rjecnik.hr), «stotina» (Papers/Languages/Slavic/Serbo-Croatian/ihjj_skolski_rjecnik_croatian_numeral_entries.txt): \"2. nedefinirano mnoštvo [ Na trgu su bile stotine ljudi. ;\"."
+  },
+  {
+   "word": "stotinama",
+   "role": "vague_quantifier",
+   "source": "Školski rječnik hrvatskoga jezika (IHJJ, rjecnik.hr), «stotina» (Papers/Languages/Slavic/Serbo-Croatian/ihjj_skolski_rjecnik_croatian_numeral_entries.txt): \"2. nedefinirano mnoštvo [ Na trgu su bile stotine ljudi. ;\"."
   },
   {
    "word": "nekoliko",

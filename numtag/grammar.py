@@ -39,6 +39,7 @@ _ZERO = re.compile(r"[-\u2212]?0(?:[.,]0+)?")
 ONE = Rational("1")
 HALF = Rational("1", "2")
 LESS_A_QUARTER = Rational("1", "4", True)
+A_QUARTER = Rational("1", "4")
 # The power of ten of "mil" and "thousand": the only scale whose cardinal
 # counts a larger scale noun ("mil milhões", "mil biliões", "a thousand million").
 THOUSAND = 3
@@ -1080,6 +1081,8 @@ class Grammar:
             if value != "0":
                 found += [Count(e, Rational(value) + self._half_of(Rational(value), end), needs_multiplier=True,
                                 article_half=self._has_article(half), parts=whole + half) for half, e in self._halves_after(end)]
+            found += [Count(e, Rational(value) + A_QUARTER, needs_multiplier=True, parts=whole + part)
+                      for part, e in self._phrases_at(end, self.lex.and_a_quarter, Role.COUNT, A_QUARTER)]
         found += [count(end, Rational(value), needs_multiplier=True) for end, value in self._bound_units(i)]
         # "δυόμισι": a unit and a half in one word; "साढ़े तीन": a prefix addend and a number
         found += [count(i + 1, Rational(e.value) + HALF) for e in self._readings(i, "unit_and_half")]
@@ -1096,6 +1099,8 @@ class Grammar:
             # "2 and a half million": digits before the half, as words are
             if not decimal and not value.is_zero():
                 whole = _piece(Role.COUNT, i, end, value)
+                found += [Count(e, value + A_QUARTER, needs_multiplier=True, parts=whole + part)
+                          for part, e in self._phrases_at(end, self.lex.and_a_quarter, Role.COUNT, A_QUARTER)]
                 # only a half after a joiner or a word that adds a half ("2 buçuk milyon"): a year before "полмиллиона" is
                 # its own number
                 # "100.000 och en halv miljon" is two numbers
