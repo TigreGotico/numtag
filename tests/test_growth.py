@@ -86,6 +86,12 @@ class TestGrowth(unittest.TestCase):
             with self.subTest(unit=unit, lang=lang):
                 self.assert_linear(unit, lang, 500 // len(unit))
 
+    def test_a_run_of_words_linked_by_the_zero_width_non_joiner(self):
+        # a split that folds the text to each later piece takes seconds for 400 words
+        for unit in ("یک", "ویک", "صد"):
+            with self.subTest(unit=unit):
+                self.assert_linear(unit + "\u200c", "fa", 50)
+
     def test_forty_thousand_letters_beside_a_number(self):
         # he "ושלושה" is "and three", ar "وعشرون" is "and twenty", nb "fem" is 5, ko "3만" is 30000. A split that folds or
         # copies the word at each letter takes minutes, so another process reads the texts and the limit stops it

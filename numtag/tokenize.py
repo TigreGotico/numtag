@@ -563,13 +563,20 @@ def _split_at_marks(letters: str, lexicon: "Lexicon") -> list[tuple[int, int, st
     without a joiner before it ("ویکم" is "و" and "یکم"); else []. The longest listed run is one piece: "یک‌صد"."""
     fold, number_words = lexicon.script.fold, lexicon.number_words
     pieces = [m.span() for m in re.finditer(f"[^{re.escape(lexicon.script.word_chars)}]+", letters)]
+    folded = [fold(letters[a:b]) for a, b in pieces]
     found, k = [], 0
     while k < len(pieces):
         a, b = pieces[k]
-        last = next((n for n in range(len(pieces), k, -1) if fold(letters[a:pieces[n - 1][1]]) in number_words), None)
+        last, run = None, ""
+        for n in range(k, len(pieces)):  # a run longer than the longest number word is none
+            run += folded[n]
+            if len(run) > lexicon.longest_number_word:
+                break
+            if run in number_words:
+                last = n + 1
         if last:
             b = pieces[last - 1][1]
-            found.append((a, b, fold(letters[a:b])))
+            found.append((a, b, "".join(folded[k:last])))
             k = last
             continue
         word = letters[a:b]
