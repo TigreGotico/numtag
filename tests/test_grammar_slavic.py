@@ -543,6 +543,9 @@ class TestPersonalAndCountForms(unittest.TestCase):
     def test_russian_whole_part_and_a_fraction(self):
         # 3 + 6/7 = 27/7; 2 + 5/10
         self.assertEqual(read("три целых и шесть седьмых", "ru"), [("три целых и шесть седьмых", "27/7", F)])
+        # 2 + 3/5 = 2.6; УДХТУ 2013, p. 22: "дві цілих і одна третя або дві цілих одна третя"
+        for text in ("дві цілих три п'ятих", "дві цілих і три п'ятих"):
+            self.assertEqual(read(text, "uk"), [(text, "2.6", F)])
         self.assertEqual(read("две целых и пять десятых", "ru"), [("две целых и пять десятых", "2.5", D)])
 
 
@@ -833,8 +836,7 @@ class TestCountBeforeAPartWordAfterAMarker(unittest.TestCase):
 
     def test_without_a_source_for_a_mixed_number_the_whole_and_the_fraction_are_two_numbers(self):
         # 3 fifths are 3/5 = 0.6; no source shows a whole part before a fifth in these languages
-        for lang, text, whole, part in (("uk", "дві цілих три п'ятих", "дві", "три п'ятих"),
-                                        ("cs", "dvě celé tři pětiny", "dvě", "tři pětiny"),
+        for lang, text, whole, part in (("cs", "dvě celé tři pětiny", "dvě", "tři pětiny"),
                                         ("hr", "dva cijela tri petine", "dva", "tri petine"),
                                         ("sl", "dve celi tri petine", "dve", "tri petine")):
             with self.subTest(lang=lang):

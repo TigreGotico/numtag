@@ -1,5 +1,5 @@
 {
-  "format_version": 64,
+  "format_version": 65,
   "settings": {
     "scale": {"value": "short", "source": "CLDR RBNF be.xml (CLDR version 44), %spellout-cardinal-masculine \"1000000000: ←%spellout-cardinal-masculine← $(cardinal,one{мільярд}few{мільярды}other{мільярдаў})$[ →→];\", \"1000000000000: ←%spellout-cardinal-masculine← $(cardinal,one{трыльён}few{трыльёны}other{трылёнаў})$[ →→];\": «мільярд» is 10^9 and «трыльён» 10^12, the short scale."},
     "group_mark": {"value": " ", "source": "Unicode CLDR release-44, common/main/be.xml, <symbols numberSystem=\"latn\"> (Papers/Reference/Standards/cldr44_main_number_symbols.json): \"<group> </group>\""},
@@ -26,6 +26,7 @@
   },
   "words": {
     "joiner": {"value": ["з"], "source": "verbum.by (Papers/Languages/Slavic/Belarusian/verbum_numerals.txt), Тлумачальны слоўнік беларускай літаратурнай мовы (Капылоў 2022), «паўтара»: \"Лік, колькасць чаго -н. , роўная адзінцы з палавінай.\": «з» joins a half to a whole."},
+    "whole_part_joiner": {"value": ["і"], "source": "be.wikipedia, «Лічэбнік» (Papers/Languages/Slavic/Belarusian/bewiki_lichebnik.wikitext), after Беларуская мова: энцыклапедычны даведнік (2022), pp. 151-154: \"сем цэлых і пяць дзясятых працэнта\", and \"дзве цэлыя пятнаццаць сотых\" with no conjunction."},
     "decimal_marker": {"value": ["коска", "цэлых", "цэлыя", "цэлая", "цэлай"], "source": "CLDR 44 RBNF be.xml, %spellout-cardinal-masculine: \"x.x: ←← коска →→;\". verbum.by (Papers/Languages/Slavic/Belarusian/verbum_numerals.txt), Тлумачальны слоўнік беларускай літаратурнай мовы (Капылоў 2022), «цэлы»: \"Цэлы лік або цэлае — лік. які складаецца з цэлых адзінак, які не мае дробу.\": the feminine «цэлая» and its cases end the whole part before a fraction («дзве цэлыя пяць дзясятых»), structural, no external source."},
     "minus": {"value": ["мінус"], "source": "CLDR 44 RBNF be.xml, %spellout-cardinal-masculine: \"-x: мінус →→;\". verbum.by (Papers/Languages/Slavic/Belarusian/verbum_numerals.txt), Тлумачальны слоўнік беларускай літаратурнай мовы (Капылоў 2022), «мінус»: \"Сёння м. пяць.\""},
     "minus_idioms": {"value": [], "source": "This lexicon lists no Belarusian idiom that puts «мінус» before a positive number."},
@@ -38,7 +39,7 @@
     "half_unit": {"value": [], "source": "The half is its own word («палова», «палавіна»), read by the half role."},
     "abbreviation": {"value": [], "source": "No Belarusian number word in this lexicon is also an abbreviation with a period."},
     "lone_decimal_mark": {"value": [","], "source": "CLDR 48 common/main/be.xml, latn symbols: the decimal symbol is a comma; a comma before the first digit marks decimals."},
-    "word_apostrophe": {"value": ["'", "’", "ʼ"], "source": "Валочка, Зелянко, Вывучаем беларускі правапіс (2012), p. 86 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"Апостраф пішацца перад галоснымі е, ё, ю, я і націскным і\", with \"сям’я\" and \"двух’ярусны\" among the examples: the mark is inside a word. The page writes U+2019, and texts also use U+0027 and U+02BC."},
+    "word_apostrophe": {"value": ["'", "’", "ʼ", "`", "´"], "source": "Валочка, Зелянко, Вывучаем беларускі правапіс (2012), p. 86 (Papers/Languages/Slavic/Belarusian/valochka_zelianka2012_vyvuchaem_bielaruski_pravapis_5-9.pdf): \"Апостраф пішацца перад галоснымі е, ё, ю, я і націскным і\", with \"сям’я\" and \"двух’ярусны\" among the examples: the mark is inside a word. The page writes U+2019, and texts also use U+0027 and U+02BC. LanguageTool, UkrainianWordTokenizer.java (Papers/Languages/Slavic/Ukrainian/languagetool_UkrainianWordTokenizer.java), WEIRD_APOSTROPH_PATTERN reads U+0060 and U+00B4 between a consonant and \"[єїюя]\" as the apostrophe that people type."},
     "ordinal_suffix_mark": {"value": ["-"], "source": "Tatoeba 1181247: \"Сёння субота, адзіннаццатае снежня 2010-га года.\": the ending of the ordinal follows the digits after a hyphen."},
     "range_cue": {"value": ["паміж"], "source": "verbum.by (Papers/Languages/Slavic/Belarusian/verbum_numerals.txt), Тлумачальны слоўнік беларускай літаратурнай мовы (Капылоў 2022), «мінус»: \"Паміж дзвюма лічбамі абазначае, што другая лічба аднімаецца ад першай.\": «паміж» (between) stands before the two limits."}
   },
