@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.9.3a2](https://github.com/TigreGotico/numtag/tree/5.9.3a2) (2026-12-30)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.3a1...5.9.3a2)
+
+**Merged pull requests:**
+
+- test: a new key of the lexicon schema needs a new format version [\#1171](https://github.com/TigreGotico/numtag/pull/1171) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.9.3a1](https://github.com/TigreGotico/numtag/tree/5.9.3a1) (2026-12-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.2a1...5.9.3a1)
@@ -759,10 +767,6 @@
 ## [4.41.2a3](https://github.com/TigreGotico/numtag/tree/4.41.2a3) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/4.41.2a2...4.41.2a3)
-
-**Merged pull requests:**
-
-- refactor: one function builds a rule for all writer scripts [\#1009](https://github.com/TigreGotico/numtag/pull/1009) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [4.41.2a2](https://github.com/TigreGotico/numtag/tree/4.41.2a2) (2026-12-25)
 
