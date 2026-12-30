@@ -87,6 +87,14 @@ class TestSchema(unittest.TestCase):
         self.assertEqual(set(writer_only["propertyNames"]["enum"]), WRITER_ONLY_SETTINGS)
         self.assertEqual(top["format_version"], {"const": FORMAT_VERSION})
 
+    def test_a_new_key_raises_the_version(self):
+        keys = []
+        json.loads(json.dumps(SCHEMA), object_hook=lambda part: keys.extend(part.get("properties", ())) or part)
+        found = f"{FORMAT_VERSION} {hashlib.sha256(' '.join(sorted(keys)).encode()).hexdigest()}"
+        self.assertEqual(found, "65 2841e5eaf7a3d47c8f4f20424867002b54dd06f6b384e5de6f5484e5f4f6b717",
+                         "The keys of the schema or the version changed. Raise FORMAT_VERSION above the one on dev, "
+                         "move every lexicon to it, and put the first value here.")
+
     def test_the_schema_gives_the_default_that_the_loader_uses(self):
         for section, defaults in (("settings", DEFAULT_SETTINGS), ("words", DEFAULT_WORDS)):
             properties = SCHEMA["properties"][section]["properties"]
