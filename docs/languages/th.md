@@ -58,7 +58,7 @@ The sources do not settle the value of these forms. The reader gives no number f
 
 ## Limits
 
-- "ที่" and digits after a space are a cardinal: "ที่ ๕" gives 5.
+- "ที่" and digits after a space read as a cardinal: "ที่ ๕" gives 5 and not the fifth ([#1186](https://github.com/TigreGotico/numtag/issues/1186)).
 - The writer follows CLDR and spells 101 as "หนึ่งร้อยหนึ่ง", which the reader does not read ([#1182](https://github.com/TigreGotico/numtag/issues/1182)).
 - "พัน" (to wrap), "หก" (to spill) and "ลบ" (to delete) read as number words where the lexicon has no cue ([#1181](https://github.com/TigreGotico/numtag/issues/1181)).
 

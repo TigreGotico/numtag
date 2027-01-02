@@ -133,6 +133,12 @@
    "share": 97.9
   },
   {
+   "lang": "th",
+   "spellings": 250,
+   "failures": 4,
+   "share": 98.4
+  },
+  {
    "lang": "bn",
    "spellings": 379,
    "failures": 5,

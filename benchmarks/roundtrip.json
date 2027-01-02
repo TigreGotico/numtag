@@ -3130,6 +3130,60 @@
    "spellings": 34
   }
  },
+ "th": {
+  "cardinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "หนึ่ง​ร้อย​หนึ่ง",
+     "value": "101"
+    },
+    {
+     "read": [],
+     "text": "หนึ่ง​พัน​หนึ่ง",
+     "value": "1001"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 207
+  },
+  "decimal": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 4
+  },
+  "fraction": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 82,
+   "spellings": 0
+  },
+  "negative": {
+   "examples": [],
+   "failures": 0,
+   "not_written": 0,
+   "spellings": 5
+  },
+  "ordinal": {
+   "examples": [
+    {
+     "read": [],
+     "text": "ที่​หก",
+     "value": "6"
+    },
+    {
+     "read": [],
+     "text": "ที่​หนึ่ง​พัน​หนึ่ง",
+     "value": "1001"
+    }
+   ],
+   "failures": 2,
+   "not_written": 0,
+   "spellings": 34
+  }
+ },
  "tr": {
   "cardinal": {
    "examples": [],

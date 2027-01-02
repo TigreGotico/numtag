@@ -85,7 +85,7 @@
 {"text": "เมืองเล็กๆ ที่มีหอคอยสุเหร่าสองแห่งตั้งตระหง่านอยู่", "mentions": [{"start": 28, "end": 31, "value": "2", "kind": "cardinal"}], "source": "UD_Thai-PUD test, sent_id n01098041; value by hand"}
 {"text": "ที่ศาลสูงฮ่องกงสองปีต่อมา จุททิงปรากฏตัวในท่าทีที่สำรวมอย่างมาก", "mentions": [{"start": 15, "end": 18, "value": "2", "kind": "cardinal"}], "source": "UD_Thai-PUD test, sent_id n01127130; value by hand"}
 {"text": "ความสำคัญอยู่ในข้อเท็จจริงสองประการ", "mentions": [{"start": 26, "end": 29, "value": "2", "kind": "cardinal"}], "source": "UD_Thai-PUD test, sent_id w01071036; value by hand"}
-{"text": "องค์กรทั้งสองยื่นอุทธรณ์ซึ่งศาลยุติธรรมสูงสุดไม่รับเมื่อวันที่ 12 ตุลาคม", "mentions": [{"start": 10, "end": 13, "value": "2", "kind": "cardinal"}, {"start": 63, "end": 65, "value": "12", "kind": "cardinal"}], "source": "UD_Thai-PUD test, sent_id n03007006; value by hand"}
+{"text": "องค์กรทั้งสองยื่นอุทธรณ์ซึ่งศาลยุติธรรมสูงสุดไม่รับเมื่อวันที่ 12 ตุลาคม", "mentions": [{"start": 10, "end": 13, "value": "2", "kind": "cardinal"}, {"start": 59, "end": 65, "value": "12", "kind": "ordinal"}], "source": "UD_Thai-PUD test, sent_id n03007006; value by hand"}
 {"text": "ให้เลือกจริงๆ ครอบครัวอันดับหนึ่งอยู่แล้ว", "mentions": [{"start": 28, "end": 33, "value": "1", "kind": "cardinal"}], "source": "UD_Thai-TUD train, sent_id 3489; value by hand"}
 {"text": "ลัทธิขงจื๊อได้ครอบงำสังคมจีนเป็นเวลากว่าหนึ่งพันปี", "mentions": [{"start": 40, "end": 48, "value": "1000", "kind": "cardinal"}], "source": "UD_Thai-TUD train, sent_id 2179; value by hand"}
 {"text": "ศาสนาอิสลามเป็นหนึ่งในศาสนาสากลสำหรับมนุษยชาติ ปัจจุบัน", "mentions": [{"start": 15, "end": 20, "value": "1", "kind": "cardinal"}], "source": "UD_Thai-TUD train, sent_id 1655; value by hand"}

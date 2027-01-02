@@ -131,7 +131,7 @@ The function does not know which words are units, so "due cani e mezzo litro" al
 
 ## Read Eastern Arabic digits in every language
 
-Arabic, Bengali, Chinese, Hindi, Japanese, Marwari, Nepali and Persian also read the digits of their own script, and every language reads 0 to 9. With `native_digits=True`, every language reads the Arabic-Indic and the Extended Arabic-Indic digits, and the separator "٫" as its decimal mark. The `text` of the mention keeps the digits as written.
+Arabic, Bengali, Chinese, Hindi, Japanese, Marwari, Nepali, Persian and Thai also read the digits of their own script, and every language reads 0 to 9. With `native_digits=True`, every language reads the Arabic-Indic and the Extended Arabic-Indic digits, and the separator "٫" as its decimal mark. The `text` of the mention keeps the digits as written.
 
 ```python
 >>> [(m.text, m.value) for m in tag_numbers("١٢٫٥ and ٣", "en")]

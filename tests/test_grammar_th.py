@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from helpers import read
 
-from numtag import spell
+from numtag import spell, tag_vague_quantities
 
 C, O, F, D = "cardinal", "ordinal", "fraction", "decimal"
 OPEN = Path(__file__).parent / "gold" / "open" / "th.jsonl"
@@ -109,10 +109,24 @@ def test_the_open_gold_rows_give_no_number_for_the_open_words():
     pytest.param("ไอศกรีมหกเลอะบ้าน", [], marks=pytest.mark.xfail(strict=True, reason="#1181: หก is also to spill")),
     pytest.param("ใช้เทปกาวพันข้อมือ", [], marks=pytest.mark.xfail(strict=True, reason="#1181: พัน is also to wrap")),
     pytest.param("ลบสองไฟล์", ["2"], marks=pytest.mark.xfail(strict=True, reason="#1181: ลบ is also to delete")),
+    pytest.param("คุมไพร่หมื่นหนึ่ง", ["10000"],  # Thai Wikisource, ประชุมพงศาวดาร ภาคที่ 14
+                 marks=pytest.mark.xfail(strict=True, reason="#1175: a last หนึ่ง waits for a speaker")),
+    pytest.param("หกพันหนึ่งร้อยหนึ่งบาท", ["6101"],  # Thai Wikipedia, page 308113: 6,101.90 บาท
+                 marks=pytest.mark.xfail(strict=True, reason="#1175: a last หนึ่ง waits for a speaker")),
+    pytest.param("แสนมหัศจรรย์", [], marks=pytest.mark.xfail(strict=True, reason="#1181: แสน is also an adverb, very")),
+    pytest.param("ห้ามด", ["5"], marks=pytest.mark.xfail(strict=True, reason="#1185: ห้าม ends in the next word")),
+    pytest.param("สามเงา", ["3"], marks=pytest.mark.xfail(strict=True, reason="#1185: also a place name")),
+    pytest.param("ทั้งหกล้มเหลว", ["6"], marks=pytest.mark.xfail(strict=True, reason="#1185: หกล้ม ends in the next word")),
     pytest.param("ไม่กี่ร้อยคน", [], marks=pytest.mark.xfail(strict=True, reason="#1183: a few hundred")),
 ])
 def test_known_wrong_readings(text, values):
     assert [m[1] for m in th(text)] == values
+
+
+@pytest.mark.parametrize("text, mention", [("วันที่ 12 ตุลาคม", ("ที่ 12", "12", O)), ("ครั้งที่ ๕", ("ที่ ๕", "5", O))])
+@pytest.mark.xfail(strict=True, reason="#1186: an ordinal prefix, a space and digits")
+def test_ordinal_prefix_before_a_space_and_digits(text, mention):
+    assert th(text) == [mention]
 
 
 @pytest.mark.xfail(strict=True, reason="#1184: the span holds the zero-width space beside the number")
@@ -129,3 +143,8 @@ def test_reads_what_the_writer_spells_with_a_last_one(value):
 @pytest.mark.parametrize("value", ["0", "7", "11", "20", "21", "99", "100", "110", "2513", "111111", "1000000", "21000000", "501741222", "-5"])
 def test_reads_what_the_writer_spells(value):
     assert [m[1] for m in th(spell(value, "th")[0].text)] == [value]
+
+
+def test_several_thousand_is_a_vague_quantity():
+    assert th("ในอีกหลายพันปีข้างหน้า") == []
+    assert [(q.text, q.scale) for q in tag_vague_quantities("ในอีกหลายพันปีข้างหน้า", "th")] == [("หลายพัน", "1000")]
