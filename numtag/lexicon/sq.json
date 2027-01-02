@@ -307,6 +307,12 @@
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"50: <%spellout-cardinal-feminine<dhjetë[ e >>];\"; CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-feminine: \"4: =%spellout-cardinal-masculine=;\"; CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"9: nëntë;\""
   },
   {
+   "word": "qind",
+   "role": "hundred",
+   "value": "100",
+   "source": "en.wiktionary, \"qind\", Albanian numeral (Papers/Languages/Albanian/wiktionary_qind_njemije.txt): \"[[hundred]]\"; Module:number list/data/sq, 100: \"cardinal =  {\"qind\", \"njëqind\"}\"."
+  },
+  {
    "word": "njëqind",
    "role": "hundred",
    "value": "100",
@@ -365,6 +371,13 @@
    "role": "scale_numeral",
    "value": 3,
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"1000: <%spellout-cardinal-masculine< mijë[ e >>];\""
+  },
+  {
+   "word": "njëmijë",
+   "role": "scale_numeral",
+   "value": 3,
+   "count": "1",
+   "source": "en.wiktionary, \"njëmijë\", Albanian (Papers/Languages/Albanian/wiktionary_qind_njemije.txt): \"[[one thousand]]\"."
   },
   {
    "word": "milion",

@@ -56,6 +56,19 @@ class TestCounting(unittest.TestCase):
         self.assertEqual(numbers_to_digits("viens, pica; divi, makaroni; trīs, zupa", "lv"), "1, pica; 2, makaroni; 3, zupa")
 
 
+class TestCaseForms(unittest.TestCase):
+    def test_the_dative_of_a_teen(self):
+        for value, word in enumerate(TEENS[1:], 11):
+            with self.subTest(word=word):
+                self.assertEqual(lv(f"līdz {word}iem"), [(f"{word}iem", str(value), C)])
+
+    def test_the_singular_cases_of_nulle(self):
+        for word in ("nulles", "nullei", "nulli", "nullē"):
+            with self.subTest(word=word):
+                self.assertEqual(lv(word), [(word, "0", C)])
+        self.assertEqual(lv("Termometrs rādīja 25 grādus zem nulles."), [("25", "25", C), ("nulles", "0", C)])
+
+
 class TestLargerNumbers(unittest.TestCase):
     # (value, the words that spell writes): each text is read by hand from the rules of scripts/cldr/lv.xml
     WRITTEN = [(101, "simt viens"),                                           # 100 + 1

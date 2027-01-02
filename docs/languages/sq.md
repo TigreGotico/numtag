@@ -17,13 +17,13 @@ The `sq` lexicon reads and writes Albanian cardinals and decimals. It uses the l
 | 0 to 10 | "zero", "një", "dy", "tre" or "tri", "katër", "pesë", "gjashtë", "shtatë", "tetë", "nëntë", "dhjetë" | CLDR 49 RBNF sq |
 | 11 to 19 | the unit and "mbëdhjetë" in one word: "trembëdhjetë" is 13 | the same |
 | Tens | "njëzet" (20) and "dyzet" (40). The others are the unit and "dhjetë" in one word: "pesëdhjetë" is 50 | the same |
-| Hundreds | the count and "qind" in one word: "dyqind" is 200 | the same |
-| Scale words of the writer | "mijë" (10^3), "milion" (10^6), "miliar" (10^9), "bilion" (10^12), "biliar" (10^15), and the plurals "milionë", "miliarë", "bilionë", "biliarë" | the same |
+| Hundreds | the count and "qind" in one word: "dyqind" is 200. "qind" alone is 100 | the same, and en.wiktionary for "qind" alone |
+| Scale words of the writer | "mijë" (10^3), "milion" (10^6), "miliar" (10^9), "bilion" (10^12), "biliar" (10^15), and the plurals "milionë", "miliarë", "bilionë", "biliarë" | CLDR 49 RBNF sq |
 | More scale words of the reader | "miliard" (10^9), "trilion" (10^12), the plurals "miliardë" and "trilionë", the definite plurals such as "milionët", and "milionëve" | Fjalorthi (Fjalor i Gjuhës Shqipe, ASHSH 2006) |
 | Decimal and minus | "presje", "minus" | the same |
 | Digits | a no-break space or a space groups, and a comma marks the decimals: "1 000 000" | CLDR 49.0.0 numbers sq |
 
-"e" joins each part to the next one: "dyzet e pesë" is 45. Without "e", "dy tre" is two numbers. "mijë" stands apart from its count: "dy mijë" is 2000.
+"e" joins each part to the next one: "dyzet e pesë" is 45. Without "e", "dy tre" is two numbers. "mijë" stands apart from its count: "dy mijë" is 2000. Only "njëmijë" (1000) is also one word.
 
 ```python
 >>> from numtag import spell, tag_numbers

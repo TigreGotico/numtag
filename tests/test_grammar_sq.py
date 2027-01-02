@@ -41,6 +41,20 @@ class TestCardinals(unittest.TestCase):
         self.assertEqual(sq("dy tre"), [("dy", "2", C), ("tre", "3", C)])
 
 
+class TestHundredAndThousandAlone(unittest.TestCase):
+    def test_qind_alone_is_100(self):
+        self.assertEqual(sq("qind"), [("qind", "100", C)])
+        # 100 + 20, 100 x 1000
+        self.assertEqual(sq("qind e njëzet"), [("qind e njëzet", "120", C)])
+        self.assertEqual(sq("qind mijë"), [("qind mijë", "100000", C)])
+
+    def test_njemije_in_one_word_is_1000(self):
+        self.assertEqual(sq("njëmijë lekë"), [("njëmijë", "1000", C)])
+        # 1000 + 1, 1000 + 900
+        self.assertEqual(sq("njëmijë e një"), [("njëmijë e një", "1001", C)])
+        self.assertEqual(sq("njëmijë e nëntëqind"), [("njëmijë e nëntëqind", "1900", C)])
+
+
 class TestLargeNumbers(unittest.TestCase):
     def test_the_scale_is_long(self):
         # a milliard is 10^9 and a bilion 10^12
