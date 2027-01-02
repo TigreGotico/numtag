@@ -56,6 +56,32 @@ class TestCounting(unittest.TestCase):
         self.assertEqual(numbers_to_digits("viens, pica; divi, makaroni; trīs, zupa", "lv"), "1, pica; 2, makaroni; 3, zupa")
 
 
+class TestCaseForms(unittest.TestCase):
+    def test_the_dative_of_a_teen(self):
+        for value, word in enumerate(TEENS[1:], 11):
+            with self.subTest(word=word):
+                self.assertEqual(lv(f"līdz {word}iem"), [(f"{word}iem", str(value), C)])
+
+    def test_the_singular_cases_of_nulle(self):
+        for word in ("nullei", "nulli", "nullē"):
+            with self.subTest(word=word):
+                self.assertEqual(lv(word), [(word, "0", C)])
+
+    def test_nulles_is_a_number_only_before_komats(self):
+        # 0 + 5/10
+        self.assertEqual(lv("nulles komats piecas"), [("nulles komats piecas", "0.5", D)])
+        for text, numbers in (("Termometrs rādīja 25 grādus zem nulles.", [("25", "25", C)]),
+                              ("divas nulles", [("divas", "2", C)]),
+                              ("divas lielas nulles", [("divas", "2", C)]),
+                              ("Skaitlim 1000 ir 3 nulles.", [("1000", "1000", C), ("3", "3", C)]),
+                              ("trīs nulles punkta moduļi", [("trīs", "3", C)]),
+                              ("simts nulles", [("simts", "100", C)]),
+                              ("visas nulles", []), ("nulles punktu", []), ("nulles meridiānu", []),
+                              ("Tika pieņemta nulles hipotēze.", []), ("nulles", [])):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), numbers)
+
+
 class TestLargerNumbers(unittest.TestCase):
     # (value, the words that spell writes): each text is read by hand from the rules of scripts/cldr/lv.xml
     WRITTEN = [(101, "simt viens"),                                           # 100 + 1

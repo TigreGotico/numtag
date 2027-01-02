@@ -20,6 +20,15 @@ class TestUnits(unittest.TestCase):
         self.assertEqual(mt("tnejn"), [("tnejn", "2", C)])
         self.assertEqual(mt("żewġ kotba"), [("żewġ", "2", C)])
 
+    def test_giex_and_giext_are_2_before_a_noun(self):
+        self.assertEqual(mt("ġiex kotba"), [("ġiex", "2", C)])
+        self.assertEqual(mt("ġiext itfal"), [("ġiext", "2", C)])
+
+    def test_ma_giex_is_a_verb(self):
+        # "ma ġiex" is "he did not come"
+        self.assertEqual(mt("Ma ġiex ilbieraħ."), [])
+        self.assertEqual(mt("Ħija ma ġiex."), [])
+
     def test_the_apostrophe_of_a_short_form_stays_outside_the_span(self):
         # "erba'" is the short form of "erbgħa", 4
         self.assertEqual(mt("erba' kotba"), [("erba", "4", C)])

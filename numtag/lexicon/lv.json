@@ -167,6 +167,20 @@
   }
  },
  "inflection": {
+  "lv.cardinal.zero": {
+   "value": [
+    "ei",
+    "i",
+    "ē"
+   ],
+   "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"Nom. nulle nulles Ģen. nulles nuļļu Dat. nullei nullēm Akuz. nulli nulles Lok. nullē nullēs\": the dative, the accusative and the locative of the singular. \"nulles\" is also the plural \"zeros\", and it has its own entry."
+  },
+  "lv.cardinal.teen": {
+   "value": [
+    "iem"
+   ],
+   "source": "Tēzaurs.lv, \"vienpadsmit\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_vienpadsmit.txt): \"arī formā: \"vienpadsmitiem\", datīvs\". The entries of the other teens (tezaurs_divpadsmit.txt to tezaurs_deviņpadsmit.txt in the same folder) name the same form."
+  },
   "lv.cardinal.masculine": {
    "value": [
     "i",
@@ -229,7 +243,20 @@
    "word": "nulle",
    "role": "unit",
    "value": "0",
+   "stems": {
+    "null": [
+     "lv.cardinal.zero"
+    ]
+   },
    "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"skaitlis, kas ir robeža starp pozitīvajiem un negatīvajiem skaitļiem\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"nulle;\" is the rule 0."
+  },
+  {
+   "word": "nulles",
+   "role": "unit",
+   "value": "0",
+   "bound": true,
+   "before_decimals": true,
+   "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"Nom. nulle nulles Ģen. nulles nuļļu\": the genitive, and also the plural \"zeros\". The entry has terms such as \"Nulles punkts\" and \"Nulles meridiāns\". So the form is a number only before the decimal marker."
   },
   {
    "word": "viens",
@@ -1238,6 +1265,11 @@
    "word": "vienpadsmit",
    "role": "ten",
    "value": "11",
+   "stems": {
+    "vienpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"vienpadsmit ‘eleven’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"11 vienpadsmit\".",
    "context": [
     {
@@ -1257,6 +1289,11 @@
    "word": "divpadsmit",
    "role": "ten",
    "value": "12",
+   "stems": {
+    "divpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"divpadsmit ‘twelve’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"12 divpadsmit\".",
    "context": [
     {
@@ -1276,6 +1313,11 @@
    "word": "trīspadsmit",
    "role": "ten",
    "value": "13",
+   "stems": {
+    "trīspadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"trīspadsmit ‘thirteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"13 trīspadsmit\".",
    "context": [
     {
@@ -1295,6 +1337,11 @@
    "word": "četrpadsmit",
    "role": "ten",
    "value": "14",
+   "stems": {
+    "četrpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"četrpadsmit ‘fourteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"14 četrpadsmit\".",
    "context": [
     {
@@ -1314,6 +1361,11 @@
    "word": "piecpadsmit",
    "role": "ten",
    "value": "15",
+   "stems": {
+    "piecpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"piecpadsmit ‘fifteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"15 piecpadsmit\".",
    "context": [
     {
@@ -1333,6 +1385,11 @@
    "word": "sešpadsmit",
    "role": "ten",
    "value": "16",
+   "stems": {
+    "sešpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"sešpadsmit ‘sixteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"16 sešpadsmit\".",
    "context": [
     {
@@ -1352,6 +1409,11 @@
    "word": "septiņpadsmit",
    "role": "ten",
    "value": "17",
+   "stems": {
+    "septiņpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"septiņpadsmit ‘seventeen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"17 septiņpadsmit\".",
    "context": [
     {
@@ -1371,6 +1433,11 @@
    "word": "astoņpadsmit",
    "role": "ten",
    "value": "18",
+   "stems": {
+    "astoņpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"astoņpadsmit ‘eighteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"18 astoņpadsmit\".",
    "context": [
     {
@@ -1390,6 +1457,11 @@
    "word": "deviņpadsmit",
    "role": "ten",
    "value": "19",
+   "stems": {
+    "deviņpadsmit": [
+     "lv.cardinal.teen"
+    ]
+   },
    "source": "Kalnača and Lokmane 2021, Latvian Grammar, section 2.3 \"Numerals\", p. 172 (Papers/Languages/Baltic/Latvian/numerals/kalnaca_lokmane2021_s2-3_numerals_p172-178.txt): \"deviņpadsmit ‘nineteen’\". Krauze-Krūze and Kacare 1999, «Morfoloģija», Latviešu valoda vidusskolai, table \"Pārskats par skaitļa vārdiem\" (Papers/Languages/Baltic/Latvian/numerals/ailab_vidusskolai_morfol_skait-parsk.txt): \"19 deviņpadsmit\".",
    "context": [
     {
