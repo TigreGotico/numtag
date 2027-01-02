@@ -174,7 +174,7 @@
     "i",
     "ē"
    ],
-   "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"Ģen. nulles nuļļu Dat. nullei nullēm Akuz. nulli nulles Lok. nullē nullēs\": the singular."
+   "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"Nom. nulle nulles Ģen. nulles nuļļu Dat. nullei nullēm Akuz. nulli nulles Lok. nullē nullēs\": the forms of the singular. \"nulles\" is also the plural \"zeros\", and the entry of \"nulle\" has a cue for it."
   },
   "lv.cardinal.teen": {
    "value": [
@@ -249,6 +249,38 @@
      "lv.cardinal.zero"
     ]
    },
+   "context": [
+    {
+     "prev": [
+      "@number"
+     ],
+     "words": [
+      "nulles"
+     ],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"Nom. nulle nulles\". Behind a count \"nulles\" is the plural, as in lv.wikipedia.org, \"Portable Pixmap\": \"bet trīs nulles — melnu krāsu\"."
+    },
+    {
+     "next": [
+      "cikls",
+      "hipotēze",
+      "hipotēzes",
+      "meridiāns",
+      "morfēma",
+      "nobraukumā",
+      "nobraukums",
+      "nobraukumu",
+      "punkta",
+      "punkts",
+      "redzamība"
+     ],
+     "words": [
+      "nulles"
+     ],
+     "then": "word",
+     "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt), fixed terms: \"Nulles cikls\", \"Nulles meridiāns\", \"Nulles nobraukums\", \"Nulles punkts\", \"Nulles redzamība\", \"Nulles morfēma\", and the example \"Tika pieņemta nulles hipotēze\". lv.wikipedia.org, \"Atlantīda (Zvaigžņu Vārti)\": \"trīs Nulles punkta moduļi\"."
+    }
+   ],
    "source": "Tēzaurs.lv, \"nulle\" (Papers/Languages/Baltic/Latvian/numerals/tezaurs_nulle.txt): \"skaitlis, kas ir robeža starp pozitīvajiem un negatīvajiem skaitļiem\". CLDR 47 RBNF, common/rbnf/lv.xml (Papers/Reference/Standards/cldr47_rbnf_lv.xml): \"nulle;\" is the rule 0."
   },
   {

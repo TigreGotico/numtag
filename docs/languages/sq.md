@@ -23,7 +23,7 @@ The `sq` lexicon reads and writes Albanian cardinals and decimals. It uses the l
 | Decimal and minus | "presje", "minus" | the same |
 | Digits | a no-break space or a space groups, and a comma marks the decimals: "1 000 000" | CLDR 49.0.0 numbers sq |
 
-"e" joins each part to the next one: "dyzet e pesë" is 45. Without "e", "dy tre" is two numbers. "mijë" stands apart from its count: "dy mijë" is 2000. Only "njëmijë" (1000) is also one word.
+"e" joins each part to the next one: "dyzet e pesë" is 45. Without "e", "dy tre" is two numbers. "qind" behind "për" is the percent sign, as in "pesë për qind". "mijë" stands apart from its count: "dy mijë" is 2000. Only "njëmijë" (1000) is also one word.
 
 ```python
 >>> from numtag import spell, tag_numbers

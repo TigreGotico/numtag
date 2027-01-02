@@ -1,6 +1,10 @@
 {
  "format_version": 65,
  "settings": {
+  "percent_phrase_is_no_number": {
+   "value": true,
+   "source": "sq.wikipedia.org, \"Parisi\": \"91.835 (6,8 për qind) ishin banesa dytësore\". A hundred that is counted is \"njëqind\" in the writer of CLDR 49 RBNF sq, so \"për qind\" is the percent sign, also with no number before it."
+  },
   "scale": {
    "value": "long",
    "source": "CLDR 49 RBNF sq (unicode-org/cldr release-49, common/rbnf/sq.xml), %spellout-cardinal-masculine: \"1000000000: një miliar[ e >>];\", \"1000000000000: një bilion[ e >>];\": a milliard is 10^9 and a bilion 10^12."
@@ -120,6 +124,13 @@
   "range_cue": {
    "value": [],
    "source": "structural, no external source: the cited pages list no word that opens a range."
+  },
+  "percent_phrase": {
+   "value": [
+    "për qind",
+    "përqind"
+   ],
+   "source": "sq.wikipedia.org, \"Parisi\": \"u pakësua me 122.919 banorë, ose rreth pesë për qind\", and \"Dehidrimi\": \"pesëmbëdhjetë deri në njëzet e pesë për qind të ujit të trupit\". \"përqind\" is the same phrase in one word."
   }
  },
  "entries": [

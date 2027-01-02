@@ -55,6 +55,28 @@ class TestHundredAndThousandAlone(unittest.TestCase):
         self.assertEqual(sq("njëmijë e nëntëqind"), [("njëmijë e nëntëqind", "1900", C)])
 
 
+class TestPercent(unittest.TestCase):
+    def test_qind_behind_per_is_the_percent_sign(self):
+        self.assertEqual(sq("pesë për qind"), [("pesë", "5", C)])
+        self.assertEqual(sq("njëqind për qind"), [("njëqind", "100", C)])
+        self.assertEqual(sq("Aty përpunohet mbi 90 për qind e vëllimit."), [("90", "90", C)])
+        self.assertEqual(sq("pesëmbëdhjetë deri në njëzet e pesë për qind të ujit"),
+                         [("pesëmbëdhjetë", "15", C), ("njëzet e pesë", "25", C)])
+        self.assertEqual(sq("sa për qind"), [])
+
+    def test_both_spellings_read_alike(self):
+        for number, value, kind in (("pesë", "5", C), ("një", "1", C), ("njëqind", "100", C),
+                                    ("6,8", "6.8", "decimal"), ("3.4", "3.4", "decimal")):
+            for percent in ("për qind", "përqind"):
+                with self.subTest(number=number, percent=percent):
+                    self.assertEqual(sq(f"{number} {percent} e popullsisë"), [(number, value, kind)])
+
+    def test_a_price_of_a_hundred_keeps_its_number(self):
+        self.assertEqual(sq("për njëqind euro"), [("njëqind", "100", C)])
+        # 100 + 20
+        self.assertEqual(sq("për qind e njëzet euro"), [("qind e njëzet", "120", C)])
+
+
 class TestLargeNumbers(unittest.TestCase):
     def test_the_scale_is_long(self):
         # a milliard is 10^9 and a bilion 10^12

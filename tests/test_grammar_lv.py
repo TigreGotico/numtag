@@ -67,6 +67,19 @@ class TestCaseForms(unittest.TestCase):
             with self.subTest(word=word):
                 self.assertEqual(lv(word), [(word, "0", C)])
         self.assertEqual(lv("Termometrs rādīja 25 grādus zem nulles."), [("25", "25", C), ("nulles", "0", C)])
+        # 0 + 5/10
+        self.assertEqual(lv("nulles komats piecas"), [("nulles komats piecas", "0.5", D)])
+
+    def test_nulles_behind_a_count_is_the_plural(self):
+        self.assertEqual(lv("divas nulles"), [("divas", "2", C)])
+        self.assertEqual(lv("Visu triju komponenšu vērtības dod baltu, bet trīs nulles melnu krāsu."),
+                         [("triju", "3", C), ("trīs", "3", C)])
+        self.assertEqual(lv("Skaitlim 1000 ir 3 nulles."), [("1000", "1000", C), ("3", "3", C)])
+
+    def test_nulles_in_a_fixed_term_is_no_number(self):
+        for text in ("nulles meridiāns", "nulles punkts", "nulles cikls", "Tika pieņemta nulles hipotēze."):
+            with self.subTest(text=text):
+                self.assertEqual(lv(text), [])
 
 
 class TestLargerNumbers(unittest.TestCase):
