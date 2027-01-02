@@ -87,6 +87,7 @@ The footer of each page leads to the next one in this order.
 | [languages/ko.md](languages/ko.md) | Korean |
 | [languages/sw.md](languages/sw.md) | Swahili |
 | [languages/vi.md](languages/vi.md) | Vietnamese |
+| [languages/th.md](languages/th.md) | Thai |
 | [languages/lb.md](languages/lb.md) | Luxembourgish |
 | [languages/eo.md](languages/eo.md) | Esperanto |
 | [languages/sq.md](languages/sq.md) | Albanian |

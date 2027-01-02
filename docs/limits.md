@@ -125,15 +125,15 @@ A word that has a second meaning, such as "second" or "um", gives a mention with
 
 ## Languages with no reader
 
-14 lexicons have no reader: af, am, cy, fil, ga, hy, is, ka, kk, km, lo, my, ta, th. They are [writer-only lexicons](lexicon-format.md#writer-only-lexicons): `spell` writes these languages, and `tag_numbers` raises `UnsupportedLanguageError` for them. The same error comes for a language with no lexicon. The two messages differ:
+13 lexicons have no reader: af, am, cy, fil, ga, hy, is, ka, kk, km, lo, my, ta. They are [writer-only lexicons](lexicon-format.md#writer-only-lexicons): `spell` writes these languages, and `tag_numbers` raises `UnsupportedLanguageError` for them. The same error comes for a language with no lexicon. The two messages differ:
 
 ```python
->>> for lang in ("th", "mn"):
+>>> for lang in ("lo", "mn"):
 ...     try:
 ...         tag_numbers("3", lang)
 ...     except ValueError as error:
 ...         print(error)
-no reader for language 'th': its lexicon holds a writer only
+no reader for language 'lo': its lexicon holds a writer only
 no lexicon for language 'mn'
 ```
 

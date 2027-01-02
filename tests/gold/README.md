@@ -21,3 +21,7 @@ Each language has one file, `<lang>.jsonl`, with one JSON object per line:
 `check_gold.py` checks every file against this format and prints the number of rows it read and passed.
 
 Every value is computed by hand or from a source, never read back from a parser. The engine never edits a gold file. A row the engine reads wrong stays in the file and lowers the score.
+
+## Open rows
+
+`open/<lang>.jsonl` holds real sentences with a form that the sources do not settle. Each row also has `question`, the number of the question in the grammar test of the language. Its `mentions` are one possible reading. No score counts these rows. When a speaker answers the question, the row moves to `<lang>.jsonl` with the value of the answer.
