@@ -23,13 +23,13 @@ REASONS = {"article", "homograph"}
 SCALES = {"long", "short"}
 WHOLE = re.compile(r"-?[0-9]+")
 #: the marks that make a value a decimal, per gold file: a digit mark or a word
-UNSPACED = {"zh", "ja"}
+UNSPACED = {"zh", "ja", "th"}
 DECIMAL_MARKS = {"pt-PT": (",", "vírgula", "virgula"), "pt-BR": (",", "vírgula", "virgula"),
                  "en": (".", "point"), "de": (",", "komma"), "nl": (",", "komma"), "fy": (",", "komma"),
                  "da": (",", "komma"), "sv": (",", "komma"), "nb": (",", "komma"), "nn": (",", "komma"),
                  "fi": (",", "pilkku"), "et": (",", "koma"), "hu": (",", "egész"),
                  "tr": (",", "virgül"), "az": (",", "tam", "vergül"),
-                 "el": (",", "κόμμα"), "zh": (".", "点", "點"), "ja": (".", "点"), "ko": (".", "점"), "vi": (",", "phẩy"), "lb": (",", "komma"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
+                 "el": (",", "κόμμα"), "zh": (".", "点", "點"), "th": (".", "จุด"), "ja": (".", "点"), "ko": (".", "점"), "vi": (",", "phẩy"), "lb": (",", "komma"), "ar": (".", "٫", "فاصلة", "فاصل"), "he": (".", "נקודה"),
                  "fa": (".", "٫", "ممیز"), "kab": (",",),
                  "ru": (",", "запятая"), "uk": (",", "кома"), "be": (",", "коска"), "mk": (",", "запирка", "кома"),
                  "bg": (",", "цяло", "цели", "запетая"), "pl": (",", "przecinek"),
