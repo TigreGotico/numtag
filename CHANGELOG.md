@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.9.4a1](https://github.com/TigreGotico/numtag/tree/5.9.4a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.3a2...5.9.4a1)
+
+**Merged pull requests:**
+
+- fix: read more Albanian, Latvian and Maltese number words [\#1178](https://github.com/TigreGotico/numtag/pull/1178) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [5.9.3a2](https://github.com/TigreGotico/numtag/tree/5.9.3a2) (2026-12-30)
 
 [Full Changelog](https://github.com/TigreGotico/numtag/compare/5.9.3a1...5.9.3a2)
