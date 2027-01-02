@@ -64,10 +64,10 @@ class TestPercent(unittest.TestCase):
                          [("pesëmbëdhjetë", "15", C), ("njëzet e pesë", "25", C)])
         self.assertEqual(sq("sa për qind"), [])
 
-    def test_both_spellings_read_alike(self):
-        for number, value, kind in (("pesë", "5", C), ("një", "1", C), ("njëqind", "100", C),
+    def test_each_spelling_reads_alike(self):
+        for number, value, kind in (("pesë", "5", C), ("një", "1", C), ("njëqind", "100", C), ("25", "25", C),
                                     ("6,8", "6.8", "decimal"), ("3.4", "3.4", "decimal")):
-            for percent in ("për qind", "përqind"):
+            for percent in ("për qind", "përqind", "per qind", "perqind"):
                 with self.subTest(number=number, percent=percent):
                     self.assertEqual(sq(f"{number} {percent} e popullsisë"), [(number, value, kind)])
 

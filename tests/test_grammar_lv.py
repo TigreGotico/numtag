@@ -63,23 +63,23 @@ class TestCaseForms(unittest.TestCase):
                 self.assertEqual(lv(f"līdz {word}iem"), [(f"{word}iem", str(value), C)])
 
     def test_the_singular_cases_of_nulle(self):
-        for word in ("nulles", "nullei", "nulli", "nullē"):
+        for word in ("nullei", "nulli", "nullē"):
             with self.subTest(word=word):
                 self.assertEqual(lv(word), [(word, "0", C)])
-        self.assertEqual(lv("Termometrs rādīja 25 grādus zem nulles."), [("25", "25", C), ("nulles", "0", C)])
+
+    def test_nulles_is_a_number_only_before_komats(self):
         # 0 + 5/10
         self.assertEqual(lv("nulles komats piecas"), [("nulles komats piecas", "0.5", D)])
-
-    def test_nulles_behind_a_count_is_the_plural(self):
-        self.assertEqual(lv("divas nulles"), [("divas", "2", C)])
-        self.assertEqual(lv("Visu triju komponenšu vērtības dod baltu, bet trīs nulles melnu krāsu."),
-                         [("triju", "3", C), ("trīs", "3", C)])
-        self.assertEqual(lv("Skaitlim 1000 ir 3 nulles."), [("1000", "1000", C), ("3", "3", C)])
-
-    def test_nulles_in_a_fixed_term_is_no_number(self):
-        for text in ("nulles meridiāns", "nulles punkts", "nulles cikls", "Tika pieņemta nulles hipotēze."):
+        for text, numbers in (("Termometrs rādīja 25 grādus zem nulles.", [("25", "25", C)]),
+                              ("divas nulles", [("divas", "2", C)]),
+                              ("divas lielas nulles", [("divas", "2", C)]),
+                              ("Skaitlim 1000 ir 3 nulles.", [("1000", "1000", C), ("3", "3", C)]),
+                              ("trīs nulles punkta moduļi", [("trīs", "3", C)]),
+                              ("simts nulles", [("simts", "100", C)]),
+                              ("visas nulles", []), ("nulles punktu", []), ("nulles meridiānu", []),
+                              ("Tika pieņemta nulles hipotēze.", []), ("nulles", [])):
             with self.subTest(text=text):
-                self.assertEqual(lv(text), [])
+                self.assertEqual(lv(text), numbers)
 
 
 class TestLargerNumbers(unittest.TestCase):

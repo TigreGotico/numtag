@@ -128,9 +128,11 @@
   "percent_phrase": {
    "value": [
     "për qind",
-    "përqind"
+    "përqind",
+    "per qind",
+    "perqind"
    ],
-   "source": "sq.wikipedia.org, \"Parisi\": \"u pakësua me 122.919 banorë, ose rreth pesë për qind\", and \"Dehidrimi\": \"pesëmbëdhjetë deri në njëzet e pesë për qind të ujit të trupit\". \"përqind\" is the same phrase in one word."
+   "source": "sq.wikipedia.org, \"Parisi\": \"u pakësua me 122.919 banorë, ose rreth pesë për qind\", and \"Dehidrimi\": \"pesëmbëdhjetë deri në njëzet e pesë për qind të ujit të trupit\". \"përqind\" is the same phrase in one word. \"per qind\" and \"perqind\" are the two spellings typed without the diaeresis."
   }
  },
  "entries": [
