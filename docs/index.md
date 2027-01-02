@@ -28,7 +28,7 @@ Read [getting-started.md](getting-started.md) next, then [limits.md](limits.md).
 
 ## How well numtag reads
 
-![42 of 61 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](img/share.png)
+![42 of 62 gold sets score 100 %. The lowest are mt at 98.4 %, th at 98.8 %, pt-BR at 98.9 %.](img/share.png)
 
 Each bar is the share of the test sentences of a language that numtag reads right. The axis starts at 95 %. [benchmarks.md](benchmarks.md) tells how strong this evidence is, and [known-defects.md](known-defects.md) lists wrong readings. `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -87,6 +87,7 @@ The footer of each page leads to the next one in this order.
 | [languages/ko.md](languages/ko.md) | Korean |
 | [languages/sw.md](languages/sw.md) | Swahili |
 | [languages/vi.md](languages/vi.md) | Vietnamese |
+| [languages/th.md](languages/th.md) | Thai |
 | [languages/lb.md](languages/lb.md) | Luxembourgish |
 | [languages/eo.md](languages/eo.md) | Esperanto |
 | [languages/sq.md](languages/sq.md) | Albanian |

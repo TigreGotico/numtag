@@ -17,11 +17,11 @@ Each row is one lexicon in `numtag/lexicon/`. The columns answer these questions
 - **Vague words**: does `tag_vague_quantities` find amounts such as "several" ([vague-quantities.md](../vague-quantities.md))? "one" means one phrase only.
 - **Gold rows right**: how many rows of `tests/gold/<tag>.jsonl` does numtag read right? A dash means that the language has no gold file. The rows are the tests of the project, so [benchmarks.md](../benchmarks.md) has the evidence from outside.
 
-![Of 89 lexicons, 75 read cardinals, 74 read ordinals and 74 read fractions. 89 write cardinals, 80 write ordinals and 62 write fractions. 38 use the long scale.](../img/coverage.png)
+![Of 89 lexicons, 76 read cardinals, 75 read ordinals and 75 read fractions. 89 write cardinals, 80 write ordinals and 62 write fractions. 38 use the long scale.](../img/coverage.png)
 
 `img/plot_coverage.py` makes this figure from the lexicons.
 
-![42 of 61 gold sets score 100 %. The lowest are mt at 98.4 %, pt-BR at 98.9 %, lv at 99.0 %.](../img/share.png)
+![42 of 62 gold sets score 100 %. The lowest are mt at 98.4 %, th at 98.8 %, pt-BR at 98.9 %.](../img/share.png)
 
 `img/plot_share.py` makes this figure from `benchmarks/results.json`.
 
@@ -113,7 +113,7 @@ The leader languages are the languages that a native speaker of the project revi
 | Swedish | `sv` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | long | no | no | 176 of 176 (100.0%) | [germanic.md](germanic.md) |
 | Swahili | `sw` | cardinals, ordinals, fractions | cardinals, ordinals | short | no | no | 194 of 194 (100.0%) | [sw.md](sw.md) |
 | Tamil | `ta` | no reader | cardinals, ordinals | - | no | no | - | - |
-| Thai | `th` | no reader | cardinals, ordinals | - | no | no | - | - |
+| Thai | `th` | cardinals, ordinals, fractions | cardinals, ordinals | - | yes | one | 167 of 169 (98.8%) | [th.md](th.md) |
 | Turkish | `tr` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | yes | 192 of 192 (100.0%) | [uralic-turkic.md](uralic-turkic.md) |
 | Ukrainian | `uk` | cardinals, ordinals, fractions | cardinals, ordinals, fractions | short | no | no | 184 of 184 (100.0%) | [slavic.md](slavic.md) |
 | Vietnamese | `vi` | cardinals, ordinals, fractions | cardinals, ordinals | - | no | no | 163 of 163 (100.0%) | [vi.md](vi.md) |

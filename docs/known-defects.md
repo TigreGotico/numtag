@@ -658,6 +658,28 @@ The rows of each table are in the order of their input.
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `moja wa tatu` | `[('moja wa tatu', '1/3', 'fraction')]` | `[('moja', '1', 'cardinal'), ('wa tatu', '3', 'ordinal')]` | `tests/test_grammar_sw.py::TestFormsThatDoNotRead::test_a_third_is_a_fraction` |
 | [#985](https://github.com/TigreGotico/numtag/issues/985) | sw | `wastani wa tano` | `[('tano', '5', 'cardinal')]` | `[('wa tano', '5', 'ordinal')]` | `tests/test_grammar_sw.py::TestOrdinalAfterYa::test_an_average_is_an_amount` |
 
+### th
+
+| Issue | Language | Input | Expected | Actual | Test |
+|---|---|---|---|---|---|
+| [#1186](https://github.com/TigreGotico/numtag/issues/1186) | th | `ครั้งที่ ๕` | `[('ที่ ๕', '5', 'ordinal')]` | `[('๕', '5', 'cardinal')]` | `tests/test_grammar_th.py::test_ordinal_prefix_before_a_space_and_digits` |
+| [#1175](https://github.com/TigreGotico/numtag/issues/1175) | th | `คุมไพร่หมื่นหนึ่ง` | `['10000']` | `[]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1185](https://github.com/TigreGotico/numtag/issues/1185) | th | `ทั้งหกล้มเหลว` | `['6']` | `[]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1184](https://github.com/TigreGotico/numtag/issues/1184) | th | `มี\u200bสอง\u200bคน` | `[('สอง', '2', 'cardinal')]` | `[('\u200bสอง\u200b', '2', 'cardinal')] from [('\u200bสอง\u200b', '2')]` | `tests/test_grammar_th.py::test_a_zero_width_space_is_outside_the_span` |
+| [#1181](https://github.com/TigreGotico/numtag/issues/1181) | th | `ลบสองไฟล์` | `['2']` | `['-2'] from [('ลบสอง', '-2')]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1186](https://github.com/TigreGotico/numtag/issues/1186) | th | `วันที่ 12 ตุลาคม` | `[('ที่ 12', '12', 'ordinal')]` | `[('12', '12', 'cardinal')]` | `tests/test_grammar_th.py::test_ordinal_prefix_before_a_space_and_digits` |
+| [#1185](https://github.com/TigreGotico/numtag/issues/1185) | th | `สามเงา` | `['3']` | `[]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1175](https://github.com/TigreGotico/numtag/issues/1175) | th | `หกพันหนึ่งร้อยหนึ่งบาท` | `['6101']` | `[]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1182](https://github.com/TigreGotico/numtag/issues/1182) | th | `หนึ่ง\u200bพัน\u200bหนึ่ง (the last of 2 calls)` | `['1001']` | `[]` | `tests/test_grammar_th.py::test_reads_what_the_writer_spells_with_a_last_one` |
+| [#1182](https://github.com/TigreGotico/numtag/issues/1182) | th | `หนึ่ง\u200bร้อย\u200bหนึ่ง (the last of 2 calls)` | `['101']` | `[]` | `tests/test_grammar_th.py::test_reads_what_the_writer_spells_with_a_last_one` |
+| [#1182](https://github.com/TigreGotico/numtag/issues/1182) | th | `หนึ่ง\u200bล้าน\u200bหนึ่ง (the last of 2 calls)` | `['1000001']` | `[]` | `tests/test_grammar_th.py::test_reads_what_the_writer_spells_with_a_last_one` |
+| [#1185](https://github.com/TigreGotico/numtag/issues/1185) | th | `ห้ามด` | `['5']` | `[]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1180](https://github.com/TigreGotico/numtag/issues/1180) | th | `เก้าสิบสี่ล้านห้าแสนหกหมื่นเจ็ดพันห้าร้อยเอ็ดล้านหกแสนห้าหมื่นสี่พันสามร้อยหก` | `['94567501654306']` | `['94567500', '1654306'] from [('เก้าสิบสี่ล้านห้าแสนหกหมื่นเจ็ดพันห้าร้อย', '94567500'), ('เอ็ดล้านหกแสนห้าหมื่นสี่พันสามร้อยหก', '1654306')]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1181](https://github.com/TigreGotico/numtag/issues/1181) | th | `แสนมหัศจรรย์` | `[]` | `['100000'] from [('แสน', '100000')]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1181](https://github.com/TigreGotico/numtag/issues/1181) | th | `ใช้เทปกาวพันข้อมือ` | `[]` | `['1000'] from [('พัน', '1000')]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1183](https://github.com/TigreGotico/numtag/issues/1183) | th | `ไม่กี่ร้อยคน` | `[]` | `['100'] from [('ร้อย', '100')]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+| [#1181](https://github.com/TigreGotico/numtag/issues/1181) | th | `ไอศกรีมหกเลอะบ้าน` | `[]` | `['6'] from [('หก', '6')]` | `tests/test_grammar_th.py::test_known_wrong_readings` |
+
 ### tr
 
 | Issue | Language | Input | Expected | Actual | Test |

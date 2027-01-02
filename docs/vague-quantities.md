@@ -14,7 +14,7 @@ This page shows how to find the words that state an amount but no exact number, 
 
 `tag_vague_quantities` returns one result for each amount, in reading order. No two results overlap.
 
-These languages have vague words: Bosnian, Croatian, Dutch, English, Esperanto, German, Latvian, Lithuanian, Luxembourgish, Malay, Portuguese, Serbian and Turkish. These languages have one phrase only, such as "ein paar" or "een paar": Dutch, German and Malay. Every other language returns an empty list.
+These languages have vague words: Bosnian, Croatian, Dutch, English, Esperanto, German, Latvian, Lithuanian, Luxembourgish, Malay, Portuguese, Serbian, Thai and Turkish. These languages have one phrase only, such as "ein paar" or "een paar": Dutch, German, Malay and Thai. Every other language returns an empty list.
 
 A vague word never becomes a digit, so `tag_numbers` gives no mention for it. A count before a plural scale word makes an ordinary number, and no vague quantity: "three million" is 3000000.
 

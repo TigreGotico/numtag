@@ -78,7 +78,7 @@ class TestScriptAndRange(unittest.TestCase):
             spell("1000000000000", "km")
 
     def test_a_writer_from_cldr_rbnf_writes_no_fraction(self):
-        for lang in ("af", "th"):
+        for lang in ("af", "km"):
             with self.subTest(lang=lang):
                 self.assertFalse(capabilities(lang)["fraction"])
                 self.assertFalse(capabilities(lang)["reader"])

@@ -162,7 +162,7 @@ writer_languages() -> tuple[str, ...]
 >>> from numtag import languages, writer_languages
 >>> "it" in languages(), "it" in writer_languages()
 (True, True)
->>> "th" in languages(), "th" in writer_languages()
+>>> "lo" in languages(), "lo" in writer_languages()
 (False, True)
 ```
 

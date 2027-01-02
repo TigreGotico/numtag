@@ -146,4 +146,4 @@ A short form before a noun has two meanings. "một triệu hai vé" is 1200000 
 [../known-defects.md](../known-defects.md) lists wrong Vietnamese readings and spellings, with their issues. The list is not complete.
 
 ---
-[← Swahili](sw.md) · [Home](../index.md) · [Luxembourgish →](lb.md)
+[← Swahili](sw.md) · [Home](../index.md) · [Thai →](th.md)
